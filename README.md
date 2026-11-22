@@ -6,7 +6,7 @@ This repository describes those rules. It is for two kinds of reader: people who
 
 ## What this setup has delivered
 
-| | |
+| Measure | To date |
 | --- | --- |
 | Products | 4 private product repositories: a web and mobile career-readiness platform, an events platform, a boat marketplace and a marketing site |
 | Merged pull requests | 2,000+ since March 2026, about 1,600 of them since September 2026 |
