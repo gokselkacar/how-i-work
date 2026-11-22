@@ -20,21 +20,9 @@ About 1,600 of those pull requests were merged since September 2026. The team is
 
 ## The delivery loop
 
-```mermaid
-flowchart TD
-    A[Scope and acceptance criteria] --> B[Coordinator session]
-    B --> C[Worker writes the change in its own worktree]
-    C --> D[Coordinator re-runs the checks]
-    D --> E[Reviews matched to risk tier]
-    E --> F{Coordinator judges each finding}
-    F -->|valid and in scope| C
-    F -->|clean| G[Independent verdict on the exact commit]
-    G --> H[Merge gate]
-    H --> I[Release tag]
-    I --> J[Deploy to dev]
-    J --> K[Verify the live behaviour]
-    K --> L[Staging and production, each with my approval]
-```
+<img src="./assets/readme/delivery-loop.webp" width="100%" alt="The delivery loop in four stages. 1, Plan, me and the coordinator: scope and acceptance criteria, then the coordinator splits the work into bounded tasks. I decide what gets built. 2, Build and review, agents on their own: a worker writes the change in its own worktree, the coordinator re-runs the checks, reviews are matched to the risk tier, and the coordinator judges each finding. 3, Merge and dev, agents on their own: an independent verdict on the exact commit, the merge gate, a release tag, a deploy to dev, and a check of the live behaviour. 4, Release, agents prepare and I approve: the same tag is deployed to staging, a smoke test runs and a human tester confirms, the same tag is deployed to production, and the live behaviour is checked. Each deploy waits for me. A failed check at any stage sends the change back to the worker, and nothing moves forward until it passes.">
+
+The amber diamonds are checks. On production, a failed check can mean rolling back first and fixing afterwards.
 
 Three ideas carry most of the weight.
 
