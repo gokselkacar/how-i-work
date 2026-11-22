@@ -6,7 +6,7 @@ I work with a team of AI agents that I set up and direct. I decide what to build
 
 This repository describes those rules. Most of it is about software delivery, because that is where a mistake costs the most. The same setup also runs marketing copy, product films, documents and daily operations.
 
-It is for two kinds of reader: people who want to know how I deliver, and teams that are starting to use coding agents and want to see a setup that runs every day on real products.
+Other people working with coding agents may find parts of it useful.
 
 ## Where it runs
 
@@ -50,9 +50,9 @@ Three ideas carry most of the weight.
 | [Memory and decisions](docs/04-memory-and-decisions.md) | How agents find what was already decided, and how long sessions keep their place |
 | [Working with the owner](docs/05-working-with-the-owner.md) | How agents ask me questions and what they do while I'm away |
 | [Cost and quality](docs/06-cost-and-quality.md) | Choosing models, keeping tests honest, keeping the CI bill down |
-| [Where to start](docs/07-where-to-start.md) | The order I would set this up in for a team new to coding agents |
+| [Where I would start again](docs/07-where-to-start.md) | The order I would set this up in if I started again |
 
-Templates you can copy: a [worker brief](templates/worker-brief.md), a [decision packet](templates/decision-packet.md) and a [task tracker](templates/task-tracker.md).
+Three templates I use are in this repository: a [worker brief](templates/worker-brief.md), a [decision packet](templates/decision-packet.md) and a [task tracker](templates/task-tracker.md).
 
 ## What is not here
 

@@ -1,10 +1,10 @@
-# Where to start
+# Where I would start again
 
-If your team is new to coding agents, this is the order I would set things up in. Each step is useful by itself, and each one makes the next safer.
+If I started again, this is the order I would set things up in. Each step is useful by itself, and each one makes the next safer.
 
 ## 1. Write down what agents may do
 
-Before any automation, decide per environment what an agent may do alone and what needs a person. One table is enough. Most trouble with agents comes from a missing answer here.
+Before any automation, decide per environment what an agent may do alone and what needs a person. One table is enough. Much of the trouble I had came from a missing answer here.
 
 ## 2. Add the guards that cost nothing to keep
 
@@ -20,7 +20,7 @@ Keep it short: how to run the checks, the branch rules, what never to touch. Put
 
 ## 4. Separate the writer from the verifier
 
-This is the cheapest quality gain available. The agent that wrote a change does not get to declare it working. A second agent, or a person, runs it against the acceptance criteria.
+For me this was the cheapest quality gain. The agent that wrote a change does not get to declare it working. A second agent, or a person, runs it against the acceptance criteria.
 
 ## 5. Tier your reviews by risk
 
@@ -36,10 +36,8 @@ Only now add a coordinator with several workers. Parallel agents multiply whatev
 
 ## What I would not copy
 
-Some of my setup fits one person directing many agents, and a team should change it.
+Some of my setup fits one person directing many agents, and a team would want to change it.
 
 - A single coordinator session suits a solo owner. A team needs approvals tied to people and roles.
 - My thresholds, such as the 30-minute away rule, come from my own working day.
 - Tool choices go stale quickly. The rules above have outlasted several changes of model and platform.
-
-If you are working through this for your own team, I'm glad to compare notes. My contact details are on the [front page](../README.md).
