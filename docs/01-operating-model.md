@@ -1,5 +1,7 @@
 # Operating model
 
+<img src="../assets/docs/operating-model.webp" width="100%" alt="The operating model. At the top, me. Goals, decisions and approvals go down to the coordinator, and questions and results come back up. The coordinator is the one session I talk to. It plans the work, hands out tasks, checks what comes back and owns the final result, and it is the only session that opens pull requests, merges, releases or deploys. Below it are three kinds of worker: a Read worker that reads and reviews, an Inspect worker that checks the live state with read-only commands, and an Exec worker that writes the change in its own worktree. The coordinator sends each worker one bounded task as a brief, and the worker returns a diff, the commands it ran and their exit codes. A worker never starts another agent, never asks me a question, and never pushes, merges or deploys.">
+
 ## One coordinator
 
 I talk to one session, the coordinator. It plans the work, hands tasks to workers, checks what comes back and owns the final result. It is the only session that may open a pull request, merge, cut a release or deploy.
