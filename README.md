@@ -1,20 +1,22 @@
+<img src="./assets/readme/banner.webp" width="100%" alt="How I work. The rules my team of AI agents works under. Operating model, review, authority, memory and cost.">
+
 # How I work
 
-I build software products by directing AI coding agents. I decide what to build and why, the agents write most of the code, and a set of written rules controls how that code gets reviewed, merged and released.
+I work with a team of AI agents that I set up and direct. I decide what to build and why, the agents do most of the hands-on work, and a set of written rules controls how that work gets reviewed, merged and released.
 
-This repository describes those rules. It is for two kinds of reader: people who want to know how I deliver, and teams that are starting to use coding agents and want to see a setup that runs every day on real products.
+This repository describes those rules. Most of it is about software delivery, because that is where a mistake costs the most. The same setup also runs marketing copy, product films, documents and daily operations.
 
-## What this setup has delivered
+It is for two kinds of reader: people who want to know how I deliver, and teams that are starting to use coding agents and want to see a setup that runs every day on real products.
 
-| Measure | To date |
-| --- | --- |
-| Products | 4 private product repositories: a web and mobile career-readiness platform, an events platform, a boat marketplace and a marketing site |
-| Merged pull requests | 2,000+ since March 2026, about 1,600 of them since September 2026 |
-| Agent platforms | Codex and Claude Code, each reviewing the other's work |
-| Written workflow | 12 skills of my own, 12 worker profiles, one delivery specification shared by all four repositories |
-| Team shape | One person directing, agents implementing, a human tester confirming fixes |
+## Where it runs
 
-The product case studies are in [selected-products](https://github.com/gokselkacar/selected-products).
+I use this setup every day as AI Solution Developer at StartNew Technologies, on a web and mobile career-readiness platform, an events platform, a boat marketplace and a marketing site.
+
+<img src="./assets/readme/numbers.webp" width="100%" alt="At StartNew Technologies: 2,000+ merged pull requests since March 2026. 4 products across web, mobile and cloud. 10,000+ assessment questions curated with AI-assisted checks. 2 agent platforms, each reviewing the other's work.">
+
+<img src="./assets/readme/system.webp" width="100%" alt="What I maintain behind the rules: 12 skills I wrote for recurring jobs, 12 worker profiles each with a fixed model, effort and tool set, 3 review tiers set by the files a change touches, and 1 delivery specification shared by every repository.">
+
+About 1,600 of those pull requests were merged since September 2026. The team is one person directing, agents doing the hands-on work, and a human tester confirming fixes. The product case studies are in [selected-products](https://github.com/gokselkacar/selected-products).
 
 ## The delivery loop
 
@@ -36,9 +38,7 @@ flowchart TD
 
 Three ideas carry most of the weight.
 
-1. **One coordinator, many workers.** I talk to one session. It hands bounded tasks to workers, and only it may open pull requests, merge or deploy. Every approval I give lives in one place.
-2. **Reviews inform, the coordinator decides.** A review bot or a second model gives a point of view. The coordinator checks each finding against the code before acting on it.
-3. **A worker saying "done" proves nothing.** A change counts as done when a worker that did not write it has run it and the checks pass on the exact commit being merged.
+<img src="./assets/readme/three-ideas.webp" width="100%" alt="1. One coordinator, many workers: I talk to one session. It hands bounded tasks to workers, and only it may open pull requests, merge or deploy. 2. Reviews inform, the coordinator decides: a review bot or a second model gives a point of view, and the coordinator checks each finding against the code. 3. Done gets a second look: a change counts as done when a worker that did not write it has run it, on the exact commit being merged.">
 
 ## Pages
 
@@ -60,5 +60,5 @@ The product source code, my full skill and instruction files, customer details, 
 
 ## Contact
 
-- [LinkedIn](https://www.linkedin.com/in/gokselkacaroglu/)
-- [goksel.kacar@hotmail.com](mailto:goksel.kacar@hotmail.com)
+<a href="https://www.linkedin.com/in/gokselkacaroglu/"><img src="./assets/readme/pill-linkedin.webp" height="36" alt="LinkedIn"></a>&nbsp;
+<a href="mailto:goksel.kacar@hotmail.com"><img src="./assets/readme/pill-email.webp" height="36" alt="Email"></a>
