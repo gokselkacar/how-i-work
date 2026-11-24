@@ -536,12 +536,17 @@ def local_profile(root):
         q = isinstance(f, dict) and isinstance(f.get("path"), str) and inside(f["path"])
         if q:
             prof["files"].append({"source": "repo", "path": q})
-    # the session-start hook shows these two names to the agent, so each must be a plain path inside the repository
-    idx, log = raw.get("index"), raw.get("decision_log")
-    if isinstance(idx, str) and re.fullmatch(r"[\w./-]{1,200}", idx) and inside(idx):
-        prof["index"] = inside(idx)
-    if isinstance(log, str) and re.fullmatch(r"[\w./-]{1,200}", log) and inside(log) and os.path.isfile(inside(log)):
-        prof["decision_log"] = os.path.relpath(inside(log), root)
+    def plain(p):
+        """The session-start hook shows the index and the decision log by name, so a name may hold no free text. The
+        check runs on the resolved path, because a link with a plain name can point at a file with any name."""
+        q = inside(p) if isinstance(p, str) else None
+        return q if q and re.fullmatch(r"[\w./-]{1,200}", os.path.relpath(q, root)) else None
+
+    idx, log = plain(raw.get("index")), plain(raw.get("decision_log"))
+    if idx:
+        prof["index"] = idx
+    if log and os.path.isfile(log):
+        prof["decision_log"] = os.path.relpath(log, root)
     return prof
 
 
