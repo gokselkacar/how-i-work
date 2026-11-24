@@ -1,0 +1,16 @@
+{
+  "name": "example",
+  "description": "Invented sample: a small tea shop's decision log, decision index and one tracker.",
+  "match": ["../example"],
+  "decision_log": "../example/decisions.md (table rows D-1, D-2, ...)",
+  "decision_row": "^\\| D-\\d",
+  "index": "../example/decision-index.md",
+  "roots": [
+    {"source": "tracker", "path": "../example/notes"}
+  ],
+  "files": [
+    {"source": "tracker", "path": "../example/decisions.md"}
+  ],
+  "include_global": false,
+  "include_repo": false
+}

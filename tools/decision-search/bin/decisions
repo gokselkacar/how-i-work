@@ -1,0 +1,3 @@
+#!/bin/sh
+# decisions: owner decisions only, for the current project (same engine as recall).
+exec python3 "$(dirname "$0")/../recall.py" --decisions "$@"

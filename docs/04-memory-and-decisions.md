@@ -29,6 +29,16 @@ When a request contradicts something on record, the agent says so once before ac
 
 Agents do not load everything at the start of a session. They search, then read about 40 lines around the result. Nobody reads a whole decision log or chat history end to end. Worker briefs carry the specific lines that apply, with their references.
 
+## The code
+
+The search tool is in [tools/decision-search](../tools/decision-search/). It is the code I run, with my folder names, project names and decision text taken out.
+
+- `recall.py` is the search. `hook.py` holds the hook that blocks rule edits.
+- An invented decision log comes with it, so you can run a search in two minutes.
+- The tests run offline. The meaning search needs a local model and is optional.
+
+The folder's README also lists what the tool does not do. It describes a bug where the tool dropped decisions without any error.
+
 ## The tracker is the memory
 
 Each substantial task has one Markdown tracker. It holds the objective, the acceptance criteria, what I have approved and in what words, who owns which files, what was validated and what is blocked. The chat is not the memory. The file is.

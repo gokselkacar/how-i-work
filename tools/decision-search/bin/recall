@@ -1,0 +1,3 @@
+#!/bin/sh
+# recall: decisions, trackers, notes and earlier reports for the current project.
+exec python3 "$(dirname "$0")/../recall.py" "$@"

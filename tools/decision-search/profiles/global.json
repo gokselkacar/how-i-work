@@ -1,0 +1,12 @@
+{
+  "description": "Global layer every profile searches: memory notes, reference notes and the global agent instructions.",
+  "roots": [
+    {"source": "memory", "path": "~/notes/memory"},
+    {"source": "reference", "path": "~/notes/references"}
+  ],
+  "files": [
+    {"source": "rules", "path": "~/.claude/CLAUDE.md"},
+    {"source": "rules", "path": "~/.codex/AGENTS.md"}
+  ],
+  "protected_dirs": ["~/notes/memory", "~/notes/references"]
+}
