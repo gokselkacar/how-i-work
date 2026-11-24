@@ -113,6 +113,7 @@ The index and the search receipts live in `~/.cache/agent-recall`, readable by y
 - It reads Markdown only.
 - The edit block is a reminder and not a security control. Any internal error lets the edit through, so a broken hook never stops all work. Its check of shell commands is a pattern match, and an unusual command can get past it.
 - It reads a label only at the start of an entry, or in the status field of an index line. A label inside a table cell is ignored. That is on purpose, because a new row often names the old one it replaces.
+- It does not protect you from a repository you do not trust. It indexes the Markdown of the folder you work in, and a line there that reads like one of my decisions can be attached to my message. The agent tools already load that folder's `AGENTS.md` as instructions, so the tool adds little risk, but it adds no defence. A repository's own `.agent-recall.json` can only add files inside that repository.
 - The word matching is crude. `production` also matches `product`.
 - The hook that attaches a decision to a message stays silent on a small index like the example. It needs rare words to be sure of a match.
 - It is for one person on one machine. There is no server and no sync.

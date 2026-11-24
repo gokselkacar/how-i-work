@@ -536,9 +536,10 @@ def local_profile(root):
         q = isinstance(f, dict) and isinstance(f.get("path"), str) and inside(f["path"])
         if q:
             prof["files"].append({"source": "repo", "path": q})
-    if isinstance(raw.get("index"), str) and inside(raw["index"]):
-        prof["index"] = inside(raw["index"])
-    log = raw.get("decision_log")  # the session-start hook shows this to the agent, so only a plain file path inside the repository
+    # the session-start hook shows these two names to the agent, so each must be a plain path inside the repository
+    idx, log = raw.get("index"), raw.get("decision_log")
+    if isinstance(idx, str) and re.fullmatch(r"[\w./-]{1,200}", idx) and inside(idx):
+        prof["index"] = inside(idx)
     if isinstance(log, str) and re.fullmatch(r"[\w./-]{1,200}", log) and inside(log) and os.path.isfile(inside(log)):
         prof["decision_log"] = os.path.relpath(inside(log), root)
     return prof
