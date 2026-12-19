@@ -48,3 +48,5 @@ Before any work starts, the coordinator checks what else is running: other sessi
 ## Parallel where it helps
 
 More workers do not always mean faster delivery. Tasks on a dependency chain have to merge in order, and reviews and my approvals are usually the narrow point. The coordinator runs workers in parallel across separate files and repositories, and prepares the next task on the chain while the current one is in review.
+
+[How I work](../README.md) · Next, [Review and merge](02-review-and-merge.md)

@@ -646,7 +646,11 @@ def files(prof, c=None, force=True):
             continue
         ts, dur = (walks.get("walk:" + root) or "0 0").split()[:2]
         if c is not None and not force and float(dur) > SLOW_WALK and time.time() - float(ts) < WALK_EVERY:
-            found = [p for (p,) in c.execute("select path from files where root = ?", (root,)) if os.path.isfile(p)]
+            # Rules can split one folder into several sources. A cached walk
+            # must not let the first rule claim the other rules' files.
+            cached = c.execute("select path from files where root = ? and (source = ? or path = ?)",
+                               (root, r["source"], prof.get("index")))
+            found = [p for (p,) in cached if os.path.isfile(p)]
         else:
             t = time.time()
             found = list(walk(prof, r))
@@ -751,23 +755,38 @@ def refresh(c, prof, force=False):
         lock.close()
 
 
+def _settings_changed(c, key, settings):
+    """Save the effective inputs alongside the rows they describe in this transaction."""
+    value = hashlib.sha256(json.dumps(settings, sort_keys=True).encode("utf-8")).hexdigest()
+    if c.execute("select value from meta where key=?", (key,)).fetchone() == (value,):
+        return False
+    c.execute("insert or replace into meta values (?, ?)", (key, value))
+    return True
+
+
 def _refresh(c, prof, force):
     refs, owner, drow = re.compile(prof["refs"]), re.compile(prof["owner"], re.I), re.compile(prof["decision_row"])
-    known = dict(c.execute("select path, mtime from files"))
+    # A pattern can change the meaning of an unchanged file. A folder filter
+    # only needs a fresh walk, even for folders normally cached for ten minutes.
+    reparse = _settings_changed(c, "parsing", [refs.pattern, owner.pattern, drow.pattern])
+    selection = [prof["_roots"], prof.get("index"), sorted(prof.get("_foreign", ()))]
+    rewalk = _settings_changed(c, "selection", selection)
+    known = {p: (stamp, src, root) for p, stamp, src, root in c.execute("select path, mtime, source, root from files")}
     present, changed = set(), 0
-    for src, p, root in files(prof, c, force):
-        present.add(p)
+    for src, p, root in files(prof, c, force or rewalk):
         try:
             m = os.path.getmtime(p)
         except OSError:
             continue
-        if known.get(p) == m:
+        if not reparse and known.get(p) == (m, src, root):
+            present.add(p)
             continue
         try:
             with open(p, encoding="utf-8", errors="replace") as f:
                 text = f.read()
         except OSError:
             continue
+        present.add(p)
         fdate = time.strftime("%Y-%m-%d", time.gmtime(m))
         decision_doc = src in ("repo", "memory") and (src == "memory" or DECISION_DOC.search(p))
         c.execute("delete from docs where path=?", (p,))
@@ -784,6 +803,11 @@ def _refresh(c, prof, force):
     for p in set(known) - present:
         c.execute("delete from docs where path=?", (p,))
         c.execute("delete from files where path=?", (p,))
+        changed += 1
+    if changed:
+        # Row IDs can be reused. Don't rank new rows with old vectors, even if
+        # meaning search was off when the files changed.
+        c.execute("delete from meta where key = 'emb'")
     if changed or not c.execute("select 1 from meta where key = 'n:docs'").fetchone():
         c.execute("insert or replace into meta values ('n:docs', (select count(*) from docs_docsize))")
     c.commit()

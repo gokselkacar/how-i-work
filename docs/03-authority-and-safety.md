@@ -4,6 +4,8 @@ Agents are fast, so the question that matters is what they may do without asking
 
 ## Who may do what
 
+This table describes the November 2026 setup. Approval rules depend on the repository and the environment.
+
 | Where | Agents may | Waits for me |
 | --- | --- | --- |
 | Local checkout and worktrees | Everything the task needs | Removing another task's work |
@@ -11,7 +13,7 @@ Agents are fast, so the question that matters is what they may do without asking
 | Staging | Prepare the release and its evidence | Each deploy |
 | Production | Prepare the release and its evidence | Each deploy, each migration |
 
-The dev environment belongs to the agents. That one decision removed most of my interruptions. Staging and production stay with me, one action at a time.
+In this example, agents could test and fix their work in development. I approved staging and production changes one action at a time.
 
 Approval has a scope. It covers a named action on a named repository, branch and environment, and it does not move to another target. If the commit changes after I approve, the coordinator asks again. Silence approves nothing.
 
@@ -22,7 +24,7 @@ A permission setting is not the same as my authorization. If a tool would allow 
 These apply to every agent in every repository, including when I am the one asking.
 
 - **Secret scan on push.** A machine-wide Git hook scans every push for credentials. Agents never skip it. A blocked push means removing the secret from the commits, and rotating it if it was real.
-- **Seven-day wait on new package versions.** No dependency moves to a version published less than seven days ago, unless a security advisory names that version as the fix. Most poisoned packages are caught within days.
+- **Seven-day wait on new package versions.** No dependency moves to a version published less than seven days ago, unless a security advisory names that version as the fix.
 - **Snapshot before a migration.** A manual database snapshot comes first, then a read-only plan of what will change. The agent stops if the plan shows a replacement or deletion nobody expected.
 - **Releases come from tags.** One workflow moves the deploy pointers. Nobody deploys a branch by hand.
 - **No rewriting shared history,** and no discarding work to make a command pass.
@@ -34,3 +36,5 @@ Agents read a lot of text they did not write: logs, review comments, web pages, 
 ## Cleaning up
 
 When a task ends, the agent deletes the test environment it created: containers, volumes, simulators and worktrees whose work is merged or saved. A worktree is removed only after its work is safe somewhere else, because uncommitted changes in a deleted worktree are gone for good.
+
+[How I work](../README.md) · Next, [Memory and decisions](04-memory-and-decisions.md)

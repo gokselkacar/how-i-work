@@ -12,7 +12,7 @@ os.environ["AGENT_RECALL_EMBED_MODEL"] = "off"  # words only: the meaning search
 os.environ.pop("AGENT_RECALL_PROFILE", None)
 os.makedirs(os.environ["AGENT_RECALL_PROFILES"])
 sys.path.insert(0, TOOL)
-import chats, hook, recall  # noqa: E402
+import chats, demo, hook, recall  # noqa: E402
 
 DATED_ROW = r"^\| 20\d\d-\d\d-\d\d \|"
 
@@ -67,17 +67,68 @@ class OneEntryPerDecision(unittest.TestCase):
     def test_last_row_of_a_long_table_is_found(self):
         """The 2026-11-23 bug: a table of rows without ids was one block, cut at 6,000 characters. Every row after
         the cut was missing from the index, and no error said so."""
-        rows = [f"| 2026-03-{d % 28 + 1:02d} | Routine decision {d} about packing, labels and the weekly order. | note {d} |"
-                for d in range(150)]
-        rows.append("| 2026-04-30 | Samovar rentals stop for the winter. | the last row |")
-        table = "# Decisions\n\n| Date | Decision | Note |\n|---|---|---|\n" + "\n".join(rows) + "\n"
+        rows, table = demo.sample()
         self.assertGreater(len(table), 12000)
         log = write(os.path.join(TMP, "long", "decisions.md"), table)
-        profile("long", decision_row=DATED_ROW, files=[{"source": "tracker", "path": log}])
+        # Index the original file first. Adding the row pattern must work without touching the log.
+        files = [{"source": "tracker", "path": log}]
+        profile("long", files=files)
+        search("--profile", "long", "packing")
+        profile("long", decision_row=DATED_ROW, files=files)
         out = search("--profile", "long", "samovar", "rentals")
         self.assertIn("Samovar rentals stop for the winter", out)
         self.assertIn(f"{log}:{4 + len(rows)}", out.replace("~", os.path.expanduser("~")))
         self.assertIn("2026-04-30 · decision", out)
+
+
+class RefreshingAnIndex(unittest.TestCase):
+    def test_source_change_reclassifies_an_unchanged_file(self):
+        note = write(os.path.join(TMP, "roles", "note.md"), "Pack the reusable tea tins.\n")
+        profile("roles", files=[{"source": "tracker", "path": note}])
+        self.assertIn("Pack the reusable", search("--profile", "roles", "--source", "tracker", "tins"))
+        profile("roles", files=[{"source": "memory", "path": note}])
+        self.assertIn("Pack the reusable", search("--profile", "roles", "--decisions", "tins"))
+        self.assertNotIn("Pack the reusable", search("--profile", "roles", "--source", "tracker", "tins"))
+
+    def test_changing_a_folder_filter_takes_effect_even_with_a_cached_walk(self):
+        root = os.path.join(TMP, "filtered")
+        write(os.path.join(root, "first.md"), "Porcelain kettle")
+        write(os.path.join(root, "second.md"), "Porcelain teapot")
+        # Exercise the real directory cache without depending on machine speed.
+        previous = recall.SLOW_WALK
+        recall.SLOW_WALK = -1
+        self.addCleanup(setattr, recall, "SLOW_WALK", previous)
+        for pattern, want, unwanted in [("^first", "kettle", "teapot"), ("^second", "teapot", "kettle")]:
+            profile("filtered", roots=[{"path": root, "source": "tracker", "names": pattern}])
+            found = search("--profile", "filtered", "porcelain")
+            self.assertIn(want, found)
+            self.assertNotIn(unwanted, found)
+
+    def test_cached_walk_keeps_two_sources_in_one_folder_distinct(self):
+        root = os.path.join(TMP, "split")
+        write(os.path.join(root, "plan.md"), "Porcelain packer")
+        write(os.path.join(root, "memory.md"), "Cardboard sorter")
+        profile("split", roots=[{"path": root, "names": "^plan", "source": "tracker"},
+                                {"path": root, "names": "^memory", "source": "memory"}])
+        self.addCleanup(setattr, recall, "SLOW_WALK", recall.SLOW_WALK)
+        recall.SLOW_WALK = -1
+        # A cached walk must give the same answer as the initial full scan.
+        for _ in range(2):
+            self.assertIn("Cardboard sorter", search("--profile", "split", "--decisions", "sorter"))
+        self.assertNotIn("Cardboard sorter", search("--profile", "split", "--source", "tracker", "sorter"))
+
+    def test_removing_a_source_updates_the_rarity_weights(self):
+        files = [write(os.path.join(TMP, "weights", name), word) for name, word in
+                 [("one.md", "Teapot"), ("two.md", "Kettle")]]
+        profile("weights", files=[{"source": "tracker", "path": p} for p in files])
+        prof = recall.load_profile("weights")
+        with contextlib.closing(recall.connect(prof)) as conn:
+            recall.refresh(conn, prof)
+            before = recall.term_weights(conn, "docs", ["teapot"])["teapot"]
+            os.unlink(files[1])
+            recall.refresh(conn, prof)
+            self.assertLess(recall.term_weights(conn, "docs", ["teapot"])["teapot"], before)
+            self.assertEqual(recall.refresh(conn, prof), 0)
 
 
 class ReplacedDecisionsAreHistory(unittest.TestCase):

@@ -1,6 +1,6 @@
 # Memory and decisions
 
-An agent starts each session knowing nothing about last week. Without help it asks me the same question twice, or quietly reverses something I decided a month ago. Two tools fix that: a decision search and a tracker file.
+An agent starts each session knowing nothing about last week. Without help it asks me the same question twice, or quietly reverses something I decided a month ago. I use a decision search and a tracker file to keep that from happening.
 
 ## Search before recommending
 
@@ -10,7 +10,7 @@ The search matches by words and by meaning. The meaning part runs on a small mod
 
 The agent then cites what it found: the date, the reference and how it bears on the current work. If the search finds nothing, it says so. It never asks me again for a decision that is already recorded.
 
-A hook enforces this. Edits to rule files are blocked until the session has run a search in the last 30 minutes.
+A hook checks for a search in the last 30 minutes before a session edits a rule file. It is a reminder. An internal error can let the edit through.
 
 ## Changing my mind
 
@@ -31,20 +31,22 @@ Agents do not load everything at the start of a session. They search, then read 
 
 ## The code
 
-The search tool is in [tools/decision-search](../tools/decision-search/). It is the code I run, with my folder names, project names and decision text taken out.
+[Run a search](../tools/decision-search/README.md#run-the-example) on an invented log. This public version omits my private files and decisions.
 
 - `recall.py` is the search. `hook.py` holds the hook that blocks rule edits.
 - An invented decision log comes with it, so you can run a search in two minutes.
 - The tests run offline. The meaning search needs a local model and is optional.
 
-The folder's README also lists what the tool does not do. It describes a bug where the tool dropped decisions without any error.
+The [failure report](../tools/decision-search/README.md#what-failed) shows how a decision went missing and why a fresh database hid a second bug.
 
 ## The tracker is the memory
 
-Each substantial task has one Markdown tracker. It holds the objective, the acceptance criteria, what I have approved and in what words, who owns which files, what was validated and what is blocked. The chat is not the memory. The file is.
+Each substantial task has one Markdown tracker. It holds the objective, the acceptance criteria, what I have approved and in what words, who owns which files, what was validated and what is blocked. The next session can pick up from that file.
 
 When a long session's context gets summarised, the coordinator re-reads its rules and the tracker and carries on. The [task tracker template](../templates/task-tracker.md) shows the sections.
 
 ## When to start a fresh session
 
 The coordinator decides this at each natural break, such as a merge or a deploy. It starts fresh when the summary has lost something it needs, when it catches itself re-deriving what was already settled, or when the next step does not need this session's history. It never rotates with a worker running or a live operation open. Its handoff ends with one line I can paste into the next session.
+
+[How I work](../README.md) · Next, [Working with the owner](05-working-with-the-owner.md)

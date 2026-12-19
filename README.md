@@ -1,32 +1,58 @@
-<img src="./assets/readme/banner.webp" width="100%" alt="How I work. The rules my team of AI agents works under. Operating model, review, authority, memory and cost.">
+<p>
+<picture>
+  <source media="(max-width: 720px)" srcset="./assets/readme/guide-header-small.svg">
+  <img src="./assets/readme/banner.webp" width="100%" alt="How I work. The rules my team of AI agents works under. Operating model, review, authority, memory and cost.">
+</picture>
+</p>
 
-# How I work
+I decide what to build and why. I work mainly with Claude Code and Codex. The agents do most of the hands-on work. Before a change can merge, a different agent has to show that it works.
 
-I work with a team of AI agents that I set up and direct. I decide what to build and why, the agents do most of the hands-on work, and a set of written rules controls how that work gets reviewed, merged and released.
+I wrote rules for how agents review, merge and release code. I also use the team for marketing copy, product films, documents and daily operations.
 
-This repository describes those rules. Most of it is about software delivery, because that is where a mistake costs the most. The same setup also runs marketing copy, product films, documents and daily operations.
+## The decision the index missed
 
-Other people working with coding agents may find parts of it useful.
+A search for an old decision came back empty. The decision was still in the file. My index had dropped the end of a long table.
 
-## Where it runs
+**[Run the example](tools/decision-search/README.md#run-the-example)** · [Code](tools/decision-search/recall.py) · [What failed](tools/decision-search/README.md#what-failed)
 
-I use this setup every day as AI Solution Developer at StartNew Technologies, on a web and mobile career-readiness platform, an events platform, a boat marketplace and a marketing site.
+## Who checks the change?
 
-<img src="./assets/readme/numbers.webp" width="100%" alt="At StartNew Technologies: 2,000+ merged pull requests since March 2026. 4 products across web, mobile and cloud. 10,000+ assessment questions curated with AI-assisted checks. 2 agent platforms, each reviewing the other's work.">
+<p>
+<picture>
+  <source media="(max-width: 720px)" srcset="./assets/readme/review-flow-small.svg">
+  <img src="./assets/readme/review-flow.svg" width="100%" alt="A worker writes the change. The coordinator judges review findings. A different worker verifies the result. Failed checks go back to the writer.">
+</picture>
+</p>
 
-<img src="./assets/readme/system.webp" width="100%" alt="What I maintain behind the rules: 12 skills I wrote for recurring jobs, 12 worker profiles each with a fixed model, effort and tool set, 3 review tiers set by the files a change touches, and 1 delivery specification shared by every repository.">
+The coordinator checks each finding against the code. A worker who neither wrote nor fixed the change tests the exact version proposed for merge.
 
-About 1,600 of those pull requests were merged since September 2026. The team is one person directing, agents doing the hands-on work, and a human tester confirming fixes. The product case studies are in [selected-products](https://github.com/gokselkacar/selected-products).
+[Follow the example from brief to decision](docs/08-worked-example.md) · [See the review rules](docs/02-review-and-merge.md)
 
 ## The delivery loop
 
+1. **Plan.** I decide what to build and how to tell whether it works. One coordinator gives each worker a bounded task.
+2. **Build and review.** Workers use separate worktrees. The files they touch determine the review tier. A failed check sends the change back.
+3. **Verify and merge.** The coordinator checks the independent verdict, reviews and CI results against the same commit. The team checks the release in development.
+4. **Release.** The coordinator checks what I authorised for that environment. A human tester checks fixes. After a release, the team checks the live behaviour.
+
+<details>
+<summary>See the full delivery diagram from November 2026</summary>
+
 <img src="./assets/readme/delivery-loop.webp" width="100%" alt="The delivery loop in four stages. 1, Plan, me and the coordinator: scope and acceptance criteria, then the coordinator splits the work into bounded tasks. I decide what gets built. 2, Build and review, agents on their own: a worker writes the change in its own worktree, the coordinator re-runs the checks, reviews are matched to the risk tier, and the coordinator judges each finding. 3, Merge and dev, agents on their own: an independent verdict on the exact commit, the merge gate, a release tag, a deploy to dev, and a check of the live behaviour. 4, Release, agents prepare and I approve: the same tag is deployed to staging, a smoke test runs and a human tester confirms, the same tag is deployed to production, and the live behaviour is checked. Each deploy waits for me. A failed check at any stage sends the change back to the worker, and nothing moves forward until it passes.">
 
-The amber diamonds are checks. On production, a failed check can mean rolling back first and fixing afterwards.
+The amber diamonds mark checks. This diagram shows the approval rules for that setup at the time. On production, a failed check can mean rolling back first.
 
-Three ideas carry most of the weight.
+</details>
 
-<img src="./assets/readme/three-ideas.webp" width="100%" alt="1. One coordinator, many workers: I talk to one session. It hands bounded tasks to workers, and only it may open pull requests, merge or deploy. 2. Reviews inform, the coordinator decides: a review bot or a second model gives a point of view, and the coordinator checks each finding against the code. 3. Done gets a second look: a change counts as done when a worker that did not write it has run it, on the exact commit being merged.">
+## Where I use it
+
+As AI Solution Developer at StartNew Technologies, I lead work on [four products](https://github.com/gokselkacar/selected-products#at-startnew-technologies). I also direct product films and review copy, documents and decisions.
+
+By November 2026, the private repositories had 2,000+ merged pull requests since March. About 1,600 of those had merged since September. These counts cover work across the four products. They don't measure revenue, productivity or how much code any one person wrote.
+
+## Templates
+
+Start with the [worked example](docs/08-worked-example.md). The [worker brief](templates/worker-brief.md) sets the limits. The [task tracker](templates/task-tracker.md) records the evidence. The [decision packet](templates/decision-packet.md) puts an approval in front of me.
 
 ## Pages
 
@@ -40,11 +66,9 @@ Three ideas carry most of the weight.
 | [Cost and quality](docs/06-cost-and-quality.md) | Choosing models, keeping tests honest, keeping the CI bill down |
 | [Where I would start again](docs/07-where-to-start.md) | The order I would set this up in if I started again |
 
-Three templates I use are in this repository: a [worker brief](templates/worker-brief.md), a [decision packet](templates/decision-packet.md) and a [task tracker](templates/task-tracker.md).
+## What stays private
 
-## What is not here
-
-The product source code, my full skill and instruction files, customer details, security configuration and assessment content stay private. This repository gives the method and its shape. The working files contain details that belong to the company and its customers.
+Product source code, customer details, assessment content, security settings and my full agent instructions stay private. The [decision search](tools/decision-search/) includes invented examples you can run locally.
 
 ## Contact
 

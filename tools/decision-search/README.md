@@ -2,19 +2,19 @@
 
 This is the tool behind [Memory and decisions](../../docs/04-memory-and-decisions.md). It searches my recorded decisions, trackers and notes on my own machine. Its hook blocks an edit to a rule file until the agent has searched first.
 
-I use it every day with Claude Code and Codex. This copy has my folder names, project names and decision text taken out. The logic is the same.
+I use decision search with Claude Code and Codex. This public version uses invented examples. It includes an index refresh fix that you can [test offline](#run-the-example).
 
 ## What it does
 
 `recall.py` indexes Markdown files into a local SQLite database and searches them.
 
-- Each dated bullet and each decision row is one entry. A result points to one line, written as `path:line`. The agent reads about 40 lines around it and leaves the rest of the file alone.
+- Each dated bullet and each recognised decision row is one entry. A result points to one line, written as `path:line`. The agent reads about 40 lines around it and leaves the rest of the file alone.
 - An entry ranks by how many of the question's words it holds. Rare words count more. Among close matches the newest comes first.
 - `--decisions` keeps to decisions. That means the decision index, the rows of the decision log, memory notes and lines marked as the owner's words.
 - Entries labelled as replaced, done or expired go into a separate history block. `--history` shows the whole chain, newest first.
 - A profile lists what one project searches. The current folder picks the profile.
 
-The other three files:
+Three related tools share the same profiles.
 
 | File | What it does |
 | --- | --- |
@@ -24,12 +24,33 @@ The other three files:
 
 ## Run the example
 
-You need Python 3.9 or newer. There is nothing to install.
+Use Python 3.9 or newer with SQLite FTS5 on macOS or Linux. The example uses the standard library. From the repository root, run this command.
 
-The `example` folder holds an invented decision log, a decision index and one tracker for a small tea shop. `profiles/example.json` points at them.
+```bash
+python3 -B tools/decision-search/demo.py
+```
+
+[The demo](demo.py) builds an invented tea shop log in a temporary folder. It indexes the log, changes one setting and repeats the search against the same file and database. It turns meaning search off. It does not read your notes or need a model.
+
+```text
+Search for "samovar rentals" in 151 invented decisions.
+Without the row rule | 65/151 complete rows | no match
+With the row rule | 151/151 complete rows | line 155
+| 2026-04-30 | Samovar rentals stop for the winter. | the last row |
+```
+
+The count is the number of complete source rows found in the index. It measures coverage of this table. Line 155 includes four lines above the first decision. The search term appears only in the final row.
+
+[See the regression test](tests/test_decision_search.py#L67-L81) · [Read what failed](#what-failed) · [Follow the review](../../docs/08-worked-example.md)
+
+## Look up a replaced decision
+
+The `example` folder holds an invented decision log, a decision index and one tracker. [The example profile](profiles/example.json) points to them. Run the remaining commands from the tool folder. Use a temporary cache to keep the exercise separate.
 
 ```bash
 cd tools/decision-search
+export AGENT_RECALL_EMBED_MODEL=off
+export AGENT_RECALL_CACHE="$(mktemp -d)"
 ```
 
 ```bash
@@ -46,7 +67,7 @@ The answer lists D-6 as the current decision. D-2 comes under history, because t
     - 2026-01-20 · D-2 · Deploys to production happen on Tuesdays only. · status: superseded by D-6 (2026-03-16)
 ```
 
-More to try:
+Try the history, a single reference and the list of sources.
 
 ```bash
 python3 recall.py --profile example --history deploy
@@ -64,7 +85,7 @@ python3 recall.py --profile example --where
 python3 check.py --profile example
 ```
 
-`check.py` reports two log rows with no index line. I left D-3 and D-4 out of the index so the check has something to find.
+`check.py` reports two log rows with no index line. I left D-3 and D-4 out of the index so the check has something to find. Exit code 1 is expected for this example.
 
 The tests need no model and no network. They write only to a temporary folder.
 
@@ -74,7 +95,7 @@ python3 -m unittest discover -s tests
 
 ## Meaning search is optional
 
-Word search works with nothing else installed. The search can also rank decisions by meaning. For that you need [Ollama](https://ollama.com) running, the `qwen3-embedding:0.6b` model pulled, and `numpy`.
+If you set the variables above, start a fresh shell before trying meaning search. Word search works with nothing else installed. The search can also rank decisions by meaning. For that you need [Ollama](https://ollama.com) running, the `qwen3-embedding:0.6b` model pulled, and `numpy`.
 
 With the model, `budget ceiling` finds the decision about the spending cap, which shares no word with it. Without the model the same search finds nothing, and the last line of the output says the model did not answer.
 
@@ -85,7 +106,7 @@ The model runs on your machine and no text leaves it. Set `AGENT_RECALL_EMBED_MO
 1. Copy `profiles/example.json` and change the paths. `match` lists the folders where this profile applies. `decision_row` is a pattern for one row of your decision log.
 2. Edit `profiles/global.json`. Every profile also searches what it lists, so put your memory notes and global rule files there.
 3. Add the `bin` folder to your `PATH`. It gives you `recall` and `decisions`, the two commands the hook watches for.
-4. Wire the hooks. For Claude Code this goes in `~/.claude/settings.json`:
+4. Wire the hooks. The following example shows the Claude Code settings in `~/.claude/settings.json`.
 
 ```json
 {
@@ -124,10 +145,14 @@ The index and the search receipts live in `~/.cache/agent-recall`, readable by y
 
 On 2026-11-23 I found that the tool had been dropping decisions without any error.
 
-One of my decision logs is a long table with the date in the first column. The indexer knew two kinds of entry: a dated bullet, and a table row that starts with an id such as `D-12`. My rows had no id, so the whole table became one block. A block is cut at 6,000 characters. Every row after the cut was missing from the index.
+One log had a date in its first column. The indexer recognised dated bullets and rows that started with an ID such as `D-12`. It treated the rest of the table as a single block and kept only the first 6,000 characters. In the demo that includes 65 complete decisions and part of the next one. A missing result looked like evidence that nobody had made a decision.
 
-A search for one of those rows returned nothing. That reads the same as "no decision on record", which is the answer an agent trusts most.
+A profile can now specify a `decision_row` pattern. Each matching row becomes its own entry. A table with a different format still needs the right pattern. Long individual entries can still be cut off.
 
-The fix is three lines. A profile says what a decision row looks like, with `decision_row`, and each line that matches becomes its own entry. The test `test_last_row_of_a_long_table_is_found` builds a 150-row table and searches for the last row. It fails if you take the fix out.
+### Why a second search matters
 
-The tool had no tests before that day. I wrote the ones in this folder for this copy.
+A fresh index found the last row. An existing one still missed it after the pattern changed. The refresh used the file modification time to decide whether to parse it again. Even a full folder scan left that timestamp unchanged.
+
+This public copy also checks the parsing settings and the source assigned to each file. A changed folder filter triggers a fresh scan. If two rules split a folder into notes and trackers, repeated searches keep those sources separate. Removing a source updates the document count used to weight search terms. The [tests](tests/test_decision_search.py) cover all three cases and a changed profile with an unchanged file.
+
+[Back to the operating model](../../README.md)

@@ -32,3 +32,5 @@ It sends a phone notification only for an incident, or when everything left is w
 - The final report leads with the outcome, then the changes, the validation and the limits.
 - It separates what was tested locally, what CI confirmed, what is deployed and what was verified live. Those are four different claims.
 - If a step was skipped or a test failed, the report says so with the output.
+
+[How I work](../README.md) · Next, [Cost and quality](06-cost-and-quality.md)

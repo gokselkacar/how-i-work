@@ -37,3 +37,5 @@ Every merge to the main branch runs the full test suite, so the number of merges
 ## One branch model
 
 All four repositories work the same way: the main branch is the only pull request base, branches are short-lived, merges are squashed, and a release is a tag. Agents make fewer mistakes when every repository follows the same rules.
+
+[How I work](../README.md) · Next, [Where I would start again](07-where-to-start.md)
