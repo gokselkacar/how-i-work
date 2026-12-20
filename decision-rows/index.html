@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Where did the last row go? | How I work</title>
+<meta name="description" content="Inspect 151 invented decisions and see how a search changed from no match to finding the last decision on line 155.">
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#0a111d; --paper:#111e30; --ink:#f2f7fc; --muted:#b5c5d8;
+  --teal:#64e2c7; --gold:#ffd083; --red:#ff9c89; --line:#2d4057; --dim:#405672;
+  --mono:"SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font:16px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",sans-serif;
+  background:var(--bg); color:var(--ink);
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; background:radial-gradient(ellipse at 76% 20%,#16333658,transparent 55%)}
+main {width:min(90%,1040px); margin:auto; padding:26px 0 40px}
+header,footer,.over {display:flex; align-items:center; justify-content:space-between; gap:16px}
+header {padding-bottom:20px; border-bottom:1px solid var(--line); font-weight:600}
+footer {margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; flex-wrap:wrap}
+.brand {display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); font-size:17px}
+.brand svg {color:var(--teal)}
+a {text-decoration:none; color:var(--teal); text-underline-offset:4px}
+a:hover {text-decoration:underline}
+:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(33px,4.7vw,53px); line-height:1.1; letter-spacing:-.05em; margin:34px 0 12px; text-wrap:balance}
+h2 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em; font-weight:600}
+.intro {font-size:18px; color:var(--muted); max-width:800px}
+.kicker,.serial {font:bold 12px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--teal)}
+.serial {font-weight:400; color:var(--muted)}
+@media(max-width:620px) {
+  main {width:calc(100% - 32px); padding:20px 0 30px}
+  header {padding-bottom:16px; font-size:14px}
+  .brand {font-size:15px; gap:7px}
+  h1 {margin:28px 0 12px}
+  .intro {font-size:16px}
+  footer {gap:10px}
+}
+
+[hidden] {display:none !important}
+button,input {font:inherit}
+button {cursor:pointer; color:var(--ink); border:1px solid #4a617b; border-radius:9px; background:#142134; padding:10px 16px; font-weight:600; line-height:1.35; min-height:44px}
+button:hover {border-color:var(--teal)}
+button:active {background:#203342}
+button.solid {color:#092019; background:var(--teal); border-color:var(--teal)}
+button.solid:hover {background:#9efbe3}
+input[type=checkbox],input[type=range] {accent-color:var(--teal); cursor:pointer; margin:0}
+input[type=checkbox] {width:19px; height:19px; flex-shrink:0}
+.choices {display:flex; border:1px solid var(--line); border-radius:12px; padding:4px; background:#09131f; gap:4px}
+.choices label {flex:1; cursor:pointer; position:relative; display:flex}
+.choices span {display:flex; align-items:center; justify-content:center; min-height:43px; font-weight:600; border-radius:8px; padding:8px 14px; width:100%; text-align:center; line-height:1.25}
+.choices input {position:absolute; opacity:0; width:1px; height:1px}
+.choices input:checked+span {background:#25413f; color:#86f2d9; box-shadow:inset 0 0 0 1px #3e8b80}
+.choices input:focus-visible+span {outline:3px solid var(--gold); outline-offset:2px}
+.choices label:hover span {background-color:#1b3443}
+.panel {margin:28px 0; border:1px solid #344a62; border-radius:18px; background:linear-gradient(120deg,#121f31,#10232c); padding:26px 28px}
+.panel h2 {font-size:24px}
+.bodycopy {color:var(--muted); margin-top:8px; max-width:810px}
+.bodycopy strong {color:var(--ink)}
+.kicker {margin-bottom:6px}
+aside h2 {font-size:21px}
+aside a,.bodycopy a {text-decoration:underline}
+.pos {color:var(--teal)}
+.wait {color:var(--gold)}
+.fail {color:var(--red)}
+code,.mono {font-family:var(--mono); font-size:.9em}
+@media(max-width:760px) {
+  .panel {padding:20px; margin:24px 0}
+  .choices {font-size:15px; width:100%}
+  .choices span {padding:8px 10px}
+}
+@media(max-width:490px) {
+  .panel {padding:17px 15px; border-radius:15px}
+  .choices {font-size:14px}
+  .choices span {padding:8px 6px}
+  button {padding:9px 12px; font-size:15px}
+  .panel h2 {font-size:22px}
+}
+.top {display:grid; grid-template-columns:1fr minmax(320px,43%); gap:22px; align-items:center}
+.map-layout {display:grid; grid-template-columns:1.23fr 1fr; gap:34px; margin:24px 0 22px; align-items:center}
+#matrix {display:grid; grid-template-columns:repeat(19,1fr); touch-action:manipulation; gap:4px; padding:4px 3px; cursor:crosshair}
+.bit {aspect-ratio:1.18; border-radius:3px; background:#283951; outline:1px solid #4e6582; outline-offset:-1px}
+.bit[data-kind="full"],.legend .full {background:var(--teal); outline:none}
+.bit[data-kind="partial"],.legend .partial {background:repeating-linear-gradient(125deg,var(--gold) 0 3px,#6c5034 3px 5px); outline:none}
+.bit[data-selected] {outline:2px solid white; outline-offset:1px; box-shadow:inset 0 0 0 2px #0a111d; border-radius:50%}
+.bit:hover {box-shadow:inset 0 0 0 2px white}
+.legend {margin:13px 0 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px 12px; color:var(--muted); font-size:14px}
+.legend span {display:inline-flex; align-items:center; gap:7px}
+.legend i {display:inline-block; width:12px; height:12px; border-radius:2px; background:#283951; outline:1px solid #59708d}
+.readout {background:#0b1624; border:1px solid #354861; border-radius:13px; padding:20px 22px; align-self:stretch}
+.counter {font:600 17px/1.3 var(--mono); color:var(--muted)}
+.counter strong {font:bold 38px/1.2 var(--mono); letter-spacing:-.055em; color:var(--ink)}
+#search-report {border-top:1px solid #31465c; margin-top:16px; padding-top:15px}
+#search-report p {font-size:15px; color:var(--muted)}
+#search-report strong {display:block; font-size:22px; margin:3px 0 0}
+#search-report code {color:var(--ink)}
+.inspect {border-top:1px solid #374d61; padding-top:21px}
+.inspect-head {display:flex; gap:12px; justify-content:space-between; align-items:center}
+.shortcuts {display:flex; gap:8px}
+.shortcuts button {padding:7px 13px; font-size:14px; font-family:var(--mono)}
+.shortcuts button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--teal); color:var(--teal); background:#1a373d; border-color:var(--teal)}
+#row {width:100%; min-height:40px; display:block; margin:5px 0 6px}
+.log {border-left:3px solid var(--dim); padding-left:15px}
+#decision {font-weight:600; font-size:18px; margin-top:4px; overflow-wrap:anywhere}
+#line {color:var(--muted); font-size:13px; font-family:var(--mono)}
+#kept {margin-top:4px; overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference) {
+  .bit {transition:background-color .32s ease, outline-color .3s ease; transition-delay:var(--delay,0s)}
+  .readout.update {animation:reveal .4s ease-out}
+  @keyframes reveal {from{transform:translateY(4px);opacity:.72}to{transform:none;opacity:1}}
+}
+@media(max-width:880px) {
+  .map-layout {gap:18px}
+  .top {grid-template-columns:1fr 1fr}
+  .readout {padding:15px}
+  .bit {aspect-ratio:1}
+}
+@media(max-width:740px) {
+  .top,.map-layout {display:flex; flex-direction:column; gap:14px; align-items:stretch}
+  .top {flex-direction:column-reverse}
+  .map-layout {margin:12px 0 18px}
+  .choices {width:100%}
+  #matrix {gap:4px}
+  .bit {aspect-ratio:1.2}
+  .legend {font-size:13px; margin-top:9px}
+  .readout {display:flex; align-items:center; justify-content:space-between; gap:10px}
+  #search-report {border-top:none; margin:0; padding:0}
+  #search-report code {display:block}
+  #search-report strong {font-size:18px}
+  .counter strong {font-size:30px}
+  .inspect-head {flex-wrap:wrap; gap:8px}
+  .shortcuts {gap:6px}
+  .shortcuts button {padding:7px 10px}
+  #decision {font-size:16px}
+}
+@media(max-width:490px) {
+  .readout {display:block; padding:12px 14px}
+  #search-report {border-top:1px solid var(--line); padding-top:9px; margin-top:7px}
+  #search-report code {display:inline}
+  .readout .kicker {display:inline; margin-right:4px; font-size:11px}
+  .counter {font-size:15px}
+  .counter strong {font-size:23px}
+  .readout>div:first-child {display:flex; align-items:center; justify-content:space-between; gap:6px}
+  .legend {gap:5px 10px; font-size:12px}
+  .legend span {gap:5px}
+  .legend i {width:10px; height:10px}
+}
+@media(max-width:365px) {
+  .readout>div:first-child {display:block}
+  .bit {aspect-ratio:1; border-radius:2px}
+  #matrix {gap:3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="../"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a><a href="https://github.com/gokselkacar/how-i-work">GitHub <span aria-hidden="true">↗</span></a></header>
+<h1>Where did the last row go?</h1>
+<p class="intro">The search for “samovar rentals” came back empty. The decision was on line 155. Switch the rule, then pick a square or move the slider.</p>
+<section class="panel" aria-label="Compare two recorded searches" id="demo" hidden>
+  <div class="top">
+    <div><p class="kicker">One square per decision</p><h2>151 rows in the same file</h2></div>
+    <div class="choices" role="radiogroup" aria-label="How the index reads the table">
+      <label><input name="rule" value="0" type="radio" checked><span>Whole table</span></label>
+      <label><input name="rule" value="1" type="radio"><span>Each dated row</span></label>
+    </div>
+  </div>
+  <div class="map-layout">
+    <div>
+      <div id="matrix" aria-hidden="true"></div>
+      <div class="legend" aria-hidden="true"><span><i class="full"></i>Complete</span><span><i class="partial"></i>Partial</span><span><i></i>Missing</span></div>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <div><p class="kicker">Complete rows</p><div class="counter"><strong id="count">65</strong> / 151</div></div>
+      <div id="search-report"><p>Search for <code>samovar rentals</code></p><strong id="result"></strong></div>
+    </div>
+  </div>
+  <div class="inspect">
+    <div class="inspect-head">
+      <h2><label for="row" id="row-label">Inspect row <span id="number">151</span></label></h2>
+      <div role="group" aria-label="Jump to a row" class="shortcuts">
+        <button type="button" data-row="65" aria-label="Row 65">65</button>
+        <button type="button" data-row="66" aria-label="Row 66">66</button>
+        <button type="button" data-row="151" aria-label="Row 151">151</button>
+      </div>
+    </div>
+    <input type="range" min="1" max="151" value="151" id="row" aria-label="Inspect a row" aria-describedby="line decision kept">
+    <div class="log" aria-live="polite" aria-atomic="true">
+      <p id="line"></p><p id="decision"></p><p id="kept"></p>
+    </div>
+  </div>
+</section>
+<noscript><p class="bodycopy">The first search kept 65 complete rows and part of row 66. It found no match. With the dated-row rule, all 151 rows were complete and the search found “Samovar rentals stop for the winter.” on line 155. Enable JavaScript to inspect individual rows.</p></noscript>
+<aside>
+  <h2>Why the search changed</h2>
+  <p class="bodycopy">The index cut the table off at 6,000 characters, partway through row 66. The new rule reads each dated row separately. In the public tool, changing that rule now refreshes the index even when the file stays the same.</p>
+  <p class="bodycopy">These are two recorded runs of the <a href="https://github.com/gokselkacar/how-i-work/blob/main/tools/decision-search/demo.py">public Python example</a>. Both used the same invented tea shop log, database and word search. The file has four lines above the data, so row 151 is on line 155.</p>
+</aside>
+<footer><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/08-worked-example.md">Read the fix <span aria-hidden="true">↗</span></a><a href="../decision-check/">Compare the nine checks <span aria-hidden="true">→</span></a></footer>
+</main>
+<script type="application/json" id="recorded">
+{"rows":[
+"| 2026-03-01 | Routine decision 0 about packing, labels and the weekly order. | note 0 |",
+"| 2026-03-02 | Routine decision 1 about packing, labels and the weekly order. | note 1 |",
+"| 2026-03-03 | Routine decision 2 about packing, labels and the weekly order. | note 2 |",
+"| 2026-03-04 | Routine decision 3 about packing, labels and the weekly order. | note 3 |",
+"| 2026-03-05 | Routine decision 4 about packing, labels and the weekly order. | note 4 |",
+"| 2026-03-06 | Routine decision 5 about packing, labels and the weekly order. | note 5 |",
+"| 2026-03-07 | Routine decision 6 about packing, labels and the weekly order. | note 6 |",
+"| 2026-03-08 | Routine decision 7 about packing, labels and the weekly order. | note 7 |",
+"| 2026-03-09 | Routine decision 8 about packing, labels and the weekly order. | note 8 |",
+"| 2026-03-10 | Routine decision 9 about packing, labels and the weekly order. | note 9 |",
+"| 2026-03-11 | Routine decision 10 about packing, labels and the weekly order. | note 10 |",
+"| 2026-03-12 | Routine decision 11 about packing, labels and the weekly order. | note 11 |",
+"| 2026-03-13 | Routine decision 12 about packing, labels and the weekly order. | note 12 |",
+"| 2026-03-14 | Routine decision 13 about packing, labels and the weekly order. | note 13 |",
+"| 2026-03-15 | Routine decision 14 about packing, labels and the weekly order. | note 14 |",
+"| 2026-03-16 | Routine decision 15 about packing, labels and the weekly order. | note 15 |",
+"| 2026-03-17 | Routine decision 16 about packing, labels and the weekly order. | note 16 |",
+"| 2026-03-18 | Routine decision 17 about packing, labels and the weekly order. | note 17 |",
+"| 2026-03-19 | Routine decision 18 about packing, labels and the weekly order. | note 18 |",
+"| 2026-03-20 | Routine decision 19 about packing, labels and the weekly order. | note 19 |",
+"| 2026-03-21 | Routine decision 20 about packing, labels and the weekly order. | note 20 |",
+"| 2026-03-22 | Routine decision 21 about packing, labels and the weekly order. | note 21 |",
+"| 2026-03-23 | Routine decision 22 about packing, labels and the weekly order. | note 22 |",
+"| 2026-03-24 | Routine decision 23 about packing, labels and the weekly order. | note 23 |",
+"| 2026-03-25 | Routine decision 24 about packing, labels and the weekly order. | note 24 |",
+"| 2026-03-26 | Routine decision 25 about packing, labels and the weekly order. | note 25 |",
+"| 2026-03-27 | Routine decision 26 about packing, labels and the weekly order. | note 26 |",
+"| 2026-03-28 | Routine decision 27 about packing, labels and the weekly order. | note 27 |",
+"| 2026-03-01 | Routine decision 28 about packing, labels and the weekly order. | note 28 |",
+"| 2026-03-02 | Routine decision 29 about packing, labels and the weekly order. | note 29 |",
+"| 2026-03-03 | Routine decision 30 about packing, labels and the weekly order. | note 30 |",
+"| 2026-03-04 | Routine decision 31 about packing, labels and the weekly order. | note 31 |",
+"| 2026-03-05 | Routine decision 32 about packing, labels and the weekly order. | note 32 |",
+"| 2026-03-06 | Routine decision 33 about packing, labels and the weekly order. | note 33 |",
+"| 2026-03-07 | Routine decision 34 about packing, labels and the weekly order. | note 34 |",
+"| 2026-03-08 | Routine decision 35 about packing, labels and the weekly order. | note 35 |",
+"| 2026-03-09 | Routine decision 36 about packing, labels and the weekly order. | note 36 |",
+"| 2026-03-10 | Routine decision 37 about packing, labels and the weekly order. | note 37 |",
+"| 2026-03-11 | Routine decision 38 about packing, labels and the weekly order. | note 38 |",
+"| 2026-03-12 | Routine decision 39 about packing, labels and the weekly order. | note 39 |",
+"| 2026-03-13 | Routine decision 40 about packing, labels and the weekly order. | note 40 |",
+"| 2026-03-14 | Routine decision 41 about packing, labels and the weekly order. | note 41 |",
+"| 2026-03-15 | Routine decision 42 about packing, labels and the weekly order. | note 42 |",
+"| 2026-03-16 | Routine decision 43 about packing, labels and the weekly order. | note 43 |",
+"| 2026-03-17 | Routine decision 44 about packing, labels and the weekly order. | note 44 |",
+"| 2026-03-18 | Routine decision 45 about packing, labels and the weekly order. | note 45 |",
+"| 2026-03-19 | Routine decision 46 about packing, labels and the weekly order. | note 46 |",
+"| 2026-03-20 | Routine decision 47 about packing, labels and the weekly order. | note 47 |",
+"| 2026-03-21 | Routine decision 48 about packing, labels and the weekly order. | note 48 |",
+"| 2026-03-22 | Routine decision 49 about packing, labels and the weekly order. | note 49 |",
+"| 2026-03-23 | Routine decision 50 about packing, labels and the weekly order. | note 50 |",
+"| 2026-03-24 | Routine decision 51 about packing, labels and the weekly order. | note 51 |",
+"| 2026-03-25 | Routine decision 52 about packing, labels and the weekly order. | note 52 |",
+"| 2026-03-26 | Routine decision 53 about packing, labels and the weekly order. | note 53 |",
+"| 2026-03-27 | Routine decision 54 about packing, labels and the weekly order. | note 54 |",
+"| 2026-03-28 | Routine decision 55 about packing, labels and the weekly order. | note 55 |",
+"| 2026-03-01 | Routine decision 56 about packing, labels and the weekly order. | note 56 |",
+"| 2026-03-02 | Routine decision 57 about packing, labels and the weekly order. | note 57 |",
+"| 2026-03-03 | Routine decision 58 about packing, labels and the weekly order. | note 58 |",
+"| 2026-03-04 | Routine decision 59 about packing, labels and the weekly order. | note 59 |",
+"| 2026-03-05 | Routine decision 60 about packing, labels and the weekly order. | note 60 |",
+"| 2026-03-06 | Routine decision 61 about packing, labels and the weekly order. | note 61 |",
+"| 2026-03-07 | Routine decision 62 about packing, labels and the weekly order. | note 62 |",
+"| 2026-03-08 | Routine decision 63 about packing, labels and the weekly order. | note 63 |",
+"| 2026-03-09 | Routine decision 64 about packing, labels and the weekly order. | note 64 |",
+"| 2026-03-10 | Routine decision 65 about packing, labels and the weekly order. | note 65 |",
+"| 2026-03-11 | Routine decision 66 about packing, labels and the weekly order. | note 66 |",
+"| 2026-03-12 | Routine decision 67 about packing, labels and the weekly order. | note 67 |",
+"| 2026-03-13 | Routine decision 68 about packing, labels and the weekly order. | note 68 |",
+"| 2026-03-14 | Routine decision 69 about packing, labels and the weekly order. | note 69 |",
+"| 2026-03-15 | Routine decision 70 about packing, labels and the weekly order. | note 70 |",
+"| 2026-03-16 | Routine decision 71 about packing, labels and the weekly order. | note 71 |",
+"| 2026-03-17 | Routine decision 72 about packing, labels and the weekly order. | note 72 |",
+"| 2026-03-18 | Routine decision 73 about packing, labels and the weekly order. | note 73 |",
+"| 2026-03-19 | Routine decision 74 about packing, labels and the weekly order. | note 74 |",
+"| 2026-03-20 | Routine decision 75 about packing, labels and the weekly order. | note 75 |",
+"| 2026-03-21 | Routine decision 76 about packing, labels and the weekly order. | note 76 |",
+"| 2026-03-22 | Routine decision 77 about packing, labels and the weekly order. | note 77 |",
+"| 2026-03-23 | Routine decision 78 about packing, labels and the weekly order. | note 78 |",
+"| 2026-03-24 | Routine decision 79 about packing, labels and the weekly order. | note 79 |",
+"| 2026-03-25 | Routine decision 80 about packing, labels and the weekly order. | note 80 |",
+"| 2026-03-26 | Routine decision 81 about packing, labels and the weekly order. | note 81 |",
+"| 2026-03-27 | Routine decision 82 about packing, labels and the weekly order. | note 82 |",
+"| 2026-03-28 | Routine decision 83 about packing, labels and the weekly order. | note 83 |",
+"| 2026-03-01 | Routine decision 84 about packing, labels and the weekly order. | note 84 |",
+"| 2026-03-02 | Routine decision 85 about packing, labels and the weekly order. | note 85 |",
+"| 2026-03-03 | Routine decision 86 about packing, labels and the weekly order. | note 86 |",
+"| 2026-03-04 | Routine decision 87 about packing, labels and the weekly order. | note 87 |",
+"| 2026-03-05 | Routine decision 88 about packing, labels and the weekly order. | note 88 |",
+"| 2026-03-06 | Routine decision 89 about packing, labels and the weekly order. | note 89 |",
+"| 2026-03-07 | Routine decision 90 about packing, labels and the weekly order. | note 90 |",
+"| 2026-03-08 | Routine decision 91 about packing, labels and the weekly order. | note 91 |",
+"| 2026-03-09 | Routine decision 92 about packing, labels and the weekly order. | note 92 |",
+"| 2026-03-10 | Routine decision 93 about packing, labels and the weekly order. | note 93 |",
+"| 2026-03-11 | Routine decision 94 about packing, labels and the weekly order. | note 94 |",
+"| 2026-03-12 | Routine decision 95 about packing, labels and the weekly order. | note 95 |",
+"| 2026-03-13 | Routine decision 96 about packing, labels and the weekly order. | note 96 |",
+"| 2026-03-14 | Routine decision 97 about packing, labels and the weekly order. | note 97 |",
+"| 2026-03-15 | Routine decision 98 about packing, labels and the weekly order. | note 98 |",
+"| 2026-03-16 | Routine decision 99 about packing, labels and the weekly order. | note 99 |",
+"| 2026-03-17 | Routine decision 100 about packing, labels and the weekly order. | note 100 |",
+"| 2026-03-18 | Routine decision 101 about packing, labels and the weekly order. | note 101 |",
+"| 2026-03-19 | Routine decision 102 about packing, labels and the weekly order. | note 102 |",
+"| 2026-03-20 | Routine decision 103 about packing, labels and the weekly order. | note 103 |",
+"| 2026-03-21 | Routine decision 104 about packing, labels and the weekly order. | note 104 |",
+"| 2026-03-22 | Routine decision 105 about packing, labels and the weekly order. | note 105 |",
+"| 2026-03-23 | Routine decision 106 about packing, labels and the weekly order. | note 106 |",
+"| 2026-03-24 | Routine decision 107 about packing, labels and the weekly order. | note 107 |",
+"| 2026-03-25 | Routine decision 108 about packing, labels and the weekly order. | note 108 |",
+"| 2026-03-26 | Routine decision 109 about packing, labels and the weekly order. | note 109 |",
+"| 2026-03-27 | Routine decision 110 about packing, labels and the weekly order. | note 110 |",
+"| 2026-03-28 | Routine decision 111 about packing, labels and the weekly order. | note 111 |",
+"| 2026-03-01 | Routine decision 112 about packing, labels and the weekly order. | note 112 |",
+"| 2026-03-02 | Routine decision 113 about packing, labels and the weekly order. | note 113 |",
+"| 2026-03-03 | Routine decision 114 about packing, labels and the weekly order. | note 114 |",
+"| 2026-03-04 | Routine decision 115 about packing, labels and the weekly order. | note 115 |",
+"| 2026-03-05 | Routine decision 116 about packing, labels and the weekly order. | note 116 |",
+"| 2026-03-06 | Routine decision 117 about packing, labels and the weekly order. | note 117 |",
+"| 2026-03-07 | Routine decision 118 about packing, labels and the weekly order. | note 118 |",
+"| 2026-03-08 | Routine decision 119 about packing, labels and the weekly order. | note 119 |",
+"| 2026-03-09 | Routine decision 120 about packing, labels and the weekly order. | note 120 |",
+"| 2026-03-10 | Routine decision 121 about packing, labels and the weekly order. | note 121 |",
+"| 2026-03-11 | Routine decision 122 about packing, labels and the weekly order. | note 122 |",
+"| 2026-03-12 | Routine decision 123 about packing, labels and the weekly order. | note 123 |",
+"| 2026-03-13 | Routine decision 124 about packing, labels and the weekly order. | note 124 |",
+"| 2026-03-14 | Routine decision 125 about packing, labels and the weekly order. | note 125 |",
+"| 2026-03-15 | Routine decision 126 about packing, labels and the weekly order. | note 126 |",
+"| 2026-03-16 | Routine decision 127 about packing, labels and the weekly order. | note 127 |",
+"| 2026-03-17 | Routine decision 128 about packing, labels and the weekly order. | note 128 |",
+"| 2026-03-18 | Routine decision 129 about packing, labels and the weekly order. | note 129 |",
+"| 2026-03-19 | Routine decision 130 about packing, labels and the weekly order. | note 130 |",
+"| 2026-03-20 | Routine decision 131 about packing, labels and the weekly order. | note 131 |",
+"| 2026-03-21 | Routine decision 132 about packing, labels and the weekly order. | note 132 |",
+"| 2026-03-22 | Routine decision 133 about packing, labels and the weekly order. | note 133 |",
+"| 2026-03-23 | Routine decision 134 about packing, labels and the weekly order. | note 134 |",
+"| 2026-03-24 | Routine decision 135 about packing, labels and the weekly order. | note 135 |",
+"| 2026-03-25 | Routine decision 136 about packing, labels and the weekly order. | note 136 |",
+"| 2026-03-26 | Routine decision 137 about packing, labels and the weekly order. | note 137 |",
+"| 2026-03-27 | Routine decision 138 about packing, labels and the weekly order. | note 138 |",
+"| 2026-03-28 | Routine decision 139 about packing, labels and the weekly order. | note 139 |",
+"| 2026-03-01 | Routine decision 140 about packing, labels and the weekly order. | note 140 |",
+"| 2026-03-02 | Routine decision 141 about packing, labels and the weekly order. | note 141 |",
+"| 2026-03-03 | Routine decision 142 about packing, labels and the weekly order. | note 142 |",
+"| 2026-03-04 | Routine decision 143 about packing, labels and the weekly order. | note 143 |",
+"| 2026-03-05 | Routine decision 144 about packing, labels and the weekly order. | note 144 |",
+"| 2026-03-06 | Routine decision 145 about packing, labels and the weekly order. | note 145 |",
+"| 2026-03-07 | Routine decision 146 about packing, labels and the weekly order. | note 146 |",
+"| 2026-03-08 | Routine decision 147 about packing, labels and the weekly order. | note 147 |",
+"| 2026-03-09 | Routine decision 148 about packing, labels and the weekly order. | note 148 |",
+"| 2026-03-10 | Routine decision 149 about packing, labels and the weekly order. | note 149 |",
+"| 2026-04-30 | Samovar rentals stop for the winter. | the last row |"],
+"runs":[{"complete": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65], "partial": [[66, "| 2026-03-10 | Routine decision 65 about packing, l"]], "line": null}, {"complete": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151], "partial": [], "line": 155}]}
+</script>
+<script>
+// These are snapshots from the same demo.py run. No visitor files are read.
+const {rows, runs} = JSON.parse(document.querySelector('#recorded').textContent);
+const $ = selector => document.querySelector(selector);
+const slider = $('#row');
+const quick = [...document.querySelectorAll('[data-row]')];
+const matrix = $('#matrix');
+const report = $('.readout');
+const cells = rows.map((_, i) => {
+  const cell = document.createElement('span');
+  cell.className = 'bit';
+  cell.dataset.n = i + 1;
+  cell.style.setProperty('--delay', Math.floor(i/19) * 36 + 'ms');
+  matrix.append(cell);
+  return cell;
+});
+let run;
+let previous;
+function inspect(n) {
+  if (previous) previous.removeAttribute('data-selected');
+  const cell = cells[n - 1];
+  cell.setAttribute('data-selected', '');
+  previous = cell;
+  slider.value = n;
+  $('#number').textContent = n;
+  for (const btn of quick) btn.setAttribute('aria-pressed', Number(btn.dataset.row) === n);
+  const [, date, decision, note] = rows[n - 1].split('|').map(x => x.trim());
+  $('#line').textContent = 'Line ' + (n + 4) + ' · ' + date + ' · ' + note;
+  $('#decision').textContent = decision;
+  const partial = run.partial.find(([position]) => n === position);
+  const kept = $('#kept');
+  if (cell.dataset.kind === 'full') {
+    kept.textContent = 'The index kept the whole row.';
+    kept.className = 'pos';
+  } else if (partial) {
+    kept.textContent = 'The index stopped after “' + partial[1].split('|').pop().trim() + '”.';
+    kept.className = 'wait';
+  } else {
+    kept.textContent = 'This row is in the file but missing from the index.';
+    kept.className = 'wait';
+  }
+  slider.setAttribute('aria-valuetext', 'Row ' + n + ' of ' + rows.length + ', ' + cell.dataset.kind);
+}
+function compare() {
+  run = runs[Number($('input[name=rule]:checked').value)];
+  const complete = new Set(run.complete);
+  const partial = new Set(run.partial.map(([n]) => n));
+  cells.forEach((cell, i) => {
+    const n = i + 1;
+    cell.dataset.kind = complete.has(n) ? 'full' : partial.has(n) ? 'partial' : 'missing';
+    cell.title = 'Row ' + n + ' · ' + cell.dataset.kind;
+  });
+  $('#count').textContent = complete.size;
+  $('#result').textContent = run.line ? 'Found on line ' + run.line : 'No match';
+  $('#result').className = run.line ? 'pos' : 'wait';
+  inspect(Number(slider.value));
+  report.classList.add('update');
+}
+report.addEventListener('animationend', () => report.classList.remove('update'));
+matrix.addEventListener('click', event => {
+  const n = event.target.dataset.n;
+  if (n) inspect(Number(n));
+});
+for (const btn of quick) btn.addEventListener('click', () => inspect(Number(btn.dataset.row)));
+for (const mode of document.querySelectorAll('input[name=rule]')) mode.addEventListener('change', compare);
+slider.addEventListener('input', () => inspect(Number(slider.value)));
+compare();
+$('#demo').hidden = false;
+</script>
+</body>
+</html>

@@ -80,11 +80,19 @@ footer { color:var(--muted); border-top:1px solid var(--line); padding-top:22px;
   .totals { display:block }
   .totals span { display:block }
 }
+
+a.brand {color:var(--ink); text-decoration:none}
+a.brand:hover {text-decoration:underline; text-underline-offset:4px}
+a:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
+.links {display:flex; gap:12px 20px; flex-wrap:wrap; justify-content:space-between; align-items:center}
+.links {margin-top:25px; padding-top:20px; border-top:1px solid var(--line); font-size:14px}
+.links a {color:var(--green); text-decoration:none}
+.links a:hover {text-decoration:underline}
 </style>
 </head>
 <body>
 <main>
-<header><div><svg viewBox="0 0 28 28" width="27" height="27" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M19 19l7 7M8 12l3 3 5-6"/></svg>Decision search</div><small>Invented records</small></header>
+<header><a class="brand" href="../"><svg viewBox="0 0 28 28" width="27" height="27" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M19 19l7 7M8 12l3 3 5-6"/></svg>All examples</a><small>Invented records</small></header>
 <h1>Which decision still applies?</h1>
 <p class="intro">A print shop changed its shipping schedule. Even with the right answer first, the old rule can still look current.</p>
 <section class="panel" aria-label="Compare two copies of the decision index">
@@ -127,6 +135,7 @@ footer { color:var(--muted); border-top:1px solid var(--line); padding-top:22px;
 <p><strong>Expected</strong> · No hint</p><p><strong>Returned</strong> · No hint</p></details>
 <!-- results end -->
 <footer>These checks use invented records from two projects and word search only. The two views show recorded runs. Open a question to compare its expected and actual results. The search checks require the exact first answer and reject any old shop rule shown as current. A separate check confirms the hook can attach a relevant hint.</footer>
+<nav class="links" aria-label="More examples"><a href="https://github.com/gokselkacar/how-i-work/blob/main/tools/decision-search/evaluate.py">Read the test code <span aria-hidden="true">↗</span></a><a href="../review/">Try the review <span aria-hidden="true">→</span></a></nav>
 </main>
 </body>
 </html>

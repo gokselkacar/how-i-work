@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can this change merge? | How I work</title>
+<meta name="description" content="Change the risk, add a commit and see which checks count toward a merge in my AI agent workflow.">
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#0a111d; --paper:#111e30; --ink:#f2f7fc; --muted:#b5c5d8;
+  --teal:#64e2c7; --gold:#ffd083; --red:#ff9c89; --line:#2d4057; --dim:#405672;
+  --mono:"SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font:16px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",sans-serif;
+  background:var(--bg); color:var(--ink);
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; background:radial-gradient(ellipse at 76% 20%,#16333658,transparent 55%)}
+main {width:min(90%,1040px); margin:auto; padding:26px 0 40px}
+header,footer,.over {display:flex; align-items:center; justify-content:space-between; gap:16px}
+header {padding-bottom:20px; border-bottom:1px solid var(--line); font-weight:600}
+footer {margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; flex-wrap:wrap}
+.brand {display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); font-size:17px}
+.brand svg {color:var(--teal)}
+a {text-decoration:none; color:var(--teal); text-underline-offset:4px}
+a:hover {text-decoration:underline}
+:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(33px,4.7vw,53px); line-height:1.1; letter-spacing:-.05em; margin:34px 0 12px; text-wrap:balance}
+h2 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em; font-weight:600}
+.intro {font-size:18px; color:var(--muted); max-width:800px}
+.kicker,.serial {font:bold 12px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--teal)}
+.serial {font-weight:400; color:var(--muted)}
+@media(max-width:620px) {
+  main {width:calc(100% - 32px); padding:20px 0 30px}
+  header {padding-bottom:16px; font-size:14px}
+  .brand {font-size:15px; gap:7px}
+  h1 {margin:28px 0 12px}
+  .intro {font-size:16px}
+  footer {gap:10px}
+}
+
+[hidden] {display:none !important}
+button,input {font:inherit}
+button {cursor:pointer; color:var(--ink); border:1px solid #4a617b; border-radius:9px; background:#142134; padding:10px 16px; font-weight:600; line-height:1.35; min-height:44px}
+button:hover {border-color:var(--teal)}
+button:active {background:#203342}
+button.solid {color:#092019; background:var(--teal); border-color:var(--teal)}
+button.solid:hover {background:#9efbe3}
+input[type=checkbox],input[type=range] {accent-color:var(--teal); cursor:pointer; margin:0}
+input[type=checkbox] {width:19px; height:19px; flex-shrink:0}
+.choices {display:flex; border:1px solid var(--line); border-radius:12px; padding:4px; background:#09131f; gap:4px}
+.choices label {flex:1; cursor:pointer; position:relative; display:flex}
+.choices span {display:flex; align-items:center; justify-content:center; min-height:43px; font-weight:600; border-radius:8px; padding:8px 14px; width:100%; text-align:center; line-height:1.25}
+.choices input {position:absolute; opacity:0; width:1px; height:1px}
+.choices input:checked+span {background:#25413f; color:#86f2d9; box-shadow:inset 0 0 0 1px #3e8b80}
+.choices input:focus-visible+span {outline:3px solid var(--gold); outline-offset:2px}
+.choices label:hover span {background-color:#1b3443}
+.panel {margin:28px 0; border:1px solid #344a62; border-radius:18px; background:linear-gradient(120deg,#121f31,#10232c); padding:26px 28px}
+.panel h2 {font-size:24px}
+.bodycopy {color:var(--muted); margin-top:8px; max-width:810px}
+.bodycopy strong {color:var(--ink)}
+.kicker {margin-bottom:6px}
+aside h2 {font-size:21px}
+aside a,.bodycopy a {text-decoration:underline}
+.pos {color:var(--teal)}
+.wait {color:var(--gold)}
+.fail {color:var(--red)}
+code,.mono {font-family:var(--mono); font-size:.9em}
+@media(max-width:760px) {
+  .panel {padding:20px; margin:24px 0}
+  .choices {font-size:15px; width:100%}
+  .choices span {padding:8px 10px}
+}
+@media(max-width:490px) {
+  .panel {padding:17px 15px; border-radius:15px}
+  .choices {font-size:14px}
+  .choices span {padding:8px 6px}
+  button {padding:9px 12px; font-size:15px}
+  .panel h2 {font-size:22px}
+}
+.top,.controls,.controls>div,.challenge,.model-actions,.commits,.bar {display:flex; align-items:center; gap:12px}
+.top,.controls {justify-content:space-between}
+.top .kicker {margin:0}
+.choices {width:58%}
+.bar {border:1px solid #344a61; border-radius:14px; background:#0b1624; margin:22px 0 8px; padding:22px 24px; gap:34px}
+.commits {flex-shrink:0; color:var(--gold); justify-content:center; gap:5px; min-width:32%}
+.commits div {display:flex; flex-direction:column; align-items:center; gap:6px; font:13px/1.3 var(--mono)}
+.commits div:first-child {color:var(--muted)}
+.commits svg {width:clamp(74px,9vw,132px); margin-bottom:21px}
+.node {display:grid; place-items:center; width:48px; height:48px; border-radius:50%; font:600 19px/1 var(--mono); color:inherit; border:2px solid currentColor; background:#182839}
+.now {background:#33291f}
+.ready .now {background:#143633}
+.ready .commits,.ready .kicker,.ready h2 {color:var(--teal)}
+.stopped .commits,.stopped .kicker,.stopped h2 {color:var(--red)}
+.verdict {border-left:1px solid #374a60; padding-left:32px; flex:1}
+.verdict .kicker {color:var(--muted); margin-bottom:4px}
+.verdict h2 {font-size:clamp(22px,2.5vw,28px)}
+.bar:not(.ready):not(.stopped) .verdict h2 {color:var(--gold)}
+#why {margin-top:5px; color:var(--muted); font-size:15px}
+.checks {list-style:none; margin:0; padding:0}
+.checks li {display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:15px; padding:16px 0; border-bottom:1px solid #324659}
+h3 {font-size:18px; font-weight:600; line-height:1.25; letter-spacing:-.02em}
+li p {color:var(--muted); font-size:15px; margin-top:4px}
+.checks button {font-size:15px}
+button[aria-disabled="true"] {background:#152f33; color:#8beeda; border-color:#366e6a; cursor:default}
+.indicator {border:1.5px solid currentColor; font:bold 15px/1 var(--mono); border-radius:50%; height:26px; width:26px; display:grid; place-items:center; color:var(--gold)}
+.ok .indicator {color:var(--teal); background:#143235}
+.no .indicator {color:var(--red); background:#3d2423}
+.skip .indicator {color:var(--muted)}
+.challenge {margin:13px 0; gap:12px 30px; flex-wrap:wrap}
+.challenge label {display:flex; gap:10px; align-items:center; cursor:pointer; min-height:44px}
+.controls {gap:14px; padding-top:15px; border-top:1px solid #324659}
+.controls .mono {font-size:12px; color:var(--muted)}
+@media(prefers-reduced-motion:no-preference) {
+  .ok .indicator {animation:pop .38s ease-out}
+  .now {transition:background .2s, color .2s}
+  .commit .commits circle {animation:slide .65s ease-out}
+  .commit .now {animation:pop .43s .26s ease-out both}
+  @keyframes slide {from{transform:translateX(-54px)}to{transform:translateX(55px)}}
+  @keyframes pop {0%{transform:scale(.86)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+}
+@media(max-width:880px) {
+  .bar {padding:18px; gap:20px}
+  .verdict {padding-left:20px}
+  .choices {width:65%}
+  .checks li {gap:12px}
+  .model-actions {gap:6px}
+}
+@media(max-width:720px) {
+  .bar {flex-direction:column; align-items:stretch; gap:12px; margin:16px 0 5px}
+  .verdict {padding:12px 0 0; border-left:0; border-top:1px solid #33465c}
+  .commits svg {width:34%; max-width:124px}
+  .node {width:37px; height:37px; font-size:16px}
+  .top,.controls {flex-direction:column; align-items:stretch}
+  .controls {flex-direction:column-reverse}
+  .controls>div button {flex:auto}
+  .choices {width:100%}
+  .challenge {margin:12px 0; gap:0}
+  .checks button {padding:8px 12px}
+}
+@media(max-width:550px) {
+  .checks li {grid-template-columns:24px 1fr; align-items:start; gap:9px 12px; padding:15px 0}
+  .indicator {height:23px; width:23px}
+  .checks li>button,.model-actions {grid-column:2; justify-self:stretch}
+  .model-actions button {flex:1}
+  .checks button {font-size:14px}
+  .choices label {flex:1.3}
+  .choices label:first-child {flex:.8}
+  .challenge label {font-size:15px}
+  .bar {padding:15px}
+  .controls>div {gap:9px}
+  h3 {font-size:17px}
+}
+
+#progress {display:none}
+@media(max-width:720px) {#progress {display:block; font-weight:600; margin:6px 0 12px; color:var(--ink)}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="../"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a><a href="https://github.com/gokselkacar/how-i-work">GitHub <span aria-hidden="true">↗</span></a></header>
+<h1>Can this change merge?</h1>
+<p class="intro">Commit A passed. Then an agent changed one file. Try to get commit B through review with the checks I require for that change.</p>
+<section class="panel" aria-label="Merge simulation" id="demo" hidden>
+  <div class="top">
+    <p class="kicker">Choose a change</p>
+    <div class="choices" role="radiogroup" aria-label="Example change">
+      <label><input type="radio" name="tier" value="0"><span>Docs</span></label>
+      <label><input type="radio" name="tier" value="1" checked><span>Ordinary fix</span></label>
+      <label><input type="radio" name="tier" value="2"><span>Migration</span></label>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="commits" aria-hidden="true">
+      <div><span class="node old">A</span><span id="older">Passed</span></div>
+      <svg width="124" height="26" viewBox="0 0 124 26" fill="none"><path d="M0 13h120m-9-8 9 8-9 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="13" r="5" fill="currentColor"/></svg>
+      <div><span class="node now">B</span><span>Current</span></div>
+    </div>
+    <div class="verdict" role="status" aria-atomic="true">
+      <p id="tier-label" class="kicker"></p>
+      <h2 id="outcome"></h2>
+      <p id="why"></p>
+    </div>
+  </div>
+  <ol class="checks">
+    <li id="ci">
+      <span class="indicator" aria-hidden="true"></span>
+      <div><h3>Automated checks</h3><p></p></div>
+      <button type="button" id="run">Run checks</button>
+    </li>
+    <li id="models">
+      <span class="indicator" aria-hidden="true"></span>
+      <div><h3>Model review</h3><p></p></div>
+      <div class="model-actions">
+        <button type="button" id="first">Model 1</button>
+        <button type="button" id="second">Model 2</button>
+      </div>
+    </li>
+    <li id="verifier">
+      <span class="indicator" aria-hidden="true"></span>
+      <div><h3>Independent verdict</h3><p></p></div>
+      <button type="button" id="verify">Verify change</button>
+    </li>
+  </ol>
+  <div class="challenge">
+    <label><input id="author" type="checkbox"><span>The verifier wrote the fix</span></label>
+    <label><input id="issue" type="checkbox"><span>A privacy issue is open</span></label>
+  </div>
+  <p id="progress" aria-hidden="true"></p>
+  <div class="controls">
+    <span class="mono">This simulation never runs CI or merges code.</span>
+    <div><button type="button" id="reset">Reset</button><button type="button" id="next" class="solid">Add a commit</button></div>
+  </div>
+</section>
+<noscript><p class="bodycopy">Enable JavaScript to run the simulation. Commit B needs its own passing checks, the reviews for its risk level and a passing verdict from a worker who neither wrote nor fixed it.</p></noscript>
+<aside>
+  <h2>What I check before a merge</h2>
+  <p class="bodycopy">The files decide the risk. Documentation needs no model review. An ordinary fix needs one. A migration needs two different models. The coordinator checks each finding against the code. A worker who neither wrote nor fixed the change tests the exact commit.</p>
+  <p class="bodycopy">An open finding about security, privacy, tenant isolation, payments or data loss comes to me. I also sign off on changes that take effect as soon as they merge. A passing review alone never authorizes a deployment.</p>
+</aside>
+<footer><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/02-review-and-merge.md">Read the review rules <span aria-hidden="true">↗</span></a><a href="../context-separation/#try">Try the guard <span aria-hidden="true">→</span></a></footer>
+</main>
+<script>
+// The simulation uses commit-specific evidence. It never calls a Git or CI service.
+const $ = selector => document.querySelector(selector);
+const el = id => document.getElementById(id);
+const bar = $('.bar');
+const names = ['Documentation', 'Ordinary fix', 'Data migration'];
+let tier, revision, prior, tests, verified, reviews;
+function tag(i) {
+  return i < 26 ? String.fromCharCode(65 + i) : String(i + 1);
+}
+function openCommit() {
+  tests = false;
+  reviews = new Set();
+  verified = false;
+}
+function start() {
+  tier = Number($('input[name=tier]:checked').value);
+  revision = 1;
+  prior = 'Passed';
+  el('author').checked = el('issue').checked = false;
+  openCommit();
+  render();
+}
+function status(id, state, text) {
+  const row = el(id);
+  row.className = state;
+  row.querySelector('p').textContent = text;
+  row.querySelector('.indicator').textContent = {ok:'✓',no:'!',skip:'–',due:'·'}[state];
+}
+function action(id, done, waiting, label) {
+  const btn = el(id);
+  btn.setAttribute('aria-disabled', String(done));
+  btn.textContent = done ? label : waiting;
+}
+function render() {
+  const head = tag(revision);
+  const before = tag(revision - 1);
+  const own = el('author').checked;
+  const issue = el('issue').checked;
+  const remaining = Number(!tests) + (tier - reviews.size) + Number(!verified || own);
+  const ready = !issue && remaining === 0;
+  $('.old').textContent = before;
+  $('.now').textContent = head;
+  el('older').textContent = prior;
+  el('tier-label').textContent = 'T' + tier + ' · ' + names[tier] + ' · Commit ' + head;
+  bar.classList.toggle('ready', ready);
+  bar.classList.toggle('stopped', issue || own);
+  let result, why;
+  if (issue) {
+    result = 'Waiting for me';
+    why = 'An agent cannot dismiss a privacy finding. I have to review it before the change can merge.';
+  } else if (own) {
+    result = 'Needs a different verifier';
+    why = 'The person or agent who wrote or fixed the change cannot give the independent verdict.';
+  } else if (ready) {
+    result = 'Ready to merge';
+    why = 'All the evidence applies to ' + head + '. Add a commit to see what changes.';
+  } else {
+    result = remaining === 1 ? 'One step left' : remaining + ' steps left';
+    why = 'Results for ' + before + ' do not cover ' + head + '. Run the remaining steps on ' + head + '.';
+  }
+  el('outcome').textContent = result;
+  el('why').textContent = why;
+  el('progress').textContent = 'Commit ' + head + ' · ' + result;
+  status('ci', tests ? 'ok' : 'due', tests ? 'CI passed on ' + head + '.' : 'CI needs to pass on ' + head + '.');
+  action('run', tests, 'Run checks', 'Passed on ' + head);
+  const count = reviews.size;
+  const models = tier === 0 ? 'No model review required for this change.' :
+    tier === 1 ? (count ? 'One model reviewed ' + head + '.' : 'One model needs to review ' + head + '.') :
+    count + ' of 2 different models reviewed ' + head + '.';
+  status('models', !tier ? 'skip' : count === tier ? 'ok' : 'due', models);
+  el('first').hidden = tier === 0;
+  el('second').hidden = tier !== 2;
+  action('first', reviews.has(1), tier === 1 ? 'Run review' : 'Model 1', tier === 1 ? 'Reviewed ' + head : 'Model 1 ✓');
+  action('second', reviews.has(2), 'Model 2', 'Model 2 ✓');
+  status('verifier', own ? 'no' : verified ? 'ok' : 'due',
+    own ? 'The author cannot verify their own fix.' : verified ? 'A separate worker tested ' + head + ' and reported PASS.' : 'A different worker must test ' + head + '.');
+  action('verify', verified && !own, own ? 'Use a different worker' : 'Verify change', 'Passed on ' + head);
+  return ready;
+}
+for (const button of document.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    switch (button.id) {
+      case 'run': tests = true; break;
+      case 'first': if (tier >= 1) reviews.add(1); break;
+      case 'second': if (tier === 2) reviews.add(2); break;
+      case 'verify':
+        // Replacing the author only assigns the worker. A distinct action runs the test.
+        if (el('author').checked) el('author').checked = false;
+        else verified = true;
+        break;
+      case 'next':
+        prior = render() ? 'Passed' : 'Incomplete';
+        revision++;
+        openCommit();
+        bar.classList.remove('commit');
+        requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('commit')));
+        break;
+      case 'reset': start(); return;
+    }
+    render();
+  });
+}
+for (const choice of document.querySelectorAll('input[name=tier]')) choice.addEventListener('change', start);
+el('author').addEventListener('change', () => { verified = false; render(); });
+el('issue').addEventListener('change', render);
+start();
+el('demo').hidden = false;
+</script>
+</body>
+</html>
