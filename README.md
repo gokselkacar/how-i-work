@@ -9,11 +9,13 @@ I decide what to build and why. I work mainly with Claude Code and Codex. The ag
 
 I wrote rules for how agents review, merge and release code. I also use the team for marketing copy, product films, documents and daily operations.
 
+[Try all four interactive examples](https://gokselkacar.github.io/how-i-work/)
+
 ## The decision the index missed
 
 A search for an old decision came back empty. The decision was still in the file. My index had dropped the end of a long table.
 
-**[Compare search results](https://gokselkacar.github.io/how-i-work/decision-check/)** · [Run the example](tools/decision-search/README.md#run-the-example) · [Code](tools/decision-search/recall.py) · [What failed](tools/decision-search/README.md#what-failed)
+**[Explore the 151 rows](https://gokselkacar.github.io/how-i-work/decision-rows/)** · [Compare nine search checks](https://gokselkacar.github.io/how-i-work/decision-check/) · [Run the example](tools/decision-search/README.md#run-the-example) · [Code](tools/decision-search/recall.py) · [What failed](tools/decision-search/README.md#what-failed)
 
 ## Why I kept two blocks
 
@@ -32,7 +34,7 @@ I wanted work agents to stay out of my personal notes without asking me more que
 
 The coordinator checks each finding against the code. A worker who neither wrote nor fixed the change tests the exact version proposed for merge.
 
-[Follow the example from brief to decision](docs/08-worked-example.md) · [See the review rules](docs/02-review-and-merge.md)
+**[Try the review](https://gokselkacar.github.io/how-i-work/review/)** · [Follow the example from brief to decision](docs/08-worked-example.md) · [See the review rules](docs/02-review-and-merge.md)
 
 ## The delivery loop
 
