@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which decision still applies? | Decision search</title>
+<style>
+:root { color-scheme:dark; --ink:#f2f6ff; --muted:#b2c1d4; --green:#64e2c7; --gold:#ffcc89; --line:#2d4057; --mono:Menlo,Consolas,monospace; font:16px/1.5 'Avenir Next','Segoe UI',sans-serif; background:#0a111d; color:var(--ink) }
+* { box-sizing:border-box }
+body { margin:0; background:radial-gradient(ellipse at 76% 20%,#16333658,transparent 51%) }
+main { max-width:1040px; width:90%; margin:auto; padding:30px 0 56px }
+header,.row,.entry, .totals { display:flex; gap:18px; align-items:center; justify-content:space-between }
+header { padding-bottom:22px; border-bottom:1px solid var(--line); font-size:17px; font-weight:600 }
+header svg { margin-right:9px; vertical-align:middle; color:var(--green) }
+header small, .number, .ref, .tag { font:13px/1.45 var(--mono); color:var(--muted) }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(32px,4.65vw,53px); letter-spacing:-.052em; line-height:1.12; margin:38px 0 12px; text-wrap:balance }
+h2 { font-size:25px; letter-spacing:-.035em; line-height:1.24; font-weight:600 }
+.intro { color:var(--muted); font-size:18px; max-width:790px }
+.panel { margin:29px 0 33px; padding:28px 30px; border:1px solid #364a61; border-radius:17px; background:linear-gradient(128deg,#121e30,#10222c) }
+.tag { font-size:11px; letter-spacing:.13em; font-weight:bold; text-transform:uppercase; color:var(--green); margin-bottom:8px }
+input[type=radio] { position:absolute; width:1px; height:1px; opacity:0 }
+.switch { display:flex; border-radius:11px; padding:4px; background:#08121e; border:1px solid var(--line) }
+.switch label { display:flex; align-items:center; justify-content:center; min-height:42px; padding:6px 19px; border-radius:8px; font-size:15px; font-weight:600; color:var(--muted); cursor:pointer; text-align:center }
+#missing:checked ~ .row label[for=missing] { background:#39302b; color:#ffdbad; box-shadow:inset 0 0 0 1px #dbaa6a }
+#fixed:checked ~ .row label[for=fixed] { background:#173e3e; color:#c7fff5; box-shadow:inset 0 0 0 1px #4ebfa9 }
+#fixed:focus-visible ~ .row label[for=fixed],#missing:focus-visible ~ .row label[for=missing], summary:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+#missing:checked ~ .fixed, #fixed:checked ~ .missing { display:none }
+.sources { margin-top:24px; border:1px solid #304456; border-radius:12px; background:#0b1624 }
+.entry { justify-content:flex-start; gap:15px; padding:17px 21px }
+.entry + .entry { border-top:1px solid var(--line) }
+.ref { border:1px solid #3b536b; background:#1a293d; border-radius:6px; padding:5px 8px; min-width:61px; text-align:center; color:#d7e7ff }
+.source { flex:1 }
+.state { font:13px var(--mono); display:flex; align-items:center; gap:8px; color:var(--green) }
+.state:before { content:""; background:currentColor; border-radius:50%; width:7px; height:7px }
+.old { color:var(--muted) }
+.warn { color:var(--gold) }
+.explain { display:flex; align-items:baseline; gap:12px; margin-top:20px; color:#dfe8f6 }
+.explain b { color:var(--green); flex-shrink:0 }
+.missing b { color:var(--gold) }
+.totals { justify-content:flex-start; flex-wrap:wrap; gap:8px 24px; color:var(--muted); margin:10px 0 20px }
+.totals strong { color:var(--ink) }
+details { border-top:1px solid var(--line) }
+summary small { display:block; font:12px/1.5 var(--mono); color:var(--muted); margin-bottom:2px }
+summary .failed { color:var(--gold) }
+summary { cursor:pointer; list-style:none; display:grid; grid-template-columns:32px 1fr 118px 25px; align-items:center; min-height:60px; gap:12px; padding:12px 5px }
+summary::-webkit-details-marker { display:none }
+summary:hover { background:#142337 }
+summary:after { content:'+'; color:var(--muted); font-size:21px; justify-self:end }
+details[open] summary:after { content:'−' }
+details[open] summary { background:#111e2f }
+summary .label { color:var(--green); justify-self:end; font-weight:600; font-size:14px }
+details p { padding:8px 20px 9px 49px; color:var(--muted); overflow-wrap:anywhere }
+details p:last-child { padding-bottom:22px }
+strong { font-weight:600; color:var(--ink) }
+footer { color:var(--muted); border-top:1px solid var(--line); padding-top:22px; font-size:14px }
+@media(max-width:795px) {
+  main { width:calc(100% - 36px); max-width:615px; padding-top:18px }
+  header { padding-bottom:16px; font-size:15px; gap:8px }
+  header small { font-size:11px; text-align:right }
+  h1 { margin-top:23px; font-size:clamp(30px,7.4vw,41px) }
+  h2 { font-size:21px }
+  .intro,.entry,.explain,summary,.totals { font-size:15px }
+  .row { display:block }
+  .panel { margin:21px 0 26px; padding:18px 15px }
+  .switch { margin-top:15px }
+  .switch label { flex:1; font-size:14px; padding:5px }
+  .sources { margin-top:17px }
+  .entry { display:grid; grid-template-columns:1fr auto; gap:10px; padding:13px }
+  .ref { justify-self:start; min-width:0; padding:3px 7px }
+  .source { grid-column:1/-1; grid-row:2 }
+  .state { grid-column:2; grid-row:1; font-size:12px }
+  .explain { display:block; margin-top:15px }
+  .explain b { display:block; margin-bottom:4px }
+  summary { grid-template-columns:21px 1fr 17px; gap:6px 9px; padding:12px 0 }
+  summary .label { grid-column:2; justify-self:start; font-size:13px }
+  summary:after { grid-column:3; grid-row:1 }
+  details p { padding:8px 4px 9px 30px; font-size:14px }
+  .totals { display:block }
+  .totals span { display:block }
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><svg viewBox="0 0 28 28" width="27" height="27" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M19 19l7 7M8 12l3 3 5-6"/></svg>Decision search</div><small>Invented records</small></header>
+<h1>Which decision still applies?</h1>
+<p class="intro">A print shop changed its shipping schedule. Even with the right answer first, the old rule can still look current.</p>
+<section class="panel" aria-label="Compare two copies of the decision index">
+<input type="radio" name="version" id="missing" checked>
+<input type="radio" name="version" id="fixed">
+<div class="row">
+<div><p class="tag">Print shop</p><h2>When do poster orders ship?</h2></div>
+<div class="switch"><label for="missing">Missing status</label><label for="fixed">Marked as replaced</label></div>
+</div>
+<!-- results start -->
+<div class="missing"><div class="sources">
+<div class="entry"><span class="ref">D-20</span><span class="source">Poster orders ship on weekdays.</span><span class="state">Current</span></div>
+<div class="entry"><span class="ref">D-2</span><span class="source">Poster orders ship on Fridays only.</span><span class="state warn">Current</span></div>
+</div><p class="explain"><b>Two current rules.</b> The old Friday rule still appears alongside the new one.</p></div>
+<div class="fixed"><div class="sources">
+<div class="entry"><span class="ref">D-20</span><span class="source">Poster orders ship on weekdays.</span><span class="state">Current</span></div>
+<div class="entry"><span class="ref">D-2</span><span class="source">Poster orders ship on Fridays only.</span><span class="state old">History</span></div>
+</div><p class="explain"><b>One current rule.</b> The Friday rule moved to history. The first result stayed the same.</p></div>
+</section>
+<h2>What the corrected index returned</h2>
+<div class="totals"><span><strong>7/7</strong> search checks passed</span><span><strong>2/2</strong> prompts stayed quiet</span></div>
+<details><summary><span class="number">01</span><span><small>Print shop</small>When do poster orders ship?</span><span class="label">First match</span></summary>
+<p><strong>Expected</strong> · D-20 · Poster orders ship on weekdays.</p><p><strong>Returned</strong> · D-20 · Poster orders ship on weekdays.</p></details>
+<details><summary><span class="number">02</span><span><small>Print shop</small>Who approves colour proofs?</span><span class="label">First match</span></summary>
+<p><strong>Expected</strong> · D-3 · The print lead approves colour proofs before production.</p><p><strong>Returned</strong> · D-3 · The print lead approves colour proofs before production.</p></details>
+<details><summary><span class="number">03</span><span><small>Print shop</small>Which paper goes in the catalogue?</span><span class="label">First match</span></summary>
+<p><strong>Expected</strong> · D-4 · Use recycled paper for the catalogue.</p><p><strong>Returned</strong> · D-4 · Use recycled paper for the catalogue.</p></details>
+<details><summary><span class="number">04</span><span><small>Bindery</small>Which paper goes in the catalogue?</span><span class="label">First match</span></summary>
+<p><strong>Expected</strong> · D-4 · Use linen paper for the catalogue.</p><p><strong>Returned</strong> · D-4 · Use linen paper for the catalogue.</p></details>
+<details><summary><span class="number">05</span><span><small>Print shop</small>Where do I collect sample books?</span><span class="label">First match</span></summary>
+<p><strong>Expected</strong> · D-6 · Collect sample books at the front desk.</p><p><strong>Returned</strong> · D-6 · Collect sample books at the front desk.</p></details>
+<details><summary><span class="number">06</span><span><small>Bindery</small>Where do I collect sample books?</span><span class="label">First match</span></summary>
+<p><strong>Expected</strong> · D-6 · Collect sample books at the loading door.</p><p><strong>Returned</strong> · D-6 · Collect sample books at the loading door.</p></details>
+<details><summary><span class="number">07</span><span><small>Print shop</small>Where do we store copper plates?</span><span class="label">First match</span></summary>
+<p><strong>Expected</strong> · D-7 · Store the copper plates in drawer seven.</p><p><strong>Returned</strong> · D-7 · Store the copper plates in drawer seven.</p></details>
+<details><summary><span class="number">08</span><span><small>Small talk</small>Thank you, that looks good.</span><span class="label">No hint</span></summary>
+<p><strong>Expected</strong> · No hint</p><p><strong>Returned</strong> · No hint</p></details>
+<details><summary><span class="number">09</span><span><small>Automated event</small>Automatic notification</span><span class="label">No hint</span></summary>
+<p><strong>Input</strong> · &lt;task-notification&gt;The print lead approves colour proofs before production.&lt;/task-notification&gt;</p>
+<p><strong>Expected</strong> · No hint</p><p><strong>Returned</strong> · No hint</p></details>
+<!-- results end -->
+<footer>These checks use invented records from two projects and word search only. The two views show recorded runs. Open a question to compare its expected and actual results. The search checks require the exact first answer and reject any old shop rule shown as current. A separate check confirms the hook can attach a relevant hint.</footer>
+</main>
+</body>
+</html>

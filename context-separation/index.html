@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Keeping work and personal context separate | How I work</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --ink: #f2f7fc;
+  --muted: #afbdd1;
+  --teal: #60e3c8;
+  --gold: #ffd083;
+  --red: #ff9c82;
+  --line: #2c3b50;
+  --paper: #101b2a;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font: 16px/1.55 "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background: #090f19;
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 78% 38%, #132a323d, transparent 62%), #0a111d;
+}
+main { width: min(1040px, 90%); margin: auto; padding: 0 0 34px }
+header, .brand, .context, .choices, .verdict, .nav, footer { display: flex; align-items: center }
+header, footer { justify-content: space-between; gap: 14px }
+header { padding: 30px 0 22px; border-bottom: 1px solid var(--line) }
+.brand { gap: 12px; letter-spacing: -.25px; font-weight: 650; font-size: 17px }
+.brand svg { color: var(--teal); width: 30px; height: 30px }
+.context { font: 12px/1.5 var(--mono); letter-spacing: .4px; color: var(--muted); gap: 10px }
+.context:before { content: ""; width: 7px; height: 7px; background: var(--teal); border-radius: 50%; box-shadow: 0 0 0 4px #60e3c814 }
+h1, h2, h3, p, pre { margin: 0 }
+h1 { font-size: clamp(32px, 4.8vw, 54px); line-height: 1.11; font-weight: 660; letter-spacing: -.052em; margin: 36px 0 13px }
+.lead { color: var(--muted); font-size: 18px; line-height: 1.5; max-width: 800px }
+button, input { font: inherit; color: inherit }
+button, label { cursor: pointer; -webkit-tap-highlight-color: transparent }
+button { border: none; padding: 0; background: transparent }
+button:focus-visible, input:focus-visible + span, summary:focus-visible { outline: 3px solid #ffe09e; outline-offset: 4px }
+.nav { margin: 26px 0 -1px; gap: 32px; padding: 0 2px; position: relative }
+.nav button { display: inline-flex; align-items: center; gap: 10px; padding: 15px 2px; border-bottom: 3px solid transparent; color: var(--muted); font-size: 16px; font-weight: 600 }
+.nav button[aria-pressed="true"] { color: var(--teal); border-color: currentColor }
+.nav button:hover { color: var(--ink) }
+.nav button span { font: 13px var(--mono); opacity: .82 }
+.lab { background: var(--paper); border: 1px solid #304258; border-radius: 0 18px 18px 18px; overflow: hidden }
+.pane { display: grid; grid-template-columns: 45% 55% }
+.controls { padding: 32px 34px 35px; min-width: 0 }
+.eyebrow { font: bold 11px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--muted) }
+h2 { font-size: 26px; line-height: 1.22; font-weight: 610; letter-spacing: -.04em; margin: 10px 0 18px }
+.choices { gap: 4px; background: #080f1b; border-radius: 10px; padding: 4px; border: 1px solid var(--line) }
+.choices label { flex: 1; text-align: center; position: relative; min-width: 0 }
+.choices input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 50%; top: 50%; margin: 0 }
+.choices span { display: flex; justify-content: center; align-items: center; min-height: 43px; padding: 3px 8px; font-size: 15px; font-weight: 600; border-radius: 7px; line-height: 1.2; color: var(--muted) }
+.choices span:hover { background: #162338 }
+.choices input:checked + span { color: #c7fff5; box-shadow: inset 0 0 0 1px #4ebfa9; background: #173e3e }
+pre { margin: 24px 0 9px; font: 16px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
+pre b { color: var(--teal); margin-right: .75em; font-weight: 500; user-select: none }
+.explain { font-size: 15px; color: var(--muted); line-height: 1.45; min-height: 2.9em }
+.scene { border-left: 1px solid var(--line); display: grid; place-items: center; padding: 18px 22px; background: radial-gradient(#254052a8 .9px,transparent 1px) 2px 2px/18px 18px,linear-gradient(135deg,#0e1725,#102431); min-width: 0 }
+.scene svg { display: block; width: 100%; max-width: 516px; overflow: visible }
+.route { stroke-dasharray: 8 6 }
+.verdict { gap: 20px; padding: 25px 34px; min-height: 102px; border-top: 1px solid var(--line); background: #142132 }
+[data-kind="deny"] { --signal: var(--red) }
+[data-kind="ask"] { --signal: var(--gold) }
+[data-kind="allow"] { --signal: var(--teal) }
+.badge { font-size: 18px; font-weight: 650; display: inline-flex; align-items: center; gap: 9px; color: var(--signal); min-width: 127px; letter-spacing: -.35px }
+.badge svg { width: 24px; height: 24px; flex-shrink: 0 }
+.reason { padding-left: 24px; border-left: 1px solid #3c5167; font-size: 16px; line-height: 1.55; max-width: 720px }
+footer { color: var(--muted); line-height: 1.55; padding: 22px 0; font-size: 14px }
+footer button { color: var(--teal); font-weight: 600; min-height: 40px; flex: none }
+footer button:hover { text-decoration: underline }
+footer button span { margin-left: 6px }
+[hidden] { display:none !important }
+@media(max-width:910px) {
+  .controls { padding: 26px 20px }
+  .pane { grid-template-columns: 46% 54% }
+  .scene { padding: 14px }
+  h2 { font-size: 23px }
+  .verdict { padding: 22px 20px; gap: 14px }
+  .reason { padding-left: 16px }
+  .badge { min-width: 115px }
+  .choices span { font-size: 14px }
+}
+@media(max-width:740px) {
+  main { max-width: 550px; width: calc(100% - 32px); padding-bottom: 8px }
+  header { padding: 17px 0 }
+  .brand { font-size: 15px; gap: 8px }
+  .brand svg { width: 25px; height: 25px }
+  .context { font-size: 11px; letter-spacing: 0 }
+  h1 { margin: 22px 0 10px; font-size: clamp(29px, 7.45vw, 38px); line-height: 1.13; text-wrap: balance }
+  .lead { font-size: 15px }
+  .nav { margin: 12px 0 -1px; justify-content: space-between; gap: 12px; padding: 0 3px }
+  .nav button { text-align: left; display: grid; padding: 9px 0; font-size: 14px; gap: 2px; min-height: 50px }
+  .nav button span { font-size: 10px }
+  .pane { display: block }
+  .controls { padding: 19px 18px 16px }
+  .eyebrow { font-size: 10px }
+  h2 { font-size: 21px; margin: 6px 0 13px }
+  pre { font-size: 15px; margin: 16px 0 5px }
+  .explain { font-size: 14px; min-height: 0 }
+  .scene { border: none; border-block: 1px solid var(--line); padding: 10px 8px }
+  .scene svg { max-width: 405px }
+  .verdict { display: block; padding: 16px 18px 21px; border-top: none }
+  .reason { border: none; padding: 0; font-size: 15px; margin-top: 7px }
+  .badge { display: flex; font-size: 17px }
+  .badge svg { width: 21px; height: 21px }
+  footer { gap: 16px; font-size: 13px; align-items: start; padding: 16px 0 }
+  footer button { min-height: 44px }
+}
+@media(max-width:370px) {
+  .brand { font-size: 14px }
+  .context { font-size: 10px }
+  .nav { gap: 4px }
+  .nav button { font-size: 13px }
+  .controls { padding-inline: 13px }
+  footer { display: block }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route { animation: trace .72s ease-out }
+  @keyframes trace { from { stroke-dashoffset: 56 } to { stroke-dashoffset: 0 } }
+  .badge { animation: reveal .2s ease-out }
+  @keyframes reveal { from { opacity: .25; transform: translateY(3px) } }
+}
+
+.story {max-width:834px; margin:0 auto; font-size:18px; line-height:1.63; color:#d0dced}
+.story h1 {color:var(--ink);font-size:clamp(34px,5.1vw,52px);letter-spacing:-.046em;text-wrap:balance;margin:44px 0 19px}
+.story h2 {color:var(--ink);font-size:30px;font-weight:600;margin-top:34px;margin-bottom:14px;letter-spacing:-.035em}
+.story .intro {font-size:20px;color:#e0ebfa;line-height:1.56}
+.story p {margin:0 0 16px}
+.story strong {color:#f1f8ff;font-weight:600}
+.story ul {padding-left:22px;margin:12px 0 20px}
+.story li {padding-left:6px;margin:12px 0}
+.story li::marker {color:var(--teal)}
+.story code {background:#192838;padding:2px 6px;border-radius:5px;font:.89em var(--mono)}
+.story svg {width:100%;display:block;height:auto;margin:25px 0}
+.slim {display:none}
+a {color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+.jump {font-size:15px;font-weight:600}
+#try {margin:40px auto;padding-top:28px;border-block:1px solid var(--line);scroll-margin-top:4px}
+#try h2:first-of-type {font-size:34px;margin:0 0 9px;text-wrap:balance}
+#try h3 {font-size:23px;line-height:1.25;letter-spacing:-.03em;margin:8px 0 18px}
+#try .lead {font-size:16px;max-width:none}
+#try .nav {margin-top:15px}
+#results {border-top:1px solid var(--line);padding-top:29px}
+.back {border-top:1px solid var(--line);margin-top:36px;padding:22px 0;text-align:right}
+@media(max-width:740px){
+  .wide {display:none}
+  .slim {display:block}
+  .story {font-size:16px;line-height:1.57}
+  .story .intro {font-size:17px}
+  .story h1 {font-size:clamp(28px,7.5vw,36px);margin:25px 0 14px}
+  .story h2,#try h2:first-of-type {font-size:24px;line-height:1.17}
+  .story li {padding-left:2px}
+  #try {margin:25px 0;padding-top:24px}
+  #try h3 {font-size:20px;margin:6px 0 12px}
+  #try .lead {font-size:15px}
+  .jump {font-size:13px}
+}
+</style>
+<noscript><style>.nav, .choices, #next {display:none} .lab {margin-top:22px}</style></noscript>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>How I work</div>
+<a class="jump" href="#try">Try the examples ↓</a>
+</header>
+<article class="story"><h1>Keeping work and personal context separate in Claude Code and Codex</h1>
+<p class="intro">On my Mac, work agents could read my private notes, and personal sessions loaded work rules and memory. I separated the two setups and added checks on what Claude Code and Codex could read. In a seven-day replay, the new setup added no prompts for ordinary work and blocked two more commands than the old one.</p>
+<div class="wide"><svg xmlns="http://www.w3.org/2000/svg" width="864" height="197" viewBox="0 0 864 197" role="img" aria-labelledby="title desc">
+  <title id="title">Two comparisons from the same seven-day replay</title>
+  <desc id="desc">The first guard blocked 1,448 commands. The revised guard blocked 14 ordinary shell commands. Compared with the previous setup, ordinary work had zero extra prompts and two extra blocks. Both are part of the 14.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#101727"/><stop offset="1" stop-color="#10252d"/></linearGradient>
+    <pattern id="dots" x="4" y="5" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#34495c"/></pattern>
+  </defs>
+  <rect width="864" height="197" rx="14" fill="url(#bg)"/>
+  <rect width="864" height="197" rx="14" fill="url(#dots)" opacity=".4"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" fill="#f4f7ff">
+    <path d="M431 54V172" fill="none" stroke="#385267" stroke-width="1.3"/>
+    <g transform="translate(36 29)">
+      <path d="M0 1V-4M5 1V-9M10 1V-1M15 1V-12M20 1V-6" stroke="#61e0c7" stroke-width="2.25" stroke-linecap="round"/>
+      <text x="33" y="0" fill="#70e4cf" letter-spacing="1.4" font-size="12" font-weight="650">SEVEN-DAY REPLAY</text>
+    </g>
+    <g transform="translate(27 58) scale(1)">
+      <text x="10" y="14" font-size="20" font-weight="600">Ordinary shell commands blocked</text>
+      <text x="10" y="74" font-size="48" letter-spacing="-1.7" font-weight="650">1,448</text>
+      <path d="M151 58H206M195 48L206 58L195 68" stroke="#90adca" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="239" y="74" fill="#60e3c8" font-size="48" letter-spacing="-1.5" font-weight="650">14</text>
+      <g fill="#bdcce0" font-size="17">
+        <text x="10" y="104">First version</text>
+        <text x="239" y="104">Revised version</text>
+      </g>
+    </g>
+    <g transform="translate(463 58) scale(1)">
+      <text x="10" y="14" font-size="20" font-weight="600">Compared with my previous setup</text>
+      <text x="10" y="74" font-size="48" font-weight="650" fill="#60e3c8">0</text>
+      <text x="217" y="74" font-size="48" font-weight="650" fill="#ffd083">2</text>
+      <g fill="#bdcce0" font-size="17">
+        <text x="10" y="104">Extra prompts</text>
+        <text x="217" y="104">Extra blocks</text>
+      </g>
+    </g>
+  </g>
+</svg>
+</div><div class="slim"><svg xmlns="http://www.w3.org/2000/svg" width="360" height="316" viewBox="0 0 360 316" role="img" aria-labelledby="m-title m-desc">
+  <title id="m-title">Two comparisons from the same seven-day replay</title>
+  <desc id="m-desc">The first guard blocked 1,448 commands. The revised guard blocked 14 ordinary shell commands. Compared with the previous setup, ordinary work had zero extra prompts and two extra blocks. Both are part of the 14.</desc>
+  <defs>
+    <linearGradient id="m-bg" x2="1" y2=".5"><stop stop-color="#101727"/><stop offset="1" stop-color="#10252d"/></linearGradient>
+    <pattern id="m-dots" x="4" y="5" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#34495c"/></pattern>
+  </defs>
+  <rect width="360" height="316" rx="14" fill="url(#m-bg)"/>
+  <rect width="360" height="316" rx="14" fill="url(#m-dots)" opacity=".4"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" fill="#f4f7ff">
+    <path d="M22 172H338" fill="none" stroke="#385267" stroke-width="1.3"/>
+    <g transform="translate(21 29)">
+      <path d="M0 1V-4M5 1V-9M10 1V-1M15 1V-12M20 1V-6" stroke="#61e0c7" stroke-width="2.25" stroke-linecap="round"/>
+      <text x="33" y="0" fill="#70e4cf" letter-spacing="1.4" font-size="12" font-weight="650">SEVEN-DAY REPLAY</text>
+    </g>
+    <g transform="translate(12 53) scale(0.87)">
+      <text x="10" y="14" font-size="20" font-weight="600">Ordinary shell commands blocked</text>
+      <text x="10" y="74" font-size="48" letter-spacing="-1.7" font-weight="650">1,448</text>
+      <path d="M151 58H206M195 48L206 58L195 68" stroke="#90adca" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="239" y="74" fill="#60e3c8" font-size="48" letter-spacing="-1.5" font-weight="650">14</text>
+      <g fill="#bdcce0" font-size="17">
+        <text x="10" y="104">First version</text>
+        <text x="239" y="104">Revised version</text>
+      </g>
+    </g>
+    <g transform="translate(12 188) scale(0.87)">
+      <text x="10" y="14" font-size="20" font-weight="600">Compared with my previous setup</text>
+      <text x="10" y="74" font-size="48" font-weight="650" fill="#60e3c8">0</text>
+      <text x="217" y="74" font-size="48" font-weight="650" fill="#ffd083">2</text>
+      <g fill="#bdcce0" font-size="17">
+        <text x="10" y="104">Extra prompts</text>
+        <text x="217" y="104">Extra blocks</text>
+      </g>
+    </g>
+  </g>
+</svg>
+</div><h2>Why this matters</h2>
+<p>A Claude Code coordinator directs short-lived workers. An advisor supervises the coordinator, and Codex reviews the work. A private detail in a shared folder could end up in a commit or a review request sent to another model.</p>
+<p>I wanted agents to handle routine work on their own. I set a target of zero new prompts and zero new blocks for ordinary work. I missed the second target.</p>
+<p>One command listed folders. The other looped over them. Both used a wildcard that matched my personal folder. I kept both blocks because the agents can limit either command to the work folder.</p>
+</article><section id="try" aria-labelledby="demo-title"><h2 id="demo-title">When should an agent stop?</h2>
+<p class="lead">These examples use invented data. Change one detail to see what the agent can do.</p>
+<noscript><p class="explain">This page shows the first example. Turn on JavaScript to explore all six outcomes.</p></noscript>
+<div class="nav" role="group" aria-label="Choose an example">
+<button aria-pressed="true" data-scene="folders"><span>01</span>Folder scope</button>
+<button aria-pressed="false" data-scene="notes"><span>02</span>Personal notes</button>
+<button aria-pressed="false" data-scene="trust"><span>03</span>Hook trust</button>
+</div>
+<section class="lab" aria-labelledby="question">
+<div class="pane">
+<div class="controls">
+<p class="eyebrow" id="label">Directory listing</p>
+<h3 id="question">Which folders should I list?</h3>
+<div class="choices" role="radiogroup" aria-labelledby="question">
+<label><input type="radio" name="option" value="0" checked><span>All folders</span></label>
+<label><input type="radio" name="option" value="1"><span>Work only</span></label>
+</div>
+<pre><b aria-hidden="true">$</b><code id="snippet">ls -d */</code></pre>
+<p id="explain" class="explain">In studio/, the wildcard matches both work/ and personal/.</p>
+</div>
+<div id="scene" class="scene">
+<svg viewBox="0 0 486 262" role="img" aria-label="The wildcard selects work and personal folders. The personal folder is outside the work session.">
+<defs><path id="folder" d="M1 5a3 3 0 0 1 3-3h7l4 4h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3z M2 10h25"/></defs>
+<g stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M172 131h30q15 0 15-15V74q0-15 15-15h37" stroke="#60e3c8" class="route"/>
+<path d="M217 131v57q0 15 15 15h37" stroke="#ff9c82" class="route"/>
+<rect x="11" y="99" width="161" height="64" rx="11" fill="#19283b" stroke="#465a72"/>
+<use href="#folder" x="25" y="118" stroke="#b6c8df"/>
+<rect x="269" y="23" width="204" height="72" rx="11" fill="#103431" stroke="#327f71"/>
+<use href="#folder" x="286" y="46" stroke="#60e3c8"/>
+<rect x="269" y="167" width="204" height="72" rx="11" fill="#342529" stroke="#a6594c"/>
+<use href="#folder" x="286" y="190" stroke="#ff9c82"/>
+<circle cx="217" cy="131" r="19" fill="#142637" stroke="#4e687c"/>
+</g>
+<g fill="#eff5fb" font-family="Menlo,Consolas,monospace" font-size="19">
+<text x="64" y="138">studio/</text><text x="327" y="55">work/</text><text x="327" y="199">personal/</text>
+<text x="217" y="142" font-size="31" text-anchor="middle">*</text></g>
+<g font-family="Avenir Next,Segoe UI,sans-serif" font-size="16" font-weight="600">
+<text x="327" y="78" fill="#60e3c8">In scope</text><text x="327" y="222" fill="#ffad95">Out of scope</text>
+</g></svg>
+</div>
+</div>
+<div class="verdict" data-kind="deny" role="status" aria-live="polite" aria-atomic="true">
+<div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg>Blocked</div>
+<p class="reason">The wildcard includes the personal folder. I kept this block because the agent can list just the work folders instead.</p>
+</div>
+</section>
+<footer><p>These examples run offline. They never read your files or run commands.</p><button id="next">Next example <span aria-hidden="true">→</span></button></footer>
+</section><div class="story"><h2>What&#39;s in the kit</h2>
+<p>I keep the reusable tools in a private kit. Work and personal sessions share the tools. Each has its own rules, memory and search index.</p>
+<ul>
+<li><strong>Permission rules</strong> in both tools deny direct access to protected files.</li>
+<li><strong>The guard</strong> checks shell commands before they run. It follows <code>cd</code> and checks wildcards. It distinguishes commands that list names from those that read files.</li>
+<li><strong>Decision search</strong> finds past decisions, notes and agent reports by words or meaning. The model runs on my Mac. Agents must search before editing rule files.</li>
+<li><strong>Generated loaders</strong> include the text of imported rules so agents can start without an extra prompt. A check flags outdated copies.</li>
+<li><strong>Known limits.</strong> The kit lists cases the guard can miss, including <code>pushd</code>, <code>eval</code> and variables that hold part of a path.</li>
+</ul>
+<p>A Claude Code work session needs my approval for each search of my personal notes. In my setup, the Codex hook cannot request that approval, so it blocks the search.</p>
+<p>I tested this setup with Claude Code and Codex. I’d use the same approach with another coding agent after checking how it loads instructions, enforces file permissions and runs hooks.</p>
+<h2>When the guard never ran</h2>
+<p>In an isolated test, a scripted Codex run read a marker planted in a personal test folder. Codex skipped the hook that runs the guard because the hook was untrusted.</p>
+<p>Before a work agent can start a review with <code>codex exec</code>, the guard checks that I trusted the hooks. It compares their settings with the fingerprint I recorded. Work sessions cannot record it. With the hooks trusted, the same probes could no longer read the markers.</p>
+<h2>How we tested it</h2>
+<p>Claude Code and Codex ran in separate test configurations. The tests checked which rules loaded in each folder. When the guard file or hook was removed, the permission rules still denied the direct reads we tested.</p>
+<p>The Claude Code coordinator checked review findings against the code. The replay compared guard decisions on about 27,000 Claude Code shell commands, 4,000 Codex shell commands and 10,000 other tool calls.</p>
+<h2 id="results">Results so far</h2>
+<ul>
+<li><strong>Guard revisions.</strong> In the replay, the first guard blocked 1,448 commands. The revised guard blocked 14 ordinary shell commands.</li>
+<li><strong>Ordinary work.</strong> Compared with my previous setup, the replay showed no new prompts and two new blocks. The listing and the loop are part of the 14.</li>
+<li><strong>Automated tests.</strong> On December 20, 2026 (UTC), all 115 tests for decision search, hooks and the guard passed on both Python 3.12 and 3.15.</li>
+<li><strong>Daily use.</strong> I switched my daily setup on December 20, 2026 (UTC). I don’t yet have a week of results from normal use.</li>
+</ul>
+<div class="back"><a class="jump" href="#top">Back to the start ↑</a></div></div></main>
+<script>
+'use strict';
+
+// This is a fixed set of illustrations. It never evaluates the displayed commands.
+const examples = {
+  folders: {
+    label: 'Directory listing',
+    question: 'Which folders should I list?',
+    options: ['All folders', 'Work only'],
+    states: [
+      {
+        kind: 'deny',
+        snippet: 'ls -d */',
+        detail: 'In studio/, the wildcard matches both work/ and personal/.',
+        reason: 'The wildcard includes the personal folder. I kept this block because the agent can list just the work folders instead.',
+        diagram: () => folders(false)
+      },
+      {
+        kind: 'allow',
+        snippet: 'ls -d work/*/',
+        detail: 'The wildcard now matches catalog/ and site/ inside work/.',
+        reason: 'Both folders belong to work. The agent can list them without asking me, and the personal folder stays out of the search.',
+        diagram: () => folders(true)
+      }
+    ]
+  },
+  notes: {
+    label: 'One personal search',
+    question: 'Which agent needs the note?',
+    options: ['Claude Code', 'Codex'],
+    states: [
+      {
+        kind: 'ask',
+        snippet: 'Find my notebook decision',
+        detail: 'A Claude Code work session requests a search through the approved tool.',
+        reason: 'I can approve this search once. The next search needs a new decision from me.',
+        diagram: () => route('Claude Code', 'Search request', 'Ask me', 'One search', 'ask')
+      },
+      {
+        kind: 'deny',
+        snippet: 'Find my notebook decision',
+        detail: 'A Codex work session requests the same search through the same tool.',
+        reason: 'In my setup, the Codex hook cannot ask me to approve this search. It blocks the request before the search runs.',
+        diagram: () => route('Codex', 'Search request', 'No prompt', 'Search blocked', 'deny')
+      }
+    ]
+  },
+  trust: {
+    label: 'Scripted Codex review',
+    question: 'Do the hooks still match?',
+    options: ['Changed', 'Verified'],
+    states: [
+      {
+        kind: 'deny',
+        snippet: 'codex exec "Review the diff"',
+        detail: 'An agent wants to start a review. The hook settings changed after I approved them.',
+        reason: 'The guard stops the launch. I have to check the hooks, trust them and record a new fingerprint. A work session cannot do that for me.',
+        diagram: () => route('Hook settings', 'Changed', 'No match', 'Launch blocked', 'deny')
+      },
+      {
+        kind: 'allow',
+        snippet: 'codex exec "Review the diff"',
+        detail: 'I trusted the hooks and recorded a fingerprint. The settings still match it.',
+        reason: 'The launch passes this check. The guard still checks what Codex tries to do during the review.',
+        diagram: () => route('Hook settings', 'Trusted', 'Match', 'Launch allowed', 'allow')
+      }
+    ]
+  }
+};
+
+const signals = {
+  deny:  { label: 'Blocked', icon: 'M5.5 5.5l13 13', color: '#ff9c82', edge: '#a6594c', fill: '#342529' },
+  ask:   { label: 'Ask me',  icon: 'M9 9a3 3 0 1 1 5 2.25q-2 1-2 3 M12 17h.01', color: '#ffd083', edge: '#926f41', fill: '#392f20' },
+  allow: { label: 'Allowed', icon: 'M7.5 12.3l3 3 6-6.3', color: '#60e3c8', edge: '#327f71', fill: '#103431' }
+};
+
+function folders(narrow) {
+  const other = narrow ? signals.allow : signals.deny;
+  const title = narrow
+    ? 'The wildcard selects only catalog and site inside the work folder.'
+    : 'The wildcard selects work and personal. The personal folder is outside the work session.';
+  return `<svg viewBox="0 0 486 262" role="img" aria-label="${title}">
+    <defs><path id="folder" d="M1 5a3 3 0 0 1 3-3h7l4 4h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3z M2 10h25"/></defs>
+    <g stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M172 131h30q15 0 15-15V74q0-15 15-15h37" stroke="#60e3c8" class="route"/>
+      <path d="M217 131v57q0 15 15 15h37" stroke="${other.color}" class="route"/>
+      <rect x="11" y="99" width="161" height="64" rx="11" fill="#19283b" stroke="#465a72"/>
+      <use href="#folder" x="25" y="118" stroke="#b6c8df"/>
+      <rect x="269" y="23" width="204" height="72" rx="11" fill="#103431" stroke="#327f71"/>
+      <use href="#folder" x="286" y="46" stroke="#60e3c8"/>
+      <rect x="269" y="167" width="204" height="72" rx="11" fill="${other.fill}" stroke="${other.edge}"/>
+      <use href="#folder" x="286" y="190" stroke="${other.color}"/>
+      <circle cx="217" cy="131" r="19" fill="#142637" stroke="#4e687c"/>
+    </g>
+    <g fill="#eff5fb" font-family="Menlo,Consolas,monospace" font-size="19">
+      <text x="64" y="138">${narrow ? 'work/' : 'studio/'}</text>
+      <text x="327" y="55">${narrow ? 'catalog/' : 'work/'}</text>
+      <text x="327" y="199">${narrow ? 'site/' : 'personal/'}</text>
+      <text x="217" y="142" font-size="31" text-anchor="middle">*</text>
+    </g>
+    <g font-size="17" font-weight="600">
+      <text x="327" y="78" fill="#60e3c8">In scope</text>
+      <text x="327" y="222" fill="${other.color}">${narrow ? 'In scope' : 'Out of scope'}</text>
+    </g>
+  </svg>`;
+}
+
+function route(start, detail, end, result, kind) {
+  const { color, fill, edge, icon } = signals[kind];
+  return `<svg viewBox="0 0 486 262" role="img" aria-label="${start}. ${detail}. ${end}. ${result}.">
+    <g stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M186 131H300" class="route" stroke="${color}"/>
+      <path d="M289 124L297 131L289 138" stroke="${color}"/>
+      <rect x="4" y="82" width="182" height="98" rx="13" stroke="#465a72" fill="#19283b"/>
+      <rect x="300" y="82" width="182" height="98" rx="13" stroke="${edge}" fill="${fill}"/>
+      <g transform="translate(219 107) scale(2)" stroke-width="1.3" stroke="${color}">
+        <circle cx="12" cy="12" r="10.5" fill="${fill}"/>
+        <path d="${icon}"/>
+      </g>
+    </g>
+    <g text-anchor="middle" fill="#eff5fb" font-size="21" font-weight="600">
+      <text x="95" y="127">${start}</text><text x="391" y="127">${end}</text>
+      <text x="95" y="154" fill="#bbccdf" font-size="17" font-weight="500">${detail}</text>
+      <text x="391" y="154" fill="${color}" font-size="17">${result}</text>
+    </g>
+  </svg>`;
+}
+
+const select = selector => document.querySelector(selector);
+const buttons = [...document.querySelectorAll('[data-scene]')];
+const choices = [...document.querySelectorAll('input[name="option"]')];
+const selected = { folders: 0, notes: 0, trust: 0 };
+let active = 'folders';
+
+function render() {
+  const example = examples[active];
+  const state = example.states[selected[active]];
+  const signal = signals[state.kind];
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button.dataset.scene === active));
+  }
+  choices.forEach((choice, index) => {
+    choice.checked = index === selected[active];
+    choice.nextElementSibling.textContent = example.options[index];
+  });
+  select('#label').textContent = example.label;
+  select('#question').textContent = example.question;
+  select('pre b').textContent = active === 'notes' ? '›' : '$';
+  select('#snippet').textContent = state.snippet;
+  select('#explain').textContent = state.detail;
+  select('#scene').innerHTML = state.diagram();
+  select('.verdict').dataset.kind = state.kind;
+  select('.badge').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="${signal.icon}"/></svg>${signal.label}`;
+  select('.reason').textContent = state.reason;
+  select('#next').firstChild.textContent = active === 'trust' ? 'First example ' : 'Next example ';
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    active = button.dataset.scene;
+    render();
+  });
+}
+for (const choice of choices) {
+  choice.addEventListener('change', () => {
+    selected[active] = Number(choice.value);
+    render();
+  });
+}
+select('#next').addEventListener('click', () => {
+  const index = buttons.findIndex(button => button.dataset.scene === active);
+  const next = buttons[(index + 1) % buttons.length];
+  next.click();
+  next.focus({ preventScroll: true });
+  select('.nav').scrollIntoView({ block: 'nearest' });
+});
+render();
+</script>
+</body>
+</html>
