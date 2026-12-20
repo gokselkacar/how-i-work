@@ -43,6 +43,38 @@ The count is the number of complete source rows found in the index. It measures 
 
 [See the regression test](tests/test_decision_search.py#L67-L81) · [Read what failed](#what-failed) · [Follow the review](../../docs/08-worked-example.md)
 
+## Does the right decision come back?
+
+At an invented print shop, poster orders used to ship on Fridays. A newer rule says they ship on weekdays. If the old decision has no status, the search puts the right answer first and still shows both rules as current.
+
+[Compare the two searches](decision-check.html) · [Read the evaluation](evaluate.py)
+
+On GitHub, download the HTML file and open it in a browser. The page works offline. It shows two recorded searches and the expected and actual answers for each check.
+
+<details>
+<summary>See what changed when I marked the Friday rule as replaced</summary>
+
+| Decision | Missing status | Marked as replaced |
+| --- | --- | --- |
+| D-20 · Ship on weekdays | First result | First result |
+| D-2 · Ship on Fridays only | Also current | History |
+
+The first result stayed the same. Checking only the top answer would have missed the conflict.
+
+</details>
+
+Run the checks from the repository root.
+
+```bash
+python3 -B tools/decision-search/evaluate.py
+```
+
+- **Seven searches.** The first result must match both the decision ID and its wording. The print shop and a bindery use the same IDs for different answers. A replaced or completed shop decision in the current results also fails the check.
+- **Two messages.** Small talk and an automated notification should get no hint. A separate check confirms that the same hook gives a hint when someone asks about a matching rule.
+- **One comparison.** The script removes the old status in a temporary copy, repeats the search, restores the status and checks both lists again.
+
+The checks use invented records, a temporary index and word search. They don’t measure accuracy on real projects or with a language model. To generate a new offline report, run `python3 -B tools/decision-search/evaluate.py --html > results.html`.
+
 ## Look up a replaced decision
 
 The `example` folder holds an invented decision log, a decision index and one tracker. [The example profile](profiles/example.json) points to them. Run the remaining commands from the tool folder. Use a temporary cache to keep the exercise separate.

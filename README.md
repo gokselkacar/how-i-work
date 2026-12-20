@@ -13,7 +13,13 @@ I wrote rules for how agents review, merge and release code. I also use the team
 
 A search for an old decision came back empty. The decision was still in the file. My index had dropped the end of a long table.
 
-**[Run the example](tools/decision-search/README.md#run-the-example)** · [Code](tools/decision-search/recall.py) · [What failed](tools/decision-search/README.md#what-failed)
+**[Run the example](tools/decision-search/README.md#run-the-example)** · [Check the answers](tools/decision-search/README.md#does-the-right-decision-come-back) · [Code](tools/decision-search/recall.py) · [What failed](tools/decision-search/README.md#what-failed)
+
+## Why I kept two blocks
+
+I wanted work agents to stay out of my personal notes without asking me more questions. In a seven-day replay, two extra commands stopped. Both used a wildcard that matched my personal folder.
+
+[See what the guard caught](docs/09-context-separation.md) · [Try the folder check](docs/09-context-separation.md#try-the-folder-check)
 
 ## Who checks the change?
 
@@ -62,6 +68,7 @@ Start with the [worked example](docs/08-worked-example.md). The [worker brief](t
 | [Review and merge](docs/02-review-and-merge.md) | Risk tiers, how findings are judged, the merge gate |
 | [Authority and safety](docs/03-authority-and-safety.md) | What agents do alone, what waits for me, and the guards that hold either way |
 | [Memory and decisions](docs/04-memory-and-decisions.md) | How agents find what was already decided, and how long sessions keep their place |
+| [Work and personal context](docs/09-context-separation.md) | A missed check in Codex and what I learned from replaying seven days of agent activity |
 | [Working with the owner](docs/05-working-with-the-owner.md) | How agents ask me questions and what they do while I'm away |
 | [Cost and quality](docs/06-cost-and-quality.md) | Choosing models, keeping tests honest, keeping the CI bill down |
 | [Where I would start again](docs/07-where-to-start.md) | The order I would set this up in if I started again |
