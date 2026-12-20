@@ -13,13 +13,13 @@ I wrote rules for how agents review, merge and release code. I also use the team
 
 A search for an old decision came back empty. The decision was still in the file. My index had dropped the end of a long table.
 
-**[Run the example](tools/decision-search/README.md#run-the-example)** · [Check the answers](tools/decision-search/README.md#does-the-right-decision-come-back) · [Code](tools/decision-search/recall.py) · [What failed](tools/decision-search/README.md#what-failed)
+**[Compare search results](https://gokselkacar.github.io/how-i-work/decision-check/)** · [Run the example](tools/decision-search/README.md#run-the-example) · [Code](tools/decision-search/recall.py) · [What failed](tools/decision-search/README.md#what-failed)
 
 ## Why I kept two blocks
 
-I wanted work agents to stay out of my personal notes without asking me more questions. In a seven-day replay, two extra commands stopped. Both used a wildcard that matched my personal folder.
+I wanted work agents to stay out of my personal notes without asking me more questions. In a seven-day replay, the guard blocked two extra commands. Both used a wildcard that matched my personal folder.
 
-[See what the guard caught](docs/09-context-separation.md) · [Try the folder check](docs/09-context-separation.md#try-the-folder-check)
+**[Try the guard examples](https://gokselkacar.github.io/how-i-work/context-separation/#try)** · [Read the case study](docs/09-context-separation.md) · [Run it offline](tools/context-demo/)
 
 ## Who checks the change?
 

@@ -33,7 +33,7 @@ Imagine a folder called `studio/`. It contains `work/` and `personal/`. Inside `
 
 </details>
 
-[Try all three examples offline](../tools/context-demo/README.md), including a request to search personal notes and a change to trusted hooks.
+**[Try all three examples live](https://gokselkacar.github.io/how-i-work/context-separation/#try)** · [Open the offline version](../tools/context-demo/README.md)
 
 ## What's in the kit
 

@@ -1,6 +1,8 @@
 # When should an agent stop?
 
-[Open the HTML file](index.html), choose **Download raw file** on GitHub and open the saved file in your browser. If you have a local copy, open `index.html` directly. No installation or server is needed.
+**[Try the interactive examples](https://gokselkacar.github.io/how-i-work/context-separation/#try)** · [Read the full story](https://gokselkacar.github.io/how-i-work/context-separation/)
+
+To run them offline, download [the HTML file](index.html) and open it in your browser. No installation or server is needed.
 
 Choose a request, then change one detail.
 

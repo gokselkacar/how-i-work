@@ -47,9 +47,9 @@ The count is the number of complete source rows found in the index. It measures 
 
 At an invented print shop, poster orders used to ship on Fridays. A newer rule says they ship on weekdays. If the old decision has no status, the search puts the right answer first and still shows both rules as current.
 
-[Compare the two searches](decision-check.html) · [Read the evaluation](evaluate.py)
+**[Compare the two searches live](https://gokselkacar.github.io/how-i-work/decision-check/)** · [Read the evaluation](evaluate.py) · [Download the HTML](decision-check.html)
 
-On GitHub, download the HTML file and open it in a browser. The page works offline. It shows two recorded searches and the expected and actual answers for each check.
+Switch between two recorded searches. Open each question to compare the expected answer with the one the tool returned.
 
 <details>
 <summary>See what changed when I marked the Friday rule as replaced</summary>
