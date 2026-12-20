@@ -2,7 +2,8 @@
 
 Run from the tool folder:  python3 -m unittest discover -s tests -v
 """
-import contextlib, io, json, os, re, shutil, subprocess, sys, tempfile, time, unittest
+import contextlib, io, json, os, re, shutil, sqlite3, subprocess, sys, tempfile, time, unittest
+from unittest.mock import patch
 
 TOOL = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 TMP = os.path.realpath(tempfile.mkdtemp(prefix="decision-search-tests-"))
@@ -13,7 +14,6 @@ os.environ.pop("AGENT_RECALL_PROFILE", None)
 os.makedirs(os.environ["AGENT_RECALL_PROFILES"])
 sys.path.insert(0, TOOL)
 import chats, demo, hook, recall  # noqa: E402
-
 DATED_ROW = r"^\| 20\d\d-\d\d-\d\d \|"
 
 
@@ -312,6 +312,58 @@ class EditGate(unittest.TestCase):
             self.assertEqual(self.decision("Edit", {"file_path": self.agents}), "allow")
         finally:
             self.prof = keep
+
+
+class ConnectionLifetime(unittest.TestCase):
+    def setUp(self):
+        profile("lifetime")
+        # Keep real connections alive so garbage collection cannot hide a missed close.
+        self.opened = []
+        connect = sqlite3.connect
+
+        def track(*args, **kwargs):
+            db = connect(*args, **kwargs)
+            self.opened.append(db)
+            self.addCleanup(db.close)
+            return db
+
+        watcher = patch.object(sqlite3, "connect", track)
+        watcher.start()
+        self.addCleanup(watcher.stop)
+
+    def tearDown(self):
+        self.assertTrue(self.opened)
+        for db in self.opened:
+            with self.assertRaises(sqlite3.ProgrammingError):
+                _ = db.in_transaction
+
+    def test_search_refresh_and_invalid_query_release_the_index(self):
+        search("--profile", "lifetime", "porcelain")
+        search("--profile", "lifetime", "--refresh")
+        with self.assertRaises(SystemExit):
+            search("--profile", "lifetime")
+
+    def test_prompt_and_status_release_the_read_only_index(self):
+        search("--profile", "lifetime", "--refresh")
+        hook.prompt(recall.load_profile("lifetime"), {"prompt": "porcelain kettle"})
+        # A word-only index has no vector table. The status check handles that error.
+        with patch.object(recall, "EMBED_MODEL", "offline"), patch.object(recall, "_embed", return_value=None):
+            search("--profile", "lifetime", "--where")
+
+    def test_chat_refresh_closes_only_connections_it_opens(self):
+        history = write(os.path.join(TMP, "history.jsonl"), json.dumps({"text": "Porcelain kettle"}))
+        with patch.multiple(chats, CLAUDE_DIRS=[], CODEX_DIRS=[], CODEX_HISTORY=history):
+            self.assertIn("Porcelain kettle", search("--profile", "lifetime", "--chats", "porcelain"))
+            with contextlib.closing(chats.connect()) as db:
+                chats.refresh(db)
+                self.assertEqual(db.execute("select count(*) from chats").fetchone(), (1,))
+
+    def test_invalid_databases_are_closed_and_the_error_propagates(self):
+        bad = write(os.path.join(TMP, "invalid.db"), "not a database" * 30)
+        with self.assertRaises(sqlite3.DatabaseError):
+            recall.connect({"db": bad})
+        with patch.object(chats, "DB", bad), self.assertRaises(sqlite3.DatabaseError):
+            chats.connect()
 
 
 class ChatLog(unittest.TestCase):

@@ -32,6 +32,7 @@ refreshed for changed files on every run. Read-only on sources. Each search writ
 (receipts.log in the cache folder) that unlocks rule-file edits.
 """
 import glob, hashlib, json, math, os, re, sqlite3, sys, time
+from contextlib import closing
 
 H = os.path.expanduser("~")
 HERE = os.path.dirname(os.path.realpath(__file__))
@@ -719,19 +720,23 @@ def connect(prof, readonly=False):
     os.makedirs(CACHE, mode=0o700, exist_ok=True)
     _private(CACHE, 0o700)
     c = sqlite3.connect(prof["db"], timeout=30)
-    _private(prof["db"], 0o600)
-    c.execute("pragma journal_mode=wal")  # hooks read while a search refreshes
-    c.execute("create table if not exists meta(key text primary key, value text)")
-    v = c.execute("select value from meta where key = 'version'").fetchone()
-    if not v or v[0] != VERSION:
-        c.execute("drop table if exists docs")
-        c.execute("drop table if exists files")
-        c.execute("delete from meta")
-        c.execute("insert into meta values ('version', ?)", (VERSION,))
-        c.commit()
-    c.execute("create table if not exists files(path text primary key, mtime real, source text, root text)")
-    c.execute("create virtual table if not exists docs using fts5(text, source unindexed, path unindexed, "
-              "line unindexed, date unindexed, refs, owner unindexed, pref unindexed, ctx, tokenize='porter unicode61')")
+    try:
+        _private(prof["db"], 0o600)
+        c.execute("pragma journal_mode=wal")  # hooks read while a search refreshes
+        c.execute("create table if not exists meta(key text primary key, value text)")
+        v = c.execute("select value from meta where key = 'version'").fetchone()
+        if not v or v[0] != VERSION:
+            c.execute("drop table if exists docs")
+            c.execute("drop table if exists files")
+            c.execute("delete from meta")
+            c.execute("insert into meta values ('version', ?)", (VERSION,))
+            c.commit()
+        c.execute("create table if not exists files(path text primary key, mtime real, source text, root text)")
+        c.execute("create virtual table if not exists docs using fts5(text, source unindexed, path unindexed, "
+                  "line unindexed, date unindexed, refs, owner unindexed, pref unindexed, ctx, tokenize='porter unicode61')")
+    except BaseException:
+        c.close()
+        raise
     return c
 
 
@@ -739,20 +744,19 @@ def refresh(c, prof, force=False):
     """Index new and changed files. Returns the number of changed files, or None when another refresh of this
     index is running (the search then uses what is indexed so far instead of waiting)."""
     import fcntl
-    lock = open(prof["db"] + ".lock", "w")
-    _private(prof["db"] + ".lock", 0o600)
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        return None
-    try:
-        return _refresh(c, prof, force)
-    except sqlite3.OperationalError:  # locked by a reader that would not let go: search what is there
-        c.rollback()
-        return None
-    finally:
-        fcntl.flock(lock, fcntl.LOCK_UN)
-        lock.close()
+    with open(prof["db"] + ".lock", "w") as lock:
+        _private(prof["db"] + ".lock", 0o600)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return None
+        try:
+            return _refresh(c, prof, force)
+        except sqlite3.OperationalError:  # locked by a reader that would not let go: search what is there
+            c.rollback()
+            return None
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def _settings_changed(c, key, settings):
@@ -859,9 +863,9 @@ def where(prof):
         print("meaning search: off")
     else:
         try:
-            c = connect(prof, readonly=True)
-            m = c.execute("select value from meta where key = 'emb'").fetchone()
-            n = c.execute("select count(*) from vec").fetchone()[0]
+            with closing(connect(prof, readonly=True)) as c:
+                m = c.execute("select value from meta where key = 'emb'").fetchone()
+                n = c.execute("select count(*) from vec").fetchone()[0]
             up = bool(_embed(["ping"], query=True, timeout=5))
             print(f"meaning search: model {EMBED_MODEL} ({'answering' if up else 'NOT answering: start the Ollama app'}), "
                   f"{n} decision entries embedded" + (f", {m[0].rsplit(' ', 1)[1]} waiting" if m else ", not built yet"))
@@ -897,7 +901,6 @@ def search_chats(prof, argv, opts, terms):
     sys.path.insert(0, HERE)
     import chats
     got = chats.refresh()
-    c = chats.connect()
     where_sql, params = [], []
     if opts.get("ref"):
         where_sql.append("text LIKE ?")
@@ -916,8 +919,9 @@ def search_chats(prof, argv, opts, terms):
     if not where_sql and not terms:
         sys.exit("give words, --ref or a filter")
     lim = int(opts["limit"])
-    rows = score_rows(c, "chats", "speaker, tool, cwd, session, date, text", terms, where_sql, params,
-                      order_boost="- (speaker = 'owner')*2", pool=300, text_at=5)
+    with closing(chats.connect()) as c:
+        rows = score_rows(c, "chats", "speaker, tool, cwd, session, date, text", terms, where_sql, params,
+                          order_boost="- (speaker = 'owner')*2", pool=300, text_at=5)
     if opts.get("ref"):
         rx = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(opts["ref"]) + r"(?![A-Za-z0-9])")
         rows = [r for r in rows if rx.search(r[5])]
@@ -955,7 +959,11 @@ def main(argv):
     if opts.get("chats"):
         terms = query_terms(words)
         return search_chats(prof, argv, opts, terms)
-    c = connect(prof)
+    with closing(connect(prof)) as c:
+        return search_docs(c, prof, argv, opts, words)
+
+
+def search_docs(c, prof, argv, opts, words):
     n = refresh(c, prof, force=bool(opts.get("refresh")))
     if opts.get("refresh"):
         print(f"{prof['name']}: " + ("another refresh is running" if n is None else f"refreshed {n} changed files"))

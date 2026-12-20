@@ -15,6 +15,7 @@ Flags, for the current project's profile (it needs an `index`; `decision_log` an
 Exit status 1 when anything is flagged, 0 when clean.
 """
 import os, re, sys, time
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import recall  # noqa: E402
@@ -38,7 +39,7 @@ def main(argv):
         print(f"recall check: profile {prof['name']} has no decision index; nothing to compare")
         return 0
     today = time.strftime("%Y-%m-%d", time.gmtime())
-    lines = [(i, l) for i, l in enumerate(open(idx, encoding="utf-8", errors="replace").read().splitlines(), 1)
+    lines = [(i, l) for i, l in enumerate(Path(idx).read_text(encoding="utf-8", errors="replace").splitlines(), 1)
              if recall.INDEX_LINE.match(l)]
     by_ref, noref, expired = {}, [], []
     for i, l in lines:
@@ -71,7 +72,7 @@ def main(argv):
     if log and os.path.isfile(log):
         row = re.compile(prof["decision_row"])
         seen = set()
-        for i, l in enumerate(open(log, encoding="utf-8", errors="replace").read().splitlines(), 1):
+        for i, l in enumerate(Path(log).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             m = recall.ROW_ID.match(l) if row.match(l) else None
             if not m or m.group(1) in seen:
                 continue

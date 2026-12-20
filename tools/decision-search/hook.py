@@ -14,6 +14,7 @@ session's folder (see recall.py).
 Any internal error exits 0 with no output (fail open), so a broken hook never blocks all work.
 """
 import json, os, re, subprocess, sys
+from contextlib import closing
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import recall  # noqa: E402
@@ -104,17 +105,17 @@ def prompt(prof, data):
     if text.lstrip().startswith(AUTOMATED):
         return  # automated events and other sessions, not the owner
     units = [text] if len(text) < 400 else [u for u in re.split(r"(?<=[.?!])\s+|\n+", text) if len(u) > 25][:8]
-    c = recall.connect(prof, readonly=True)
     found = []
-    for u in units:
-        terms = [t for t in recall.query_terms(u.split())
-                 if (len(t) > 3 or re.match(r"[A-Za-z]+-\d|\d", t)) and t.lower() not in recall.SOFT][:16]
-        if len(terms) < 2:
-            continue
-        got = best_decisions(c, terms)
-        if not got or len({g[2][10] or g[2][1] for g in got if g[0] >= got[0][0] * 0.9}) > 3:
-            continue  # nothing close, or many different decisions match equally: the words are too generic
-        found += got[:2]
+    with closing(recall.connect(prof, readonly=True)) as c:
+        for u in units:
+            terms = [t for t in recall.query_terms(u.split())
+                     if (len(t) > 3 or re.match(r"[A-Za-z]+-\d|\d", t)) and t.lower() not in recall.SOFT][:16]
+            if len(terms) < 2:
+                continue
+            got = best_decisions(c, terms)
+            if not got or len({g[2][10] or g[2][1] for g in got if g[0] >= got[0][0] * 0.9}) > 3:
+                continue  # nothing close, or many different decisions match equally: the words are too generic
+            found += got[:2]
     found.sort(key=lambda x: (-x[0], -x[1]))
     picked, seen = [], set()
     for share, info, r in found:

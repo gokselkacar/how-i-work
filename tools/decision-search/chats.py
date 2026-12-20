@@ -12,6 +12,7 @@ moves it, readable by this user only); never synced or uploaded.
   chats.py --refresh      index new or changed transcript files (incremental)
 """
 import json, os, re, sqlite3, sys, time
+from contextlib import closing
 
 H = os.path.expanduser("~")
 DB = os.path.join(os.path.realpath(os.path.expanduser(os.environ.get("AGENT_RECALL_CACHE") or f"{H}/.cache/agent-recall")),
@@ -53,12 +54,16 @@ def connect(readonly=False):
     os.makedirs(os.path.dirname(DB), mode=0o700, exist_ok=True)
     _private(os.path.dirname(DB), 0o700)
     c = sqlite3.connect(DB, timeout=30)
-    _private(DB, 0o600)
-    c.execute("pragma journal_mode=wal")
-    c.execute("create table if not exists files(path text primary key, mtime real, size integer)")
-    c.execute("create table if not exists meta(key text primary key, value text)")
-    c.execute("create virtual table if not exists chats using fts5(text, speaker unindexed, tool unindexed, "
-              "cwd unindexed, session unindexed, date unindexed, path unindexed, tokenize='porter unicode61')")
+    try:
+        _private(DB, 0o600)
+        c.execute("pragma journal_mode=wal")
+        c.execute("create table if not exists files(path text primary key, mtime real, size integer)")
+        c.execute("create table if not exists meta(key text primary key, value text)")
+        c.execute("create virtual table if not exists chats using fts5(text, speaker unindexed, tool unindexed, "
+                  "cwd unindexed, session unindexed, date unindexed, path unindexed, tokenize='porter unicode61')")
+    except BaseException:
+        c.close()
+        raise
     return c
 
 
@@ -128,9 +133,14 @@ def queued_rows(j, cwd, session, path):
                 yield (t, "agent-prompt", "claude", cwd, session, date, path)
 
 
+def _lines(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        yield from f
+
+
 def claude_rows(path):
     cwd = session = ""
-    for line in open(path, encoding="utf-8", errors="replace"):
+    for line in _lines(path):
         if '"queued_command"' in line and '"attachment"' in line[:600] and '"type":"api-request' not in line[:80]:
             try:
                 j = json.loads(line)
@@ -179,7 +189,7 @@ def claude_rows(path):
 def codex_rows(path):
     cwd = session = ""
     interactive = True
-    for line in open(path, encoding="utf-8", errors="replace"):
+    for line in _lines(path):
         if '"session_meta"' in line[:200] or '"turn_context"' in line[:200]:
             try:
                 p = json.loads(line).get("payload") or {}
@@ -214,7 +224,7 @@ def codex_rows(path):
 
 def codex_history_rows(path):
     """~/.codex/history.jsonl: the owner's typed Codex prompts (CLI), one per line."""
-    for line in open(path, encoding="utf-8", errors="replace"):
+    for line in _lines(path):
         try:
             j = json.loads(line)
         except ValueError:
@@ -240,19 +250,21 @@ def refresh(c=None, quiet=True):
     """Skip (return None) when another refresh holds the lock, so searches never wait on a long build."""
     import fcntl
     os.makedirs(os.path.dirname(DB), mode=0o700, exist_ok=True)
-    lock = open(DB + ".lock", "w")
-    _private(DB + ".lock", 0o600)
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        return None
-    try:
-        return _refresh(c or connect(), quiet)
-    except sqlite3.OperationalError:
-        return None
-    finally:
-        fcntl.flock(lock, fcntl.LOCK_UN)
-        lock.close()
+    with open(DB + ".lock", "w") as lock:
+        _private(DB + ".lock", 0o600)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return None
+        try:
+            if c is not None:  # The caller owns this connection.
+                return _refresh(c, quiet)
+            with closing(connect()) as db:
+                return _refresh(db, quiet)
+        except sqlite3.OperationalError:
+            return None
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def upgrade(c, quiet=True):
