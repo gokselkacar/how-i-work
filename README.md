@@ -54,7 +54,7 @@ The amber diamonds mark checks. This diagram shows the approval rules for that s
 
 ## Where I use it
 
-As an AI Solution Developer at StartNew Technologies, I work on [four products](https://github.com/gokselkacar/selected-products#at-startnew-technologies). StartNew Technologies owns those products. I also direct product films and review copy and documents.
+As AI Solution Developer at StartNew Technologies, I lead the day-to-day product and development work on [four products](https://github.com/gokselkacar/selected-products#at-startnew-technologies). StartNew Technologies owns the products. I also direct product films and review copy and documents.
 
 By November 2026, the private repositories had 2,000+ merged pull requests since March. About 1,600 of those had merged since September. These counts cover work across the four products. They don't measure revenue, productivity or how much code any one person wrote.
 
