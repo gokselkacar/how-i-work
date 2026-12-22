@@ -1,6 +1,6 @@
 # Keeping work and personal context separate in Claude Code and Codex
 
-On my Mac, work agents could read my private notes, and personal sessions loaded work rules and memory. I separated the two setups and added checks on what Claude Code and Codex could read. In a seven-day replay, the new setup added no prompts for ordinary work and blocked two more commands than the old one.
+On my Mac, my work agents and my personal agents used the same setup. I separated the two and added checks on what Claude Code and Codex could read. In a seven-day replay, the new setup added no prompts for ordinary work and blocked two more commands than the old one.
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/readme/context-replay-small.svg">

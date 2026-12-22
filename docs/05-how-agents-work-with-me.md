@@ -1,4 +1,4 @@
-# Working with the owner
+# How agents work with me
 
 The scarce resource in this setup is my attention. Agents can produce work around the clock. I can review a few decisions a day with care. So the workflow is built to ask me less often and ask better.
 

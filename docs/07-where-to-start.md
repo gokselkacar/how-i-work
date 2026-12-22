@@ -38,7 +38,7 @@ Only now add a coordinator with several workers. Parallel agents multiply whatev
 
 Some of my setup fits one person directing many agents, and a team would want to change it.
 
-- A single coordinator session suits a solo owner. A team needs approvals tied to people and roles.
+- A single coordinator session suits one person directing agents. A team needs approvals tied to people and roles.
 - My thresholds, such as the 30-minute away rule, come from my own working day.
 - Tool choices go stale quickly. The rules above have outlasted several changes of model and platform.
 

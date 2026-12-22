@@ -49,4 +49,4 @@ When a long session's context gets summarised, the coordinator re-reads its rule
 
 The coordinator decides this at each natural break, such as a merge or a deploy. It starts fresh when the summary has lost something it needs, when it catches itself re-deriving what was already settled, or when the next step does not need this session's history. It never rotates with a worker running or a live operation open. Its handoff ends with one line I can paste into the next session.
 
-[How I work](../README.md) · Next, [Working with the owner](05-working-with-the-owner.md)
+[How I work](../README.md) · Next, [How agents work with me](05-how-agents-work-with-me.md)

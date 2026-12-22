@@ -5,7 +5,7 @@
 </picture>
 </p>
 
-I decide what to build and why. I work mainly with Claude Code and Codex. The agents do most of the hands-on work. Before a change can merge, a different agent has to show that it works.
+I set the goals and the limits. I work mainly with Claude Code and Codex. The agents do most of the hands-on work. Before a change can merge, a different agent has to show that it works.
 
 I wrote rules for how agents review, merge and release code. I also use the team for marketing copy, product films, documents and daily operations.
 
@@ -38,7 +38,7 @@ The coordinator checks each finding against the code. A worker who neither wrote
 
 ## The delivery loop
 
-1. **Plan.** I decide what to build and how to tell whether it works. One coordinator gives each worker a bounded task.
+1. **Plan.** I set the goal and how to tell whether it works. One coordinator gives each worker a bounded task.
 2. **Build and review.** Workers use separate worktrees. The files they touch determine the review tier. A failed check sends the change back.
 3. **Verify and merge.** The coordinator checks the independent verdict, reviews and CI results against the same commit. The team checks the release in development.
 4. **Release.** The coordinator checks what I authorised for that environment. A human tester checks fixes. After a release, the team checks the live behaviour.
@@ -54,7 +54,7 @@ The amber diamonds mark checks. This diagram shows the approval rules for that s
 
 ## Where I use it
 
-As AI Solution Developer at StartNew Technologies, I lead work on [four products](https://github.com/gokselkacar/selected-products#at-startnew-technologies). I also direct product films and review copy, documents and decisions.
+As an AI Solution Developer at StartNew Technologies, I work on [four products](https://github.com/gokselkacar/selected-products#at-startnew-technologies). StartNew Technologies owns those products. I also direct product films and review copy and documents.
 
 By November 2026, the private repositories had 2,000+ merged pull requests since March. About 1,600 of those had merged since September. These counts cover work across the four products. They don't measure revenue, productivity or how much code any one person wrote.
 
@@ -71,7 +71,7 @@ Start with the [worked example](docs/08-worked-example.md). The [worker brief](t
 | [Authority and safety](docs/03-authority-and-safety.md) | What agents do alone, what waits for me, and the guards that hold either way |
 | [Memory and decisions](docs/04-memory-and-decisions.md) | How agents find what was already decided, and how long sessions keep their place |
 | [Work and personal context](docs/09-context-separation.md) | A missed check in Codex and what I learned from replaying seven days of agent activity |
-| [Working with the owner](docs/05-working-with-the-owner.md) | How agents ask me questions and what they do while I'm away |
+| [How agents work with me](docs/05-how-agents-work-with-me.md) | How agents ask me questions and what they do while I'm away |
 | [Cost and quality](docs/06-cost-and-quality.md) | Choosing models, keeping tests honest, keeping the CI bill down |
 | [Where I would start again](docs/07-where-to-start.md) | The order I would set this up in if I started again |
 
