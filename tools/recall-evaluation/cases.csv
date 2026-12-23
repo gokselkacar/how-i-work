@@ -1,0 +1,641 @@
+set,id,project,date,condition,kind,question,expected,evidence,method,first,expected_positions,current_order,history_if_available
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,combined,ink.2,3,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9 ink.8 ink.7,ink.10 ink.6
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,cutoff,ink.1,1,ink.1,ink.6
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,linked,ink.1,1,ink.1 ink.6,
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,rrf,ink.2,4,ink.2 ink.3 ink.5 ink.1 ink.4 ink.9 ink.8 ink.7,
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,scoped,ink.1,1,ink.1 ink.6,
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,semantic,ink.2,3,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9 ink.8 ink.7,
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,window,ink.1,1,ink.1 ink.6,
+development,D01,ink,2026-04-10,pickup,exact,How long do poster orders take for pickup?,5 business days,ink.1,words,ink.2,4,ink.2 ink.5 ink.3 ink.1 ink.4 ink.9,ink.10
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,combined,ink.3,2,ink.3 ink.1 ink.2 ink.9 ink.4 ink.5 ink.7 ink.8,ink.10 ink.6
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,cutoff,ink.3,2,ink.3 ink.1 ink.2,ink.6
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,linked,ink.1,1,ink.1 ink.6,
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,rrf,ink.3,3,ink.3 ink.2 ink.1 ink.9 ink.4 ink.5 ink.7 ink.8,
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,scoped,ink.1,1,ink.1 ink.6,
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,semantic,ink.3,2,ink.3 ink.1 ink.2 ink.4 ink.9 ink.5 ink.7 ink.8,
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,window,ink.1,1,ink.1 ink.6,
+development,D02,ink,2026-04-30,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.1,words,ink.3,3,ink.3 ink.2 ink.1 ink.9 ink.5 ink.4,ink.10
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,combined,ink.3,2,ink.3 ink.1 ink.2 ink.4 ink.5 ink.9 ink.7 ink.8,ink.10 ink.6
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,cutoff,ink.3,2,ink.3 ink.1 ink.2,ink.6
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,linked,ink.1,1,ink.1 ink.6,
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,rrf,ink.2,2,ink.2 ink.1 ink.3 ink.5 ink.4 ink.9 ink.7 ink.8,
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,scoped,ink.1,1,ink.1 ink.6,
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,semantic,ink.1,1,ink.1 ink.3 ink.2 ink.4 ink.5 ink.9 ink.7 ink.8,
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,window,ink.1,1,ink.1 ink.6,
+development,D03,ink,2026-04-30,,boundary,How long do poster orders take?,5 business days,ink.1,words,ink.2,3,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9,ink.10
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,combined,ink.2,1,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9 ink.8 ink.7,ink.10 ink.6
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,cutoff,ink.2,1,ink.2 ink.3 ink.1,ink.6
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,linked,ink.2,1,ink.2 ink.6,
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,rrf,ink.2,1,ink.2 ink.3 ink.5 ink.1 ink.4 ink.9 ink.8 ink.7,
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,scoped,ink.2,1,ink.2 ink.6,
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,semantic,ink.2,1,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9 ink.8 ink.7,
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,window,ink.2,1,ink.2 ink.3 ink.6,
+development,D04,ink,2026-05-01,pickup,boundary,How long do poster orders take for pickup?,2 business days,ink.2,words,ink.2,1,ink.2 ink.5 ink.3 ink.1 ink.4 ink.9,ink.10
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,combined,ink.3,1,ink.3 ink.1 ink.2 ink.9 ink.4 ink.5 ink.7 ink.8,ink.10 ink.6
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,cutoff,ink.3,1,ink.3 ink.1 ink.2,ink.6
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,linked,ink.3,1,ink.3 ink.6,
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,rrf,ink.3,1,ink.3 ink.2 ink.1 ink.9 ink.4 ink.5 ink.7 ink.8,
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,scoped,ink.3,1,ink.3 ink.6,
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,semantic,ink.3,1,ink.3 ink.1 ink.2 ink.4 ink.9 ink.5 ink.7 ink.8,
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,window,ink.3,1,ink.3 ink.2 ink.6,
+development,D05,ink,2026-05-01,delivery,boundary,How long do poster orders take for delivery?,5 business days,ink.3,words,ink.3,1,ink.3 ink.2 ink.1 ink.9 ink.5 ink.4,ink.10
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,combined,ink.3,3 1,ink.3 ink.1 ink.2 ink.4 ink.5 ink.9 ink.7 ink.8,ink.10 ink.6
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,cutoff,ink.3,3 1,ink.3 ink.1 ink.2,ink.6
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,linked,ink.3,2 1,ink.3 ink.2 ink.6,
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,rrf,ink.2,1 3,ink.2 ink.1 ink.3 ink.5 ink.4 ink.9 ink.7 ink.8,
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,scoped,ink.3,2 1,ink.3 ink.2 ink.6,
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,semantic,ink.1,3 2,ink.1 ink.3 ink.2 ink.4 ink.5 ink.9 ink.7 ink.8,
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,window,ink.3,2 1,ink.3 ink.2 ink.6,
+development,D06,ink,2026-05-01,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,words,ink.2,1 2,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9,ink.10
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,combined,ink.5,2,ink.5 ink.2 ink.4 ink.1 ink.3 ink.7 ink.8 ink.9,ink.10 ink.6
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,cutoff,ink.5,2,ink.5 ink.2 ink.4 ink.1 ink.3 ink.7 ink.8,ink.6
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,linked,ink.5,2,ink.5 ink.2 ink.4 ink.7 ink.8,
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,rrf,ink.5,2,ink.5 ink.2 ink.4 ink.1 ink.3 ink.7 ink.8 ink.9,
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,scoped,ink.5,2,ink.5 ink.2 ink.4 ink.7 ink.8,
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,semantic,ink.2,1,ink.2 ink.4 ink.5 ink.1 ink.3 ink.7 ink.8 ink.9,
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,window,ink.5,2,ink.5 ink.2 ink.4 ink.3 ink.7 ink.8,
+development,D07,ink,2026-05-12,pickup,paraphrase,When can I collect my large wall print?,2 business days,ink.2,words,ink.5,out,ink.5,
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,combined,ink.2,2,ink.2 ink.3 ink.1 ink.9 ink.4 ink.5 ink.7 ink.8,ink.10 ink.6
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,cutoff,ink.2,2,ink.2 ink.3 ink.1 ink.4 ink.5 ink.7 ink.8,ink.6
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,linked,ink.3,1,ink.3 ink.4 ink.5 ink.7 ink.8,
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,rrf,ink.2,4,ink.2 ink.9 ink.1 ink.3 ink.5 ink.4 ink.7 ink.8,
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,scoped,ink.3,1,ink.3 ink.4 ink.5 ink.7 ink.8,
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,semantic,ink.2,3,ink.2 ink.1 ink.3 ink.9 ink.4 ink.5 ink.7 ink.8,
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,window,ink.2,2,ink.2 ink.3 ink.4 ink.5 ink.7 ink.8,
+development,D08,ink,2026-05-12,delivery,paraphrase,When will my new poster arrive by courier?,5 business days,ink.3,words,ink.9,5,ink.9 ink.5 ink.4 ink.2 ink.3 ink.1,ink.10
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,combined,ink.3,3 1,ink.3 ink.1 ink.2 ink.4 ink.5 ink.9 ink.7 ink.8,ink.10 ink.6
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,cutoff,ink.3,3 1,ink.3 ink.1 ink.2 ink.4 ink.5 ink.7 ink.8,ink.6
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,linked,ink.3,2 1,ink.3 ink.2 ink.4 ink.5 ink.7 ink.8,
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,rrf,ink.2,1 3,ink.2 ink.1 ink.3 ink.5 ink.4 ink.9 ink.7 ink.8,
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,scoped,ink.3,2 1,ink.3 ink.2 ink.4 ink.5 ink.7 ink.8,
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,semantic,ink.1,3 2,ink.1 ink.3 ink.2 ink.4 ink.5 ink.9 ink.7 ink.8,
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,window,ink.3,2 1,ink.3 ink.2 ink.4 ink.5 ink.7 ink.8,
+development,D09,ink,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,ink.2 ink.3,words,ink.2,1 2,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9,ink.10
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,combined,ink.2,1,ink.2 ink.5 ink.3 ink.1 ink.4 ink.9 ink.8 ink.7,ink.10 ink.6
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,cutoff,ink.2,1,ink.2 ink.5 ink.3 ink.1 ink.4 ink.8 ink.7,ink.6
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,linked,ink.2,1,ink.2 ink.5 ink.4 ink.8 ink.7,
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,rrf,ink.2,1,ink.2 ink.5 ink.3 ink.1 ink.4 ink.9 ink.8 ink.7,
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,scoped,ink.2,1,ink.2 ink.5 ink.4 ink.8 ink.7,
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,semantic,ink.2,1,ink.2 ink.5 ink.3 ink.1 ink.4 ink.9 ink.7 ink.8,
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,window,ink.2,1,ink.2 ink.5 ink.3 ink.4 ink.8 ink.7,
+development,D10,ink,2026-05-13,pickup,distractor,How many business days for a poster pickup order with a receipt?,2 business days,ink.2,words,ink.2,1,ink.2 ink.5 ink.3 ink.1 ink.4 ink.9 ink.8,ink.10
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,combined,ink.3,1,ink.3 ink.1 ink.2 ink.9 ink.4 ink.5 ink.7 ink.8,ink.10 ink.6
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,cutoff,ink.3,1,ink.3 ink.1 ink.2 ink.9 ink.4 ink.5 ink.7 ink.8,ink.6
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,linked,ink.3,1,ink.3 ink.9 ink.4 ink.5 ink.7 ink.8,
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,rrf,ink.3,1,ink.3 ink.2 ink.1 ink.9 ink.4 ink.5 ink.7 ink.8,
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,scoped,ink.3,1,ink.3 ink.9 ink.4 ink.5 ink.7 ink.8,
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,semantic,ink.3,1,ink.3 ink.1 ink.2 ink.4 ink.9 ink.5 ink.7 ink.8,
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,window,ink.3,1,ink.3 ink.2 ink.9 ink.4 ink.5 ink.7 ink.8,
+development,D11,ink,2026-05-16,delivery,distractor,How long do poster orders take for delivery?,5 business days,ink.3,words,ink.3,1,ink.3 ink.2 ink.1 ink.9 ink.5 ink.4,ink.10
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,combined,ink.2,1,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9 ink.8 ink.7,ink.10 ink.6
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,cutoff,ink.2,1,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9 ink.8 ink.7,ink.6
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,linked,ink.2,1,ink.2 ink.5 ink.4 ink.9 ink.8 ink.7,
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,rrf,ink.2,1,ink.2 ink.3 ink.5 ink.1 ink.4 ink.9 ink.8 ink.7,
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,scoped,ink.2,1,ink.2 ink.5 ink.4 ink.9 ink.8 ink.7,
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,semantic,ink.2,1,ink.2 ink.3 ink.1 ink.5 ink.4 ink.9 ink.8 ink.7,
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,window,ink.2,1,ink.2 ink.3 ink.5 ink.4 ink.9 ink.8 ink.7,
+development,D12,ink,2026-05-17,pickup,exact,How long do poster orders take for pickup?,2 business days,ink.2,words,ink.2,1,ink.2 ink.5 ink.3 ink.1 ink.4 ink.9,ink.10
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,combined,ink.7,1,ink.7 ink.5 ink.4 ink.2 ink.1 ink.3 ink.9 ink.8,ink.6 ink.10
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,cutoff,ink.7,1,ink.7 ink.5 ink.4 ink.2 ink.1 ink.3 ink.9 ink.8,ink.6 ink.10
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,linked,ink.7,1,ink.7 ink.5 ink.4 ink.2 ink.3 ink.9 ink.8,
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,rrf,ink.7,1,ink.7 ink.1 ink.4 ink.5 ink.2 ink.3 ink.8 ink.9,
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,scoped,ink.7,1,ink.7 ink.5 ink.4 ink.2 ink.3 ink.9 ink.8,
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,semantic,ink.7,1,ink.7 ink.1 ink.4 ink.5 ink.2 ink.3 ink.8 ink.9,
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,window,ink.7,1,ink.7 ink.5 ink.4 ink.2 ink.3 ink.9 ink.8,
+development,D13,ink,2026-05-20,,replaced,Who approves colour proofs before production?,Client,ink.7,words,ink.7,1,ink.7,ink.6 ink.10
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,combined,ink.7,1,ink.7 ink.2 ink.1 ink.5 ink.4 ink.3 ink.9 ink.8,ink.6 ink.10
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,cutoff,ink.7,1,ink.7 ink.2 ink.1 ink.5 ink.4 ink.3 ink.9 ink.8,ink.6 ink.10
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,linked,ink.7,1,ink.7 ink.2 ink.5 ink.4 ink.3 ink.9 ink.8,
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,rrf,ink.7,1,ink.7 ink.2 ink.1 ink.5 ink.3 ink.4 ink.8 ink.9,
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,scoped,ink.7,1,ink.7 ink.2 ink.5 ink.4 ink.3 ink.9 ink.8,
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,semantic,ink.7,1,ink.7 ink.2 ink.1 ink.5 ink.3 ink.4 ink.8 ink.9,
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,window,ink.7,1,ink.7 ink.2 ink.5 ink.4 ink.3 ink.9 ink.8,
+development,D14,ink,2026-05-20,,paraphrase,Who has final say over the ink shade?,Client,ink.7,words,,out,,
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,combined,ink.8,1,ink.8 ink.5 ink.3 ink.2 ink.1 ink.9 ink.4 ink.7,ink.10 ink.6
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,cutoff,ink.8,1,ink.8 ink.5 ink.3 ink.2 ink.1 ink.9 ink.4 ink.7,ink.10 ink.6
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,linked,ink.8,1,ink.8 ink.5 ink.3 ink.2 ink.9 ink.4 ink.7,
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,rrf,ink.8,1,ink.8 ink.5 ink.3 ink.2 ink.1 ink.7 ink.9 ink.4,
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,scoped,ink.8,1,ink.8 ink.5 ink.3 ink.2 ink.9 ink.4 ink.7,
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,semantic,ink.8,1,ink.8 ink.5 ink.3 ink.2 ink.1 ink.7 ink.9 ink.4,
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,window,ink.8,1,ink.8 ink.5 ink.3 ink.2 ink.9 ink.4 ink.7,
+development,D15,ink,2026-05-20,,exact,How long are uncollected sample packs held?,7 calendar days,ink.8,words,ink.8,1,ink.8,
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,combined,ink.9,,ink.9 ink.3 ink.4 ink.2 ink.1 ink.5 ink.7 ink.8,ink.10 ink.6
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,cutoff,ink.9,,ink.9 ink.3 ink.4 ink.2 ink.1 ink.5 ink.7 ink.8,ink.10 ink.6
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,linked,ink.9,,ink.9 ink.3 ink.4 ink.2 ink.5 ink.7 ink.8,
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,rrf,ink.9,,ink.9 ink.3 ink.4 ink.1 ink.5 ink.2 ink.7 ink.8,
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,scoped,ink.9,,ink.9 ink.3 ink.4 ink.2 ink.5 ink.7 ink.8,
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,semantic,ink.9,,ink.9 ink.3 ink.1 ink.4 ink.2 ink.5 ink.7 ink.8,
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,window,ink.9,,ink.9 ink.3 ink.4 ink.2 ink.5 ink.7 ink.8,
+development,D16,ink,2026-05-20,,absent,What is the poster delivery price?,Unknown,,words,ink.9,,ink.9 ink.3 ink.5 ink.4 ink.2 ink.1,ink.10
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,combined,ink.1,,ink.1 ink.2 ink.8 ink.3 ink.4 ink.7 ink.5 ink.9,ink.10 ink.6
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,cutoff,ink.1,,ink.1 ink.2 ink.8 ink.3 ink.4 ink.7 ink.5 ink.9,ink.10 ink.6
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,linked,ink.2,,ink.2 ink.8 ink.3 ink.4 ink.7 ink.5 ink.9,
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,rrf,ink.1,,ink.1 ink.2 ink.8 ink.3 ink.4 ink.7 ink.5 ink.9,
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,scoped,ink.2,,ink.2 ink.8 ink.3 ink.4 ink.7 ink.5 ink.9,
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,semantic,ink.1,,ink.1 ink.2 ink.8 ink.3 ink.4 ink.7 ink.5 ink.9,
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,window,ink.2,,ink.2 ink.8 ink.3 ink.4 ink.7 ink.5 ink.9,
+development,D17,ink,2026-05-20,,absent,What time does the swimming pool close?,Unknown,,words,,,,
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,combined,quill.1,1,quill.1 quill.7 quill.3 quill.4 quill.6 quill.5,quill.2
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,cutoff,quill.1,1,quill.1 quill.7 quill.6,quill.2
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,linked,quill.1,1,quill.1 quill.7 quill.6,
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,rrf,quill.1,1,quill.1 quill.3 quill.7 quill.4 quill.6 quill.5,
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,scoped,quill.1,1,quill.1 quill.7 quill.6,
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,semantic,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,window,quill.1,1,quill.1 quill.7 quill.6,
+development,D18,quill,2026-04-30,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,words,quill.1,1,quill.1 quill.4 quill.3 quill.6 quill.7,quill.2
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,combined,quill.1,1,quill.1 quill.7 quill.3 quill.4 quill.6 quill.5,quill.2
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,cutoff,quill.1,1,quill.1 quill.7 quill.6 quill.5,quill.2
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,linked,quill.1,1,quill.1 quill.7 quill.6 quill.5,
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,rrf,quill.1,1,quill.1 quill.3 quill.7 quill.4 quill.6 quill.5,
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,scoped,quill.1,1,quill.1 quill.7 quill.6 quill.5,
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,semantic,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,window,quill.1,1,quill.1 quill.7 quill.6 quill.5,
+development,D19,quill,2026-05-01,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,words,quill.1,1,quill.1 quill.4 quill.3 quill.6 quill.7,quill.2
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,combined,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,quill.2
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,cutoff,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.5,quill.2
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,linked,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.5,
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,rrf,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,scoped,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.5,
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,semantic,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,window,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.5,
+development,D20,quill,2026-05-09,delivery,boundary,How long do poster orders take for delivery?,4 business days,quill.1,words,quill.1,1,quill.1 quill.3 quill.6 quill.7 quill.4,quill.2
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,combined,quill.1,history,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,quill.2
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,cutoff,quill.1,history,quill.1 quill.3 quill.7 quill.6 quill.5,quill.2
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,linked,quill.2,1,quill.2 quill.1 quill.3 quill.7 quill.6 quill.5,
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,rrf,quill.1,out,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,scoped,quill.1,5,quill.1 quill.3 quill.7 quill.6 quill.2 quill.5,
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,semantic,quill.1,out,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,window,quill.1,5,quill.1 quill.3 quill.7 quill.6 quill.2 quill.5,
+development,D21,quill,2026-05-10,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,words,quill.1,history,quill.1 quill.3 quill.6 quill.7 quill.4,quill.2
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,combined,quill.1,1,quill.1 quill.7 quill.3 quill.4 quill.6 quill.5,quill.2
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,cutoff,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.5,quill.2
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,linked,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.5,
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,rrf,quill.1,1,quill.1 quill.3 quill.7 quill.4 quill.6 quill.5,
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,scoped,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.5,
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,semantic,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,window,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.2 quill.5,
+development,D22,quill,2026-05-12,pickup,project,How long do poster orders take for pickup?,4 business days,quill.1,words,quill.1,1,quill.1 quill.4 quill.3 quill.6 quill.7,quill.2
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,combined,quill.1,1 history,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,quill.2
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,cutoff,quill.1,1 history,quill.1 quill.7 quill.3 quill.6 quill.5,quill.2
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,linked,quill.2,2 1,quill.2 quill.1 quill.7 quill.3 quill.6 quill.5,
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,rrf,quill.1,1 out,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,scoped,quill.1,1 5,quill.1 quill.7 quill.3 quill.6 quill.2 quill.5,
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,semantic,quill.1,1 out,quill.1 quill.7 quill.6 quill.3 quill.4 quill.5,
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,window,quill.1,1 5,quill.1 quill.7 quill.3 quill.6 quill.2 quill.5,
+development,D23,quill,2026-05-12,,missing,How long do poster orders take?,Ask pickup or delivery,quill.1 quill.2,words,quill.1,1 history,quill.1 quill.3 quill.6 quill.7 quill.4,quill.2
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,combined,quill.1,history,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,quill.2
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,cutoff,quill.1,history,quill.1 quill.3 quill.7 quill.6 quill.5,quill.2
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,linked,quill.2,1,quill.2 quill.1 quill.3 quill.7 quill.6 quill.5,
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,rrf,quill.1,out,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,scoped,quill.1,5,quill.1 quill.3 quill.7 quill.6 quill.2 quill.5,
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,semantic,quill.1,out,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,window,quill.1,5,quill.1 quill.3 quill.7 quill.6 quill.2 quill.5,
+development,D24,quill,2026-05-16,delivery,temporary,How long do poster orders take for delivery?,8 business days,quill.2,words,quill.1,history,quill.1 quill.3 quill.6 quill.7 quill.4,quill.2
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,combined,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,quill.2
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,cutoff,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,quill.2
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,linked,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,rrf,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,scoped,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,semantic,quill.1,1,quill.1 quill.7 quill.3 quill.6 quill.4 quill.5,
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,window,quill.1,1,quill.1 quill.3 quill.7 quill.6 quill.4 quill.5,
+development,D25,quill,2026-05-17,delivery,expired,How long do poster orders take for delivery?,4 business days,quill.1,words,quill.1,1,quill.1 quill.3 quill.6 quill.7 quill.4,quill.2
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,combined,quill.5,1,quill.5 quill.6 quill.7 quill.1 quill.3 quill.4,quill.2
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,cutoff,quill.5,1,quill.5 quill.6 quill.7 quill.1 quill.3 quill.4,quill.2
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,linked,quill.5,1,quill.5 quill.6 quill.7 quill.1 quill.3 quill.4,
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,rrf,quill.5,1,quill.5 quill.7 quill.6 quill.1 quill.3 quill.4,
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,scoped,quill.5,1,quill.5 quill.6 quill.7 quill.1 quill.3 quill.4,
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,semantic,quill.5,1,quill.5 quill.7 quill.6 quill.1 quill.3 quill.4,
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,window,quill.5,1,quill.5 quill.6 quill.7 quill.1 quill.3 quill.4,
+development,D26,quill,2026-05-20,,project,Who approves colour proofs before production?,Press operator,quill.5,words,quill.5,1,quill.5,
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,combined,ferry.2,history,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,ferry.3 ferry.1
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,cutoff,ferry.2,history,ferry.2 ferry.4,ferry.3 ferry.1
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,linked,ferry.1,1,ferry.1 ferry.4,
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,rrf,ferry.2,out,ferry.2 ferry.4 ferry.8 ferry.6 ferry.5 ferry.7,
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,scoped,ferry.1,1,ferry.1 ferry.4,
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,semantic,ferry.2,out,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,window,ferry.1,1,ferry.1 ferry.4,
+development,D27,ferry,2026-06-30,,replaced,What is the bicycle crossing fee?,Free,ferry.1,words,ferry.2,history,ferry.2 ferry.4 ferry.8 ferry.6,ferry.3 ferry.1
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,combined,ferry.2,1,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,ferry.3 ferry.1
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,cutoff,ferry.2,1,ferry.2 ferry.4,ferry.3 ferry.1
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,linked,ferry.2,1,ferry.2 ferry.4,
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,rrf,ferry.2,1,ferry.2 ferry.4 ferry.8 ferry.6 ferry.5 ferry.7,
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,scoped,ferry.2,1,ferry.2 ferry.4,
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,semantic,ferry.2,1,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,window,ferry.2,1,ferry.2 ferry.4,
+development,D28,ferry,2026-07-01,,boundary,What is the bicycle crossing fee?,6 euros,ferry.2,words,ferry.2,1,ferry.2 ferry.4 ferry.8 ferry.6,ferry.3 ferry.1
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,combined,ferry.2,history,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,ferry.3 ferry.1
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,cutoff,ferry.2,history,ferry.2 ferry.4,ferry.3 ferry.1
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,linked,ferry.3,1,ferry.3 ferry.2 ferry.4,
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,rrf,ferry.2,out,ferry.2 ferry.4 ferry.8 ferry.6 ferry.5 ferry.7,
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,scoped,ferry.3,1,ferry.3 ferry.2 ferry.4,
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,semantic,ferry.2,out,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,window,ferry.2,2,ferry.2 ferry.3 ferry.4,
+development,D29,ferry,2026-07-06,,temporary,What is the bicycle crossing fee?,1 euro,ferry.3,words,ferry.2,history,ferry.2 ferry.4 ferry.8 ferry.6,ferry.3 ferry.1
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,combined,ferry.2,history,ferry.2 ferry.4 ferry.8 ferry.7 ferry.6 ferry.5,ferry.3 ferry.1
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,cutoff,ferry.2,history,ferry.2 ferry.4,ferry.3 ferry.1
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,linked,ferry.3,1,ferry.3 ferry.2 ferry.4,
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,rrf,ferry.2,out,ferry.2 ferry.4 ferry.8 ferry.7 ferry.6 ferry.5,
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,scoped,ferry.3,1,ferry.3 ferry.2 ferry.4,
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,semantic,ferry.2,out,ferry.2 ferry.4 ferry.8 ferry.7 ferry.6 ferry.5,
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,window,ferry.3,1,ferry.3 ferry.2 ferry.4,
+development,D30,ferry,2026-07-07,,paraphrase,How much to bring a bike aboard?,1 euro,ferry.3,words,,out,,
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,combined,ferry.2,1,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,ferry.3 ferry.1
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,cutoff,ferry.2,1,ferry.2 ferry.4,ferry.3 ferry.1
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,linked,ferry.2,1,ferry.2 ferry.4,
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,rrf,ferry.2,1,ferry.2 ferry.4 ferry.8 ferry.6 ferry.5 ferry.7,
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,scoped,ferry.2,1,ferry.2 ferry.4,
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,semantic,ferry.2,1,ferry.2 ferry.4 ferry.6 ferry.8 ferry.5 ferry.7,
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,window,ferry.2,1,ferry.2 ferry.4,
+development,D31,ferry,2026-07-08,,expired,What is the bicycle crossing fee?,6 euros,ferry.2,words,ferry.2,1,ferry.2 ferry.4 ferry.8 ferry.6,ferry.3 ferry.1
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,combined,ferry.7,1,ferry.7 ferry.6 ferry.4 ferry.5 ferry.2 ferry.8,ferry.3 ferry.1
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,cutoff,ferry.7,1,ferry.7 ferry.6 ferry.4 ferry.5 ferry.2 ferry.8,ferry.3 ferry.1
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,linked,ferry.7,1,ferry.7 ferry.6 ferry.4 ferry.5 ferry.2 ferry.8,
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,rrf,ferry.7,1,ferry.7 ferry.4 ferry.6 ferry.5 ferry.2 ferry.8,
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,scoped,ferry.7,1,ferry.7 ferry.6 ferry.4 ferry.5 ferry.2 ferry.8,
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,semantic,ferry.7,1,ferry.7 ferry.4 ferry.6 ferry.5 ferry.2 ferry.8,
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,window,ferry.7,1,ferry.7 ferry.6 ferry.4 ferry.5 ferry.2 ferry.8,
+development,D32,ferry,2026-07-25,,paraphrase,Where do the flotation vests go?,Blue locker,ferry.7,words,,out,,
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,combined,ferry.2,,ferry.2 ferry.6 ferry.4 ferry.5 ferry.8 ferry.7,ferry.3 ferry.1
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,cutoff,ferry.2,,ferry.2 ferry.6 ferry.4 ferry.5 ferry.8 ferry.7,ferry.3 ferry.1
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,linked,ferry.2,,ferry.2 ferry.6 ferry.4 ferry.5 ferry.8 ferry.7,
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,rrf,ferry.2,,ferry.2 ferry.6 ferry.4 ferry.5 ferry.8 ferry.7,
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,scoped,ferry.2,,ferry.2 ferry.6 ferry.4 ferry.5 ferry.8 ferry.7,
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,semantic,ferry.2,,ferry.2 ferry.6 ferry.4 ferry.5 ferry.8 ferry.7,
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,window,ferry.2,,ferry.2 ferry.6 ferry.4 ferry.5 ferry.8 ferry.7,
+development,D33,ferry,2026-07-25,,absent,What is the fee for dogs on the crossing?,Unknown,,words,ferry.2,,ferry.2 ferry.6 ferry.4,ferry.3 ferry.1
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,combined,kiln.2,1,kiln.2 kiln.1 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,kiln.8
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,cutoff,kiln.2,1,kiln.2 kiln.1 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,linked,kiln.2,1,kiln.2 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,rrf,kiln.2,1,kiln.2 kiln.1 kiln.6 kiln.7 kiln.5 kiln.4 kiln.3,
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,scoped,kiln.2,1,kiln.2 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,semantic,kiln.2,1,kiln.2 kiln.1 kiln.6 kiln.7 kiln.5 kiln.4 kiln.3,
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,window,kiln.2,1,kiln.2 kiln.1 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,
+development,D34,kiln,2026-07-05,guest,scope,How many clay tools may a guest borrow?,2 tools,kiln.2,words,kiln.2,1,kiln.2 kiln.1 kiln.7 kiln.6,kiln.8
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,combined,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,kiln.8
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,cutoff,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,linked,kiln.1,1,kiln.1 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,rrf,kiln.1,1,kiln.1 kiln.2 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,scoped,kiln.1,1,kiln.1 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,semantic,kiln.1,1,kiln.1 kiln.2 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,window,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D35,kiln,2026-07-05,member,scope,How many clay tools may a member borrow?,12 tools,kiln.1,words,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.6,kiln.8
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,combined,kiln.1,1 2,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,kiln.8
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,cutoff,kiln.1,1 2,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,linked,kiln.1,1 2,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,rrf,kiln.1,1 2,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,scoped,kiln.1,1 2,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,semantic,kiln.1,1 2,kiln.1 kiln.2 kiln.6 kiln.7 kiln.5 kiln.3 kiln.4,
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,window,kiln.1,1 2,kiln.1 kiln.2 kiln.7 kiln.6 kiln.5 kiln.3 kiln.4,
+development,D36,kiln,2026-07-05,,missing,How many clay tools may I borrow?,Ask member or guest,kiln.1 kiln.2,words,kiln.1,1 2,kiln.1 kiln.2 kiln.7 kiln.6,kiln.8
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,combined,kiln.3,1 2,kiln.3 kiln.4 kiln.7 kiln.6 kiln.2 kiln.5 kiln.1,kiln.8
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,cutoff,kiln.3,1 2,kiln.3 kiln.4 kiln.7 kiln.6 kiln.2 kiln.5 kiln.1,
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,linked,kiln.3,1 2,kiln.3 kiln.4 kiln.7 kiln.6 kiln.2 kiln.5 kiln.1,
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,rrf,kiln.3,1 2,kiln.3 kiln.4 kiln.7 kiln.2 kiln.6 kiln.1 kiln.5,
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,scoped,kiln.3,1 2,kiln.3 kiln.4 kiln.7 kiln.6 kiln.2 kiln.5 kiln.1,
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,semantic,kiln.3,1 2,kiln.3 kiln.4 kiln.7 kiln.2 kiln.6 kiln.1 kiln.5,
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,window,kiln.3,1 2,kiln.3 kiln.4 kiln.7 kiln.6 kiln.2 kiln.5 kiln.1,
+development,D37,kiln,2026-07-05,,conflict,When does the evening studio close on Fridays?,Conflict,kiln.3 kiln.4,words,kiln.3,1 2,kiln.3 kiln.4 kiln.7,kiln.8
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,combined,kiln.5,1,kiln.5 kiln.6 kiln.1 kiln.2 kiln.7 kiln.3 kiln.4,kiln.8
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,cutoff,kiln.5,1,kiln.5 kiln.6 kiln.1 kiln.2 kiln.7 kiln.3 kiln.4,
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,linked,kiln.5,1,kiln.5 kiln.6 kiln.1 kiln.2 kiln.7 kiln.3 kiln.4,
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,rrf,kiln.5,1,kiln.5 kiln.2 kiln.6 kiln.1 kiln.7 kiln.3 kiln.4,
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,scoped,kiln.5,1,kiln.5 kiln.6 kiln.1 kiln.2 kiln.7 kiln.3 kiln.4,
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,semantic,kiln.5,1,kiln.5 kiln.2 kiln.6 kiln.1 kiln.7 kiln.3 kiln.4,
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,window,kiln.5,1,kiln.5 kiln.6 kiln.1 kiln.2 kiln.7 kiln.3 kiln.4,
+development,D38,kiln,2026-07-05,,exact,Where do glaze samples belong?,Shelf 4,kiln.5,words,kiln.5,1,kiln.5,
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,combined,kiln.6,,kiln.6 kiln.2 kiln.7 kiln.1 kiln.5 kiln.3 kiln.4,kiln.8
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,cutoff,kiln.6,,kiln.6 kiln.2 kiln.7 kiln.1 kiln.5 kiln.3 kiln.4,
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,linked,kiln.6,,kiln.6 kiln.2 kiln.7 kiln.1 kiln.5 kiln.3 kiln.4,
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,rrf,kiln.6,,kiln.6 kiln.2 kiln.7 kiln.1 kiln.5 kiln.4 kiln.3,
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,scoped,kiln.6,,kiln.6 kiln.2 kiln.7 kiln.1 kiln.5 kiln.3 kiln.4,
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,semantic,kiln.6,,kiln.6 kiln.2 kiln.7 kiln.1 kiln.5 kiln.4 kiln.3,
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,window,kiln.6,,kiln.6 kiln.2 kiln.7 kiln.1 kiln.5 kiln.3 kiln.4,
+development,D39,kiln,2026-07-05,,absent,Is a lifeguard on duty?,Unknown,,words,,,,
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,combined,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.5 kiln.6 kiln.3 kiln.4,kiln.8
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,cutoff,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.5 kiln.6 kiln.3 kiln.4,
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,linked,kiln.1,1,kiln.1 kiln.7 kiln.5 kiln.6 kiln.3 kiln.4,
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,rrf,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.5 kiln.6 kiln.3 kiln.4,
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,scoped,kiln.1,1,kiln.1 kiln.7 kiln.5 kiln.6 kiln.3 kiln.4,
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,semantic,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.5 kiln.6 kiln.3 kiln.4,
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,window,kiln.1,1,kiln.1 kiln.2 kiln.7 kiln.5 kiln.6 kiln.3 kiln.4,
+development,D40,kiln,2026-07-05,member,paraphrase,As a subscriber how much gear can I check out?,12 tools,kiln.1,words,,out,,
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,combined,lens.3,3,lens.3 lens.2 lens.1 lens.4 lens.8 lens.9 lens.7 lens.6,lens.5
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,cutoff,lens.3,3,lens.3 lens.2 lens.1 lens.4,lens.5
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,linked,lens.1,1,lens.1 lens.4 lens.5,
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,rrf,lens.3,3,lens.3 lens.2 lens.1 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,scoped,lens.1,1,lens.1 lens.4 lens.5,
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,semantic,lens.3,2,lens.3 lens.1 lens.2 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,window,lens.1,1,lens.1 lens.4 lens.5,
+held out,H01,lens,2026-08-17,field,exact,How many batteries do field camera rentals include?,1 battery,lens.1,words,lens.3,3,lens.3 lens.2 lens.1 lens.4 lens.8,
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,combined,lens.2,3,lens.2 lens.3 lens.1 lens.4 lens.8 lens.9 lens.6 lens.7,lens.5
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,cutoff,lens.2,3,lens.2 lens.3 lens.1 lens.4,lens.5
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,linked,lens.1,1,lens.1 lens.4 lens.5,
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,rrf,lens.2,3,lens.2 lens.3 lens.1 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,scoped,lens.1,1,lens.1 lens.4 lens.5,
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,semantic,lens.2,2,lens.2 lens.1 lens.3 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,window,lens.1,1,lens.1 lens.4 lens.5,
+held out,H02,lens,2026-08-31,studio,boundary,How many batteries do studio camera rentals include?,1 battery,lens.1,words,lens.2,3,lens.2 lens.3 lens.1 lens.4 lens.8,
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,combined,lens.2,3,lens.2 lens.3 lens.1 lens.4 lens.8 lens.9 lens.7 lens.6,lens.5
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,cutoff,lens.2,3,lens.2 lens.3 lens.1 lens.4,lens.5
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,linked,lens.1,1,lens.1 lens.4 lens.5,
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,rrf,lens.2,2,lens.2 lens.1 lens.3 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,scoped,lens.1,1,lens.1 lens.4 lens.5,
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,semantic,lens.1,1,lens.1 lens.2 lens.3 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,window,lens.1,1,lens.1 lens.4 lens.5,
+held out,H03,lens,2026-08-31,,boundary,How many batteries do camera rentals include?,1 battery,lens.1,words,lens.2,3,lens.2 lens.3 lens.1 lens.4 lens.8,
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,combined,lens.2,1,lens.2 lens.3 lens.1 lens.4 lens.8 lens.9 lens.6 lens.7,lens.5
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,cutoff,lens.2,1,lens.2 lens.3 lens.1 lens.4,lens.5
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,linked,lens.2,1,lens.2 lens.4 lens.5,
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,rrf,lens.2,1,lens.2 lens.3 lens.1 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,scoped,lens.2,1,lens.2 lens.4 lens.5,
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,semantic,lens.2,1,lens.2 lens.1 lens.3 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,window,lens.2,1,lens.2 lens.3 lens.4 lens.5,
+held out,H04,lens,2026-09-01,studio,boundary,How many batteries do studio camera rentals include?,3 batteries,lens.2,words,lens.2,1,lens.2 lens.3 lens.1 lens.4 lens.8,
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,combined,lens.3,1,lens.3 lens.2 lens.1 lens.4 lens.8 lens.9 lens.7 lens.6,lens.5
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,cutoff,lens.3,1,lens.3 lens.2 lens.1 lens.4,lens.5
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,linked,lens.3,1,lens.3 lens.4 lens.5,
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,rrf,lens.3,1,lens.3 lens.2 lens.1 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,scoped,lens.3,1,lens.3 lens.4 lens.5,
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,semantic,lens.3,1,lens.3 lens.1 lens.2 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,window,lens.3,1,lens.3 lens.2 lens.4 lens.5,
+held out,H05,lens,2026-09-01,field,boundary,How many batteries do field camera rentals include?,6 batteries,lens.3,words,lens.3,1,lens.3 lens.2 lens.1 lens.4 lens.8,
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,combined,lens.2,1 2,lens.2 lens.3 lens.1 lens.4 lens.8 lens.9 lens.7 lens.6,lens.5
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,cutoff,lens.2,1 2,lens.2 lens.3 lens.1 lens.4,lens.5
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,linked,lens.2,1 2,lens.2 lens.3 lens.4 lens.5,
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,rrf,lens.2,1 3,lens.2 lens.1 lens.3 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,scoped,lens.2,1 2,lens.2 lens.3 lens.4 lens.5,
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,semantic,lens.1,2 3,lens.1 lens.2 lens.3 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,window,lens.2,1 2,lens.2 lens.3 lens.4 lens.5,
+held out,H06,lens,2026-09-01,,missing,How many batteries do camera rentals include?,Ask studio or field,lens.2 lens.3,words,lens.2,1 2,lens.2 lens.3 lens.1 lens.4 lens.8,
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,combined,lens.3,1,lens.3 lens.8 lens.1 lens.4 lens.2 lens.9 lens.7 lens.6,lens.5
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,cutoff,lens.3,1,lens.3 lens.8 lens.1 lens.4 lens.2 lens.9 lens.7 lens.6,lens.5
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,linked,lens.3,1,lens.3 lens.8 lens.4 lens.9 lens.7 lens.6,
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,rrf,lens.8,2,lens.8 lens.3 lens.4 lens.1 lens.2 lens.9 lens.7 lens.6,
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,scoped,lens.3,1,lens.3 lens.8 lens.4 lens.9 lens.7 lens.6,
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,semantic,lens.3,1,lens.3 lens.1 lens.8 lens.2 lens.4 lens.9 lens.7 lens.6,
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,window,lens.3,1,lens.3 lens.8 lens.4 lens.2 lens.9 lens.7 lens.6,
+held out,H07,lens,2026-09-28,field,paraphrase,How many power packs come with a camera for outdoor use?,6 batteries,lens.3,words,lens.8,4,lens.8 lens.4 lens.2 lens.3 lens.1,
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,combined,lens.2,1,lens.2 lens.4 lens.3 lens.1 lens.8 lens.9 lens.7 lens.6,lens.5
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,cutoff,lens.2,1,lens.2 lens.4 lens.3 lens.1 lens.8 lens.9 lens.7 lens.6,lens.5
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,linked,lens.2,1,lens.2 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,rrf,lens.2,1,lens.2 lens.4 lens.3 lens.1 lens.8 lens.9 lens.6 lens.7,
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,scoped,lens.2,1,lens.2 lens.4 lens.8 lens.9 lens.7 lens.6,
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,semantic,lens.2,1,lens.2 lens.4 lens.3 lens.1 lens.8 lens.9 lens.6 lens.7,
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,window,lens.2,1,lens.2 lens.4 lens.3 lens.8 lens.9 lens.7 lens.6,
+held out,H08,lens,2026-09-28,studio,distractor,How many batteries are included on my studio camera rental receipt?,3 batteries,lens.2,words,lens.2,1,lens.2 lens.4 lens.3 lens.1 lens.8,
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,combined,lens.3,3 1,lens.3 lens.1 lens.2 lens.4 lens.8 lens.9 lens.6 lens.7,lens.5
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,cutoff,lens.3,3 1,lens.3 lens.1 lens.2 lens.4 lens.8 lens.9 lens.6 lens.7,lens.5
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,linked,lens.3,2 1,lens.3 lens.2 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,rrf,lens.4,3 4,lens.4 lens.1 lens.2 lens.3 lens.8 lens.9 lens.6 lens.7,
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,scoped,lens.3,2 1,lens.3 lens.2 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,semantic,lens.1,3 2,lens.1 lens.3 lens.2 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,window,lens.3,2 1,lens.3 lens.2 lens.4 lens.8 lens.9 lens.6 lens.7,
+held out,H09,lens,2026-09-28,,missing,What is the battery allowance for renting a camera?,Ask studio or field,lens.2 lens.3,words,lens.4,2 3,lens.4 lens.2 lens.3 lens.1 lens.8,
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,combined,lens.6,1,lens.6 lens.2 lens.3 lens.9 lens.8 lens.4 lens.1 lens.7,lens.5
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,cutoff,lens.6,1,lens.6 lens.2 lens.3 lens.9 lens.8 lens.4 lens.1 lens.7,lens.5
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,linked,lens.6,1,lens.6 lens.2 lens.3 lens.9 lens.8 lens.4 lens.7,
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,rrf,lens.6,1,lens.6 lens.2 lens.3 lens.9 lens.4 lens.8 lens.1 lens.7,
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,scoped,lens.6,1,lens.6 lens.2 lens.3 lens.9 lens.8 lens.4 lens.7,
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,semantic,lens.6,1,lens.6 lens.2 lens.3 lens.9 lens.4 lens.8 lens.1 lens.7,
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,window,lens.6,1,lens.6 lens.2 lens.3 lens.9 lens.8 lens.4 lens.7,
+held out,H10,lens,2026-09-28,,replaced,What is the deposit for a tripod?,80 euros,lens.6,words,lens.6,1,lens.6,lens.5
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,combined,lens.6,1,lens.6 lens.3 lens.8 lens.7 lens.4 lens.2 lens.1 lens.9,lens.5
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,cutoff,lens.6,1,lens.6 lens.3 lens.8 lens.7 lens.4 lens.2 lens.1 lens.9,lens.5
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,linked,lens.6,1,lens.6 lens.3 lens.8 lens.7 lens.4 lens.2 lens.9,
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,rrf,lens.6,1,lens.6 lens.3 lens.2 lens.7 lens.4 lens.8 lens.1 lens.9,
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,scoped,lens.6,1,lens.6 lens.3 lens.8 lens.7 lens.4 lens.2 lens.9,
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,semantic,lens.6,1,lens.6 lens.3 lens.2 lens.7 lens.4 lens.8 lens.1 lens.9,
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,window,lens.6,1,lens.6 lens.3 lens.8 lens.7 lens.4 lens.2 lens.9,
+held out,H11,lens,2026-09-28,,paraphrase,How much security money do I leave for a three-legged stand?,80 euros,lens.6,words,,out,,
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,combined,lens.7,1,lens.7 lens.8 lens.4 lens.6 lens.1 lens.2 lens.3 lens.9,lens.5
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,cutoff,lens.7,1,lens.7 lens.8 lens.4 lens.6 lens.1 lens.2 lens.3 lens.9,lens.5
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,linked,lens.7,1,lens.7 lens.8 lens.4 lens.6 lens.2 lens.3 lens.9,
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,rrf,lens.7,1,lens.7 lens.8 lens.4 lens.6 lens.1 lens.3 lens.2 lens.9,
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,scoped,lens.7,1,lens.7 lens.8 lens.4 lens.6 lens.2 lens.3 lens.9,
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,semantic,lens.7,1,lens.7 lens.8 lens.4 lens.6 lens.1 lens.3 lens.2 lens.9,
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,window,lens.7,1,lens.7 lens.8 lens.4 lens.6 lens.2 lens.3 lens.9,
+held out,H12,lens,2026-09-28,,paraphrase,Where should I drop off the gear?,West counter,lens.7,words,,out,,
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,combined,lens.2,,lens.2 lens.1 lens.4 lens.3 lens.9 lens.8 lens.6 lens.7,lens.5
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,cutoff,lens.2,,lens.2 lens.1 lens.4 lens.3 lens.9 lens.8 lens.6 lens.7,lens.5
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,linked,lens.2,,lens.2 lens.4 lens.3 lens.9 lens.8 lens.6 lens.7,
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,rrf,lens.2,,lens.2 lens.4 lens.1 lens.3 lens.8 lens.9 lens.6 lens.7,
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,scoped,lens.2,,lens.2 lens.4 lens.3 lens.9 lens.8 lens.6 lens.7,
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,semantic,lens.2,,lens.2 lens.1 lens.3 lens.4 lens.9 lens.8 lens.6 lens.7,
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,window,lens.2,,lens.2 lens.4 lens.3 lens.9 lens.8 lens.6 lens.7,
+held out,H13,lens,2026-09-28,,absent,What is the studio camera rental price?,Unknown,,words,lens.2,,lens.2 lens.4 lens.3 lens.1 lens.8,
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,combined,lens.7,,lens.7 lens.2 lens.4 lens.8 lens.6 lens.9 lens.1 lens.3,lens.5
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,cutoff,lens.7,,lens.7 lens.2 lens.4 lens.8 lens.6 lens.9 lens.1 lens.3,lens.5
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,linked,lens.7,,lens.7 lens.2 lens.4 lens.8 lens.6 lens.9 lens.3,
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,rrf,lens.7,,lens.7 lens.2 lens.4 lens.8 lens.6 lens.9 lens.1 lens.3,
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,scoped,lens.7,,lens.7 lens.2 lens.4 lens.8 lens.6 lens.9 lens.3,
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,semantic,lens.7,,lens.7 lens.2 lens.4 lens.8 lens.6 lens.9 lens.1 lens.3,
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,window,lens.7,,lens.7 lens.2 lens.4 lens.8 lens.6 lens.9 lens.3,
+held out,H14,lens,2026-09-28,,absent,Which petrol station sells diesel?,Unknown,,words,,,,
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,combined,grove.2,history,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,grove.1 grove.3
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,cutoff,grove.2,history,grove.2,grove.1
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,linked,grove.1,1,grove.1,
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,rrf,grove.4,out,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,scoped,grove.1,1,grove.1,
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,semantic,grove.2,out,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,window,grove.1,1,grove.1,
+held out,H15,grove,2026-05-31,,replaced,How many apples fit in a fruit crate?,20 apples,grove.1,words,grove.4,history,grove.4 grove.2 grove.6 grove.8 grove.7,grove.3 grove.1
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,combined,grove.2,1,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,grove.1 grove.3
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,cutoff,grove.2,1,grove.2,grove.1
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,linked,grove.2,1,grove.2,
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,rrf,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,scoped,grove.2,1,grove.2,
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,semantic,grove.2,1,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,window,grove.2,1,grove.2,
+held out,H16,grove,2026-06-01,,boundary,How many apples fit in a fruit crate?,16 apples,grove.2,words,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7,grove.3 grove.1
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,combined,grove.2,1,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,grove.1 grove.3
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,cutoff,grove.2,1,grove.2,grove.1 grove.3
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,linked,grove.2,1,grove.2,
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,rrf,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,scoped,grove.2,1,grove.2,
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,semantic,grove.2,1,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,window,grove.2,1,grove.2,
+held out,H17,grove,2026-06-18,,exact,How many apples fit in a fruit crate?,16 apples,grove.2,words,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7,grove.3 grove.1
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,combined,grove.2,history,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,grove.1 grove.3
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,cutoff,grove.2,history,grove.2,grove.1 grove.3
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,linked,grove.3,1,grove.3 grove.2,
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,rrf,grove.4,out,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,scoped,grove.3,1,grove.3 grove.2,
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,semantic,grove.2,out,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,window,grove.2,2,grove.2 grove.3,
+held out,H18,grove,2026-06-19,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,words,grove.4,history,grove.4 grove.2 grove.6 grove.8 grove.7,grove.3 grove.1
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,combined,grove.6,history,grove.6 grove.2 grove.4 grove.8 grove.5 grove.7,grove.3 grove.1
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,cutoff,grove.2,history,grove.2 grove.4 grove.5,grove.3 grove.1
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,linked,grove.3,1,grove.3 grove.2 grove.4 grove.5,
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,rrf,grove.2,out,grove.2 grove.6 grove.4 grove.8 grove.5 grove.7,
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,scoped,grove.3,1,grove.3 grove.2 grove.4 grove.5,
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,semantic,grove.2,out,grove.2 grove.8 grove.4 grove.6 grove.5 grove.7,
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,window,grove.3,1,grove.3 grove.2 grove.4 grove.5,
+held out,H19,grove,2026-06-22,,paraphrase,How many pieces of fruit go in each box for the festival?,10 apples,grove.3,words,grove.6,history,grove.6 grove.4 grove.2,grove.3 grove.1
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,combined,grove.2,history,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,grove.1 grove.3
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,cutoff,grove.2,history,grove.2 grove.4 grove.5,grove.1 grove.3
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,linked,grove.3,1,grove.3 grove.2 grove.4 grove.5,
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,rrf,grove.4,out,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,scoped,grove.3,1,grove.3 grove.2 grove.4 grove.5,
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,semantic,grove.2,out,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,window,grove.2,3,grove.2 grove.4 grove.3 grove.5,
+held out,H20,grove,2026-06-23,,temporary,How many apples fit in a fruit crate?,10 apples,grove.3,words,grove.4,history,grove.4 grove.2 grove.6 grove.8 grove.7,grove.3 grove.1
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,combined,grove.2,1,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,grove.1 grove.3
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,cutoff,grove.2,1,grove.2 grove.4 grove.5,grove.1 grove.3
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,linked,grove.2,1,grove.2 grove.4 grove.5,
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,rrf,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,scoped,grove.2,1,grove.2 grove.4 grove.5,
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,semantic,grove.2,1,grove.2 grove.4 grove.6 grove.7 grove.8 grove.5,
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,window,grove.2,1,grove.2 grove.4 grove.5,
+held out,H21,grove,2026-06-24,,expired,How many apples fit in a fruit crate?,16 apples,grove.2,words,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7,grove.3 grove.1
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,combined,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,grove.1 grove.3
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,cutoff,grove.4,2,grove.4 grove.2 grove.6 grove.5,grove.1 grove.3
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,linked,grove.4,2,grove.4 grove.2 grove.6 grove.5,
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,rrf,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,scoped,grove.4,2,grove.4 grove.2 grove.6 grove.5,
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,semantic,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7 grove.5,
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,window,grove.4,2,grove.4 grove.2 grove.6 grove.5,
+held out,H22,grove,2026-07-14,,distractor,How many apples belong in a fruit crate with a variety label?,16 apples,grove.2,words,grove.4,2,grove.4 grove.2 grove.6 grove.8 grove.7,grove.3 grove.1
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,combined,grove.5,1,grove.5 grove.2 grove.8 grove.4 grove.6 grove.7,grove.3 grove.1
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,cutoff,grove.5,1,grove.5 grove.2 grove.8 grove.4 grove.6 grove.7,grove.3 grove.1
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,linked,grove.5,1,grove.5 grove.2 grove.8 grove.4 grove.6 grove.7,
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,rrf,grove.5,1,grove.5 grove.2 grove.8 grove.4 grove.6 grove.7,
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,scoped,grove.5,1,grove.5 grove.2 grove.8 grove.4 grove.6 grove.7,
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,semantic,grove.5,1,grove.5 grove.2 grove.8 grove.4 grove.6 grove.7,
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,window,grove.5,1,grove.5 grove.2 grove.8 grove.4 grove.6 grove.7,
+held out,H23,grove,2026-08-07,,paraphrase,When can I enter the orchard?,Sunrise,grove.5,words,grove.5,1,grove.5,
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,combined,grove.8,,grove.8 grove.2 grove.7 grove.4 grove.5 grove.6,grove.3 grove.1
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,cutoff,grove.8,,grove.8 grove.2 grove.7 grove.4 grove.5 grove.6,grove.3 grove.1
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,linked,grove.8,,grove.8 grove.2 grove.7 grove.4 grove.5 grove.6,
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,rrf,grove.8,,grove.8 grove.7 grove.4 grove.2 grove.5 grove.6,
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,scoped,grove.8,,grove.8 grove.2 grove.7 grove.4 grove.5 grove.6,
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,semantic,grove.8,,grove.8 grove.2 grove.4 grove.7 grove.5 grove.6,
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,window,grove.8,,grove.8 grove.2 grove.7 grove.4 grove.5 grove.6,
+held out,H24,grove,2026-08-07,,absent,How much are apple picking tickets?,Unknown,,words,grove.8,,grove.8 grove.7 grove.4 grove.2,grove.3 grove.1
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,combined,dome.1,1,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,cutoff,dome.1,1,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,linked,dome.1,1,dome.1 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,rrf,dome.1,1,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,scoped,dome.1,1,dome.1 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,semantic,dome.1,1,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,window,dome.1,1,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H25,dome,2026-06-12,school,scope,How many visitors can the telescope room hold for school visits?,16 visitors,dome.1,words,dome.1,1,dome.1 dome.2 dome.7 dome.6,dome.8
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,combined,dome.2,1,dome.2 dome.1 dome.7 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,cutoff,dome.2,1,dome.2 dome.1 dome.7 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,linked,dome.2,1,dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,rrf,dome.2,1,dome.2 dome.1 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,scoped,dome.2,1,dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,semantic,dome.2,1,dome.2 dome.1 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,window,dome.2,1,dome.2 dome.1 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H26,dome,2026-06-12,public,scope,How many visitors can the telescope room hold for public visits?,12 visitors,dome.2,words,dome.2,1,dome.2 dome.1 dome.7 dome.6,dome.8
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,combined,dome.1,1 2,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,cutoff,dome.1,1 2,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,linked,dome.1,1 2,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,rrf,dome.1,1 2,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,scoped,dome.1,1 2,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,semantic,dome.1,1 2,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,window,dome.1,1 2,dome.1 dome.2 dome.7 dome.6 dome.3 dome.4 dome.5,
+held out,H27,dome,2026-06-12,,missing,How many visitors can the telescope room hold?,Ask school or public,dome.1 dome.2,words,dome.1,1 2,dome.1 dome.2 dome.7 dome.6,
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,combined,dome.7,2 3,dome.7 dome.1 dome.2 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,cutoff,dome.7,2 3,dome.7 dome.1 dome.2 dome.6 dome.3 dome.4 dome.5,dome.8
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,linked,dome.7,2 3,dome.7 dome.1 dome.2 dome.6 dome.3 dome.4 dome.5,
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,rrf,dome.7,2 3,dome.7 dome.1 dome.2 dome.6 dome.3 dome.4 dome.5,
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,scoped,dome.7,2 3,dome.7 dome.1 dome.2 dome.6 dome.3 dome.4 dome.5,
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,semantic,dome.1,1 3,dome.1 dome.7 dome.2 dome.6 dome.3 dome.4 dome.5,
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,window,dome.7,2 3,dome.7 dome.1 dome.2 dome.6 dome.3 dome.4 dome.5,
+held out,H28,dome,2026-06-12,,missing,What is the capacity of the telescope room?,Ask school or public,dome.1 dome.2,words,dome.7,2 3,dome.7 dome.1 dome.2 dome.6,
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,combined,dome.3,1 2,dome.3 dome.4 dome.1 dome.2 dome.7 dome.6 dome.5,dome.8
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,cutoff,dome.3,1 2,dome.3 dome.4 dome.1 dome.2 dome.7 dome.6 dome.5,dome.8
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,linked,dome.3,1 2,dome.3 dome.4 dome.1 dome.2 dome.7 dome.6 dome.5,
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,rrf,dome.3,1 2,dome.3 dome.4 dome.1 dome.2 dome.7 dome.6 dome.5,
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,scoped,dome.3,1 2,dome.3 dome.4 dome.1 dome.2 dome.7 dome.6 dome.5,
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,semantic,dome.4,2 1,dome.4 dome.3 dome.1 dome.2 dome.7 dome.6 dome.5,
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,window,dome.3,1 2,dome.3 dome.4 dome.1 dome.2 dome.7 dome.6 dome.5,
+held out,H29,dome,2026-06-12,,conflict,When does the planetarium open on Saturdays?,Conflict,dome.3 dome.4,words,dome.3,1 2,dome.3 dome.4,
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,combined,dome.5,1,dome.5 dome.7 dome.1 dome.3 dome.4 dome.2 dome.6,dome.8
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,cutoff,dome.5,1,dome.5 dome.7 dome.1 dome.3 dome.4 dome.2 dome.6,dome.8
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,linked,dome.5,1,dome.5 dome.7 dome.1 dome.3 dome.4 dome.2 dome.6,
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,rrf,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,scoped,dome.5,1,dome.5 dome.7 dome.1 dome.3 dome.4 dome.2 dome.6,
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,semantic,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,window,dome.5,1,dome.5 dome.7 dome.1 dome.3 dome.4 dome.2 dome.6,
+held out,H30,dome,2026-06-12,,project,Where do I collect admission wristbands?,South gate,dome.5,words,dome.5,1,dome.5,
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,combined,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,dome.8
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,cutoff,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,dome.8
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,linked,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,rrf,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,scoped,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,semantic,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,window,dome.5,1,dome.5 dome.7 dome.1 dome.2 dome.3 dome.4 dome.6,
+held out,H31,dome,2026-06-12,,paraphrase,Where do we pick up our entry bracelets?,South gate,dome.5,words,,out,,
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,combined,dome.1,,dome.1 dome.5 dome.2 dome.7 dome.3 dome.4 dome.6,dome.8
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,cutoff,dome.1,,dome.1 dome.5 dome.2 dome.7 dome.3 dome.4 dome.6,dome.8
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,linked,dome.1,,dome.1 dome.5 dome.2 dome.7 dome.3 dome.4 dome.6,
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,rrf,dome.1,,dome.1 dome.5 dome.2 dome.7 dome.3 dome.4 dome.6,
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,scoped,dome.1,,dome.1 dome.5 dome.2 dome.7 dome.3 dome.4 dome.6,
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,semantic,dome.1,,dome.1 dome.2 dome.7 dome.5 dome.3 dome.4 dome.6,
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,window,dome.1,,dome.1 dome.5 dome.2 dome.7 dome.3 dome.4 dome.6,
+held out,H32,dome,2026-06-12,,absent,What is the school visit admission fee?,Unknown,,words,dome.1,,dome.1 dome.5 dome.7 dome.2,dome.8
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,combined,ridge.2,1,ridge.2 ridge.5 ridge.3 ridge.6 ridge.4 ridge.1 ridge.8,ridge.7
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,cutoff,ridge.2,1,ridge.2 ridge.5 ridge.3 ridge.6 ridge.4 ridge.1 ridge.8,ridge.7
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,linked,ridge.2,1,ridge.2 ridge.5 ridge.3 ridge.6 ridge.4 ridge.1 ridge.8,
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,rrf,ridge.2,1,ridge.2 ridge.3 ridge.5 ridge.1 ridge.4 ridge.6 ridge.8,
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,scoped,ridge.2,1,ridge.2 ridge.5 ridge.3 ridge.6 ridge.4 ridge.1 ridge.8,
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,semantic,ridge.2,1,ridge.2 ridge.3 ridge.5 ridge.1 ridge.4 ridge.6 ridge.8,
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,window,ridge.2,1,ridge.2 ridge.5 ridge.3 ridge.6 ridge.4 ridge.1 ridge.8,
+held out,H33,ridge,2026-06-12,,project,Where do I collect admission wristbands?,Ticket office,ridge.2,words,ridge.2,1,ridge.2,
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,combined,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,ridge.7
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,cutoff,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,ridge.7
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,linked,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,rrf,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,scoped,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,semantic,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,window,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H34,ridge,2026-06-12,,project,How many visitors can the telescope room hold?,8 visitors,ridge.1,words,ridge.1,1,ridge.1 ridge.4 ridge.8,ridge.7
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,combined,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.5 ridge.3 ridge.6 ridge.2,ridge.7
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,cutoff,ridge.1,1,ridge.1 ridge.3 ridge.2,ridge.7
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,linked,ridge.1,1,ridge.1 ridge.3 ridge.2,
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,rrf,ridge.1,1,ridge.1 ridge.4 ridge.5 ridge.8 ridge.3 ridge.6 ridge.2,
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,scoped,ridge.1,1,ridge.1 ridge.3 ridge.2,
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,semantic,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.5 ridge.3 ridge.6 ridge.2,
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,window,ridge.1,1,ridge.1 ridge.3 ridge.2,
+held out,H35,ridge,2026-05-01,school,boundary,How many visitors can the telescope room hold for school visits?,8 visitors,ridge.1,words,ridge.1,1,ridge.1 ridge.4 ridge.5 ridge.8,ridge.7
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,combined,ridge.1,history,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,ridge.7
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,cutoff,ridge.1,history,ridge.1 ridge.3 ridge.2,ridge.7
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,linked,ridge.7,1,ridge.7 ridge.1 ridge.3 ridge.2,
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,rrf,ridge.1,out,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,scoped,ridge.7,1,ridge.7 ridge.1 ridge.3 ridge.2,
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,semantic,ridge.1,out,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,window,ridge.1,2,ridge.1 ridge.7 ridge.3 ridge.2,
+held out,H36,ridge,2026-05-02,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,words,ridge.1,history,ridge.1 ridge.4 ridge.8,ridge.7
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,combined,ridge.1,history,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,ridge.7
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,cutoff,ridge.1,history,ridge.1 ridge.3 ridge.2,ridge.7
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,linked,ridge.7,1,ridge.7 ridge.1 ridge.3 ridge.2,
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,rrf,ridge.1,out,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,scoped,ridge.7,1,ridge.7 ridge.1 ridge.3 ridge.2,
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,semantic,ridge.1,out,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,window,ridge.1,2,ridge.1 ridge.7 ridge.3 ridge.2,
+held out,H37,ridge,2026-05-05,,temporary,How many visitors can the telescope room hold?,5 visitors,ridge.7,words,ridge.1,history,ridge.1 ridge.4 ridge.8,ridge.7
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,combined,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,ridge.7
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,cutoff,ridge.1,1,ridge.1 ridge.3 ridge.2,ridge.7
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,linked,ridge.1,1,ridge.1 ridge.3 ridge.2,
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,rrf,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,scoped,ridge.1,1,ridge.1 ridge.3 ridge.2,
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,semantic,ridge.1,1,ridge.1 ridge.4 ridge.8 ridge.3 ridge.5 ridge.6 ridge.2,
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,window,ridge.1,1,ridge.1 ridge.3 ridge.2,
+held out,H38,ridge,2026-05-06,,expired,How many visitors can the telescope room hold?,8 visitors,ridge.1,words,ridge.1,1,ridge.1 ridge.4 ridge.8,ridge.7
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,combined,ridge.3,1,ridge.3 ridge.4 ridge.8 ridge.1 ridge.6 ridge.5 ridge.2,ridge.7
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,cutoff,ridge.3,1,ridge.3 ridge.4 ridge.8 ridge.1 ridge.6 ridge.5 ridge.2,ridge.7
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,linked,ridge.3,1,ridge.3 ridge.4 ridge.8 ridge.1 ridge.6 ridge.5 ridge.2,
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,rrf,ridge.3,1,ridge.3 ridge.4 ridge.8 ridge.1 ridge.6 ridge.5 ridge.2,
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,scoped,ridge.3,1,ridge.3 ridge.4 ridge.8 ridge.1 ridge.6 ridge.5 ridge.2,
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,semantic,ridge.3,1,ridge.3 ridge.4 ridge.8 ridge.1 ridge.6 ridge.5 ridge.2,
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,window,ridge.3,1,ridge.3 ridge.4 ridge.8 ridge.1 ridge.6 ridge.5 ridge.2,
+held out,H39,ridge,2026-06-12,,paraphrase,Can I borrow a torch after sunset?,Red flashlight,ridge.3,words,ridge.3,1,ridge.3,
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,combined,ridge.3,,ridge.3 ridge.4 ridge.6 ridge.8 ridge.5 ridge.1 ridge.2,ridge.7
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,cutoff,ridge.3,,ridge.3 ridge.4 ridge.6 ridge.8 ridge.5 ridge.1 ridge.2,ridge.7
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,linked,ridge.3,,ridge.3 ridge.4 ridge.6 ridge.8 ridge.5 ridge.1 ridge.2,
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,rrf,ridge.3,,ridge.3 ridge.4 ridge.6 ridge.5 ridge.8 ridge.1 ridge.2,
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,scoped,ridge.3,,ridge.3 ridge.4 ridge.6 ridge.8 ridge.5 ridge.1 ridge.2,
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,semantic,ridge.3,,ridge.3 ridge.4 ridge.6 ridge.5 ridge.8 ridge.1 ridge.2,
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,window,ridge.3,,ridge.3 ridge.4 ridge.6 ridge.8 ridge.5 ridge.1 ridge.2,
+held out,H40,ridge,2026-06-12,,absent,Is overnight parking allowed?,Unknown,,words,,,,

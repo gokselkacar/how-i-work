@@ -4,6 +4,30 @@ This is the tool behind [Memory and decisions](../../docs/04-memory-and-decision
 
 I use decision search with Claude Code and Codex. This public version uses invented examples. It includes an index refresh fix that you can [test offline](#run-the-example).
 
+## Try both commands
+
+I built two commands that search the same local index. [`decisions`](https://gokselkacar.github.io/how-i-work/commands/#decisions) finds recorded decisions and entries marked as my words. [`recall`](https://gokselkacar.github.io/how-i-work/commands/#recall) searches more broadly, including trackers, notes and earlier reports.
+
+In the fictional tea shop, I asked for a backup test before the spring sale. The [decision index](example/decision-index.md) says the test is done. Only the [tracker](example/notes/spring-sale-tracker.md) says how long the restore took.
+
+From the repository root, run the commands below in a shell with Python 3.9 or newer and SQLite FTS5. The example profile uses three invented files. This run uses word search and a separate temporary cache.
+
+```sh
+(
+  cd tools/decision-search/example || exit 1
+  export AGENT_RECALL_EMBED_MODEL=off
+  export AGENT_RECALL_PROFILE=example
+  cache=$(mktemp -d) || exit 1
+  export AGENT_RECALL_CACHE="$cache"
+  ../bin/decisions backup restore
+  ../bin/recall backup restore
+)
+```
+
+The first command returns the completed decision, D-7. The second also returns the tracker entry on line 8. The restore took 14 minutes.
+
+Try `backup` alone. Both searches show only D-7. The tool groups records by reference, so it skips the tracker entry when it follows the matching decision. Adding `restore` moves the tracker entry ahead of D-7 in `recall`. Both records then appear. The [interactive example](https://gokselkacar.github.io/how-i-work/commands/#decisions) shows all six recorded searches.
+
 ## What it does
 
 `recall.py` indexes Markdown files into a local SQLite database and searches them.

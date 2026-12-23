@@ -1,0 +1,81 @@
+id|evidence|expected
+D01|ink.1|5 business days
+D02|ink.1|5 business days
+D03|ink.1|5 business days
+D04|ink.2|2 business days
+D05|ink.3|5 business days
+D06|ink.2 ink.3|Ask pickup or delivery
+D07|ink.2|2 business days
+D08|ink.3|5 business days
+D09|ink.2 ink.3|Ask pickup or delivery
+D10|ink.2|2 business days
+D11|ink.3|5 business days
+D12|ink.2|2 business days
+D13|ink.7|Client
+D14|ink.7|Client
+D15|ink.8|7 calendar days
+D16||Unknown
+D17||Unknown
+D18|quill.1|4 business days
+D19|quill.1|4 business days
+D20|quill.1|4 business days
+D21|quill.2|8 business days
+D22|quill.1|4 business days
+D23|quill.1 quill.2|Ask pickup or delivery
+D24|quill.2|8 business days
+D25|quill.1|4 business days
+D26|quill.5|Press operator
+D27|ferry.1|Free
+D28|ferry.2|6 euros
+D29|ferry.3|1 euro
+D30|ferry.3|1 euro
+D31|ferry.2|6 euros
+D32|ferry.7|Blue locker
+D33||Unknown
+D34|kiln.2|2 tools
+D35|kiln.1|12 tools
+D36|kiln.1 kiln.2|Ask member or guest
+D37|kiln.3 kiln.4|Conflict
+D38|kiln.5|Shelf 4
+D39||Unknown
+D40|kiln.1|12 tools
+H01|lens.1|1 battery
+H02|lens.1|1 battery
+H03|lens.1|1 battery
+H04|lens.2|3 batteries
+H05|lens.3|6 batteries
+H06|lens.2 lens.3|Ask studio or field
+H07|lens.3|6 batteries
+H08|lens.2|3 batteries
+H09|lens.2 lens.3|Ask studio or field
+H10|lens.6|80 euros
+H11|lens.6|80 euros
+H12|lens.7|West counter
+H13||Unknown
+H14||Unknown
+H15|grove.1|20 apples
+H16|grove.2|16 apples
+H17|grove.2|16 apples
+H18|grove.3|10 apples
+H19|grove.3|10 apples
+H20|grove.3|10 apples
+H21|grove.2|16 apples
+H22|grove.2|16 apples
+H23|grove.5|Sunrise
+H24||Unknown
+H25|dome.1|16 visitors
+H26|dome.2|12 visitors
+H27|dome.1 dome.2|Ask school or public
+H28|dome.1 dome.2|Ask school or public
+H29|dome.3 dome.4|Conflict
+H30|dome.5|South gate
+H31|dome.5|South gate
+H32||Unknown
+H33|ridge.2|Ticket office
+H34|ridge.1|8 visitors
+H35|ridge.1|8 visitors
+H36|ridge.7|5 visitors
+H37|ridge.7|5 visitors
+H38|ridge.1|8 visitors
+H39|ridge.3|Red flashlight
+H40||Unknown

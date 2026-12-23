@@ -1,0 +1,67 @@
+project|id|logged|text|state
+ink|1|03-20|In April, all poster orders take five business days.|narrowed by ADR-2 and ADR-3
+ink|2|04-17|From May 1, new pickup orders for posters take two business days.|current
+ink|3|04-17|From May 1, poster orders for delivery still take five business days.|current
+ink|4|05-07|Poster orders with damaged corners qualify for a free reprint within five days.|current
+ink|5|05-08|Pickup receipts must show the poster order number and collection desk.|current
+ink|6|02-12|The workshop lead approves colour proofs before production.|superseded by ADR-7
+ink|7|05-03|The client now signs off on colour proofs before production.|current
+ink|8|05-11|Hold uncollected sample packs for seven calendar days.|current
+ink|9|05-14|Poster delivery labels need a postal code.|current
+ink|10|05-20|Let the warehouse supervisor approve damaged poster replacements.|done
+quill|1|03-29|From April 1, all poster orders take four business days.|current
+quill|2|04-12|From May 10 through May 16, allow eight business days for poster delivery during the bridge closure.|temporary until 2026-05-16
+quill|3|05-09|Charge a fixed delivery fee for all poster orders.|current
+quill|4|05-17|Display the pickup order number near the door.|current
+quill|5|05-01|The press operator signs off on colour proofs before production.|current
+quill|6|04-21|Poster order forms need the customer's initials.|current
+quill|7|04-10|The shop issues a deposit receipt for every poster order.|current
+ferry|1|02-04|Bicycles travel free on the crossing through June 30.|superseded by ADR-2
+ferry|2|05-10|From July 1 the bicycle crossing fee is six euros.|current
+ferry|3|06-29|During the harbour fair on July 6 and 7, the bicycle crossing fee is one euro.|temporary until 2026-07-07
+ferry|4|06-25|Collect bicycle tickets at the gate before crossing.|current
+ferry|5|07-11|A vehicle boarding pass expires at midnight.|current
+ferry|6|07-12|The crossing takes thirty minutes.|current
+ferry|7|07-18|Store life jackets in the blue locker.|current
+ferry|8|07-20|Bicycle tyre repairs cost ten euros.|current
+kiln|1|01-10|Members may borrow twelve clay tools per visit.|current
+kiln|2|01-10|Guests may borrow two clay tools per visit.|current
+kiln|3|04-05|The evening studio closes at nine on Fridays.|current
+kiln|4|04-05|The evening studio closes at eight on Fridays.|current
+kiln|5|06-14|Glaze samples belong on shelf four.|current
+kiln|6|06-19|Reserve the clay mixing table at reception.|current
+kiln|7|06-30|Broken tools must be reported before closing.|current
+kiln|8|07-06|Deliver twelve clay bags on Friday.|done
+lens|1|02-09|Camera rentals include one battery through August 31.|narrowed by ADR-2 and ADR-3
+lens|2|07-09|Starting September 1, studio camera rentals include three batteries.|current
+lens|3|07-09|Starting September 1, field camera rentals include six batteries.|current
+lens|4|08-11|Camera rental receipts list spare batteries separately.|current
+lens|5|08-14|The deposit for a tripod is fifty euros.|superseded by ADR-6
+lens|6|09-02|The tripod deposit is now eighty euros.|current
+lens|7|09-11|Return equipment to the west counter.|current
+lens|8|09-19|Charge all camera batteries in cabinet two.|current
+lens|9|09-25|Photography lessons require a reservation.|current
+grove|1|03-07|Through May 31, fruit crates hold twenty apples.|superseded by ADR-2
+grove|2|04-17|Starting June 1, pack sixteen apples in each fruit crate.|current
+grove|3|06-15|For the festival from June 19 through June 23, fruit crates hold ten apples.|temporary until 2026-06-23
+grove|4|06-21|Fruit crates need a label listing the apple variety.|current
+grove|5|06-22|The orchard gate opens at sunrise.|current
+grove|6|07-11|Damaged fruit crates go to the packing shed.|current
+grove|7|07-15|Refrigerate apple juice overnight.|current
+grove|8|08-06|Apple picking needs two volunteers per row.|current
+dome|1|02-04|For school visits the telescope room holds sixteen visitors.|current
+dome|2|02-04|For public visits the telescope room holds twelve visitors.|current
+dome|3|04-03|The planetarium opens at five on Saturdays.|current
+dome|4|04-03|The planetarium opens at seven on Saturdays.|current
+dome|5|03-11|Collect admission wristbands at the south gate.|current
+dome|6|04-13|Clean telescope mirrors once per season.|current
+dome|7|05-10|The telescope room requires visitors to silence phones.|current
+dome|8|06-03|Order twelve new chairs for public visits.|done
+ridge|1|03-01|The telescope room holds eight visitors for all visits.|current
+ridge|2|03-11|Collect admission wristbands at the ticket office.|current
+ridge|3|04-12|Guests can borrow a red flashlight until closing.|current
+ridge|4|05-10|The telescope room opens at dusk for all visitors.|current
+ridge|5|05-11|School visits require a reservation.|current
+ridge|6|05-30|Staff close the main gate after the last tour.|current
+ridge|7|04-25|The telescope room holds five visitors during repairs from May 2 through May 5.|temporary until 2026-05-05
+ridge|8|06-03|Keep food outside the telescope room.|current

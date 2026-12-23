@@ -9,7 +9,19 @@ I set the goals and the limits. I work mainly with Claude Code and Codex. The ag
 
 I wrote rules for how agents review, merge and release code. I also use the team for marketing copy, product films, documents and daily operations.
 
-[Try all four interactive examples](https://gokselkacar.github.io/how-i-work/)
+**[Try the projects](https://gokselkacar.github.io/how-i-work/)** · [Compare local and hosted models](https://gokselkacar.github.io/how-i-work/comparison/) · [Explore the workflow examples](https://gokselkacar.github.io/how-i-work/#workflow)
+
+## What did I decide?
+
+I used to repeat the same approvals in different chats. I built [`decisions`](https://gokselkacar.github.io/how-i-work/commands/#decisions) to find what I decided and [`recall`](https://gokselkacar.github.io/how-i-work/commands/#recall) to search the work behind it. In the tea shop example, one command finds the completed backup test. The other also finds how long the restore took.
+
+[Run both commands](tools/decision-search/README.md#try-both-commands)
+
+## Which rule applies?
+
+An agent found a two-day pickup rule for an order placed in April. The rule took effect in May. In a test with fictional records, I checked whether giving the search a date and the conditions for each rule would put the right source first.
+
+[Move the order date](https://gokselkacar.github.io/how-i-work/recall/) · [Read the case study](tools/recall-evaluation/case-study.md) · [Check the counts](tools/recall-evaluation/)
 
 ## The decision the index missed
 

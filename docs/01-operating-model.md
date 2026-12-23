@@ -16,7 +16,11 @@ A worker gets one bounded task and reports back. Three rules keep workers predic
 - A worker never asks me a question. It returns the question to the coordinator, which asks me.
 - A worker never pushes, merges or deploys. It returns a diff, the commands it ran and their exit codes.
 
-I keep 12 worker profiles. Each profile fixes three things: the model, the reasoning effort and the tools. The tools come in three levels.
+## How I assigned the work
+
+In November 2026, I used 12 worker profiles. I set the model, reasoning effort and available tools for each one. I wrote or adapted skills for recurring jobs. The coordinator followed the same delivery process across profiles and assigned one of [three review tiers](02-review-and-merge.md#review-by-risk) based on the files that changed.
+
+I grouped the profiles by what the worker could do.
 
 | Level | Can do | Used for |
 | --- | --- | --- |
@@ -24,7 +28,7 @@ I keep 12 worker profiles. Each profile fixes three things: the model, the reaso
 | Inspect | Read plus run read-only commands | Checking live state, reading CI results |
 | Exec | Edit files and run commands in a worktree | Writing the change |
 
-The coordinator picks the cheapest profile that can do the task well. A review that needs to run tests goes to an inspect worker, not a read worker.
+The coordinator picked the least expensive profile that could do the job. A worker reading a change could use the Read profile. A worker running tests needed Inspect.
 
 ## What a brief contains
 

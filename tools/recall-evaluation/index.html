@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-aYyMHZqnFavZBho/PKjCRwZvfvsGf7eGFZaehyGZ/v8='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Five days or two? | How I work</title>
+<meta name="description" content="Try a decision timeline, replay a search that surfaced a future rule, and inspect 80 synthetic questions I used to test Recall.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a111d;color:#f3f7fc;font:16px/1.48 'Avenir Next','Segoe UI',sans-serif;--teal:#64e2c7;--dim:#b7c8db;--gold:#ffd083;--line:#2d4057;--mono:Menlo,monospace}main{width:min(90%,1040px);margin:auto;padding:24px 0}p,h1,h2,h3{margin:0}
+header,footer,.row,.brand,.choices,.hero,.stats,.mark,.tabs,.out{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{font-weight:600;padding-bottom:17px;border-bottom:1px solid var(--line)}
+footer{border:0;border-top:1px solid var(--line);padding:20px 0;margin-top:26px;font-size:14px;font-weight:500;color:var(--dim)}
+.brand{gap:10px}
+.brand svg,.a,.mode{color:var(--teal)}
+.mode,.minor{font-size:15px;line-height:1.4;font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.minor{color:var(--dim)}
+.hero{padding:21px 0 22px}
+.hero img{height:auto;width:265px;margin-right:26px;filter:drop-shadow(1px 10px 12px #0004) drop-shadow(0 0 54px #183840b0)}
+h1{font-size:clamp(44px,5.4vw,68px);line-height:1.04;letter-spacing:-.056em;margin:0 0 13px}
+.hero p{max-width:614px;font-size:19px;color:var(--dim)}
+.lab{background:#111e30;border:1px solid #35495f;border-radius:17px;overflow:hidden}
+.choices{padding:20px 26px;border-bottom:1px solid var(--line)}
+.choices>:is(div,label){display:flex;gap:14px;align-items:center}
+button,.tabs span,select{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:8px;font:600 15px/1.2 'Avenir Next',sans-serif;padding:8px 17px}
+.tabs{background:#091422;border:1px solid #304357;border-radius:11px;padding:3px;gap:0;color:var(--dim)}
+.tabs .on,button{background:var(--teal);color:#072a28;border:none}
+
+.timeline{padding:24px 28px 21px}
+.timeline h2{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.track{height:180px;margin-top:10px;position:relative;background:repeating-linear-gradient(90deg,#2e43583d 0 1px,transparent 1px 5%)}
+.track svg{pointer-events:none;position:absolute;left:0;top:0;width:100%;height:100%}
+.pin,.turn,.rate,.axis,.tick{position:absolute;font:12px/1.2 var(--mono)}
+.pin{left:clamp(34px,var(--x),100% - 34px);top:5px;transform:translateX(-50%);padding:7px 11px;border-radius:6px;background:var(--teal);color:#052723;font-weight:bold;white-space:nowrap}
+.turn{left:50%;transform:translateX(-50%);top:13px;color:var(--gold);white-space:nowrap}
+.rate{font:600 15px/1.2 'Avenir Next',sans-serif;padding:3px 9px;background:#111e30}
+.r1{top:58px;left:20%;color:var(--teal)}
+.r2{top:29px;right:1%;color:var(--teal)}
+.r3{top:88px;right:1%;color:var(--dim)}
+.axis{bottom:0;color:var(--dim)}
+.end{right:0}
+.tick{height:22px;width:22px;left:15%;bottom:22px;transform:translateX(-50%);border-radius:100%;background:var(--teal);border:4px solid #111e30;box-shadow:0 0 0 2px var(--teal)}
+.out{background:#102d33;border-top:1px solid #245056;padding:22px 28px;justify-content:flex-start;gap:38px}
+.answer{font-weight:600;font-size:25px;letter-spacing:-.04em;white-space:nowrap}
+.answer b{color:var(--teal);font-size:44px;line-height:1.2}
+.quote{border-left:1px solid #366064;padding-left:32px}
+.quote p{font-size:18px;margin-top:5px}mark{color:#b9fdee;background:#156057;padding:0 3px}section{margin-top:38px}
+h2{font-size:29px;line-height:1.23;letter-spacing:-.04em;margin:5px 0}
+.sub{color:var(--dim);margin-top:5px}
+.ranks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.rank{padding:21px 24px;border-radius:13px;background:#111e30;border:1px solid var(--line)}
+.rank p{margin:14px 0 9px;font-size:19px}
+.rank .label{font:13px/1.45 var(--mono)}
+.rank:first-child .label,.warn{color:var(--gold)}
+.bad{color:var(--gold);background:#463b2c}
+.eval{border-top:1px solid var(--line);padding-top:27px}
+.stats{justify-content:flex-start;gap:62px;margin:22px 0}
+.stats b{font-size:35px;letter-spacing:-.05em}
+.stats small{color:var(--dim);font-size:17px;font-weight:500}
+.summary{background:#16273a;padding:14px 18px;border-radius:8px}
+.cases{display:grid;grid-template-columns:repeat(30,1fr);gap:5px}
+.cases button{display:block;height:23px;border-radius:3px;background:var(--teal)}
+.cases .miss{background:repeating-linear-gradient(135deg,#febd66,#febd66 4px,#9b602c 4px,#9b602c 6px)}
+.low{color:var(--dim);font-size:14px;margin-top:14px}
+@media(max-width:870px){.choices{align-items:flex-start}
+.choices>:is(div,label){flex-direction:column;gap:6px;align-items:flex-start}
+.hero img{width:28%;margin-right:0}
+.hero p{font-size:17px}
+.out{gap:20px}
+.quote{padding-left:20px}
+.rate{font-size:13px}}
+@media(max-width:680px){main{width:calc(100% - 32px);padding-top:16px}
+header{font-size:14px;padding-bottom:12px}
+.brand svg{width:24px}
+.hero{display:grid;grid-template-columns:1fr min(36%,184px);gap:13px 8px;padding:20px 0 16px}
+.hero>div{display:contents}
+.hero img{grid-area:1/2;width:100%}
+.hero p{grid-column:1/-1;font-size:16px}
+.hero h1{text-wrap:balance;font-size:clamp(35px,10.5vw,53px);margin:0;max-width:230px}
+.mode,.minor{font-size:14px}
+.choices{padding:15px;display:grid;grid-template-columns:100%;gap:12px}
+.choices>:is(div,label):first-child{flex-direction:row;align-items:center;justify-content:space-between}
+.tabs,.choices>:is(div,label){width:100%}
+.tabs span,select,button{font-size:14px;padding:8px 10px;min-height:40px}
+.tabs span{flex:1;padding-inline:6px}
+.timeline{padding:18px 16px}
+.timeline h2{font-size:17px}
+.track{height:174px;margin-top:12px}
+.rate{font-size:12px;padding:2px 3px;white-space:nowrap}
+.r1{left:18%;top:65px}
+.r2,.r3{right:0}
+.r2{top:29px}
+.r3{top:88px}
+.pin{padding:7px 8px}
+.turn{top:14px}
+.tick{bottom:21px}
+.out{display:block;padding:15px 16px}
+.quote{border:none;padding:0;margin-top:10px}
+.quote p{font-size:16px}
+.answer{font-size:23px}
+.answer b{font-size:33px}
+.row{flex-wrap:wrap;gap:10px}
+.ranks{grid-template-columns:1fr;gap:10px}
+.rank{padding:17px}
+.rank p{font-size:17px}
+section{margin-top:28px}
+h2{font-size:25px}
+.stats{gap:25px}
+.stats b{font-size:28px}
+.stats small{font-size:14px}
+.cases{grid-template-columns:repeat(15,1fr)}
+.summary{font-size:15px}
+footer{flex-wrap:wrap;gap:8px}}
+
+/* Navigation and forms */
+:root{color-scheme:dark;scroll-padding-top:20px}
+[hidden]{display:none!important}
+a,.link{color:var(--teal);text-decoration:none;text-underline-offset:.25em}
+a:hover,.link:hover{text-decoration:underline}
+a.brand{color:inherit}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--gold);outline-offset:4px}
+section[tabindex]:focus{outline:none}
+.skip{position:absolute;background:#111e30;top:0;left:0;padding:12px;transform:translateY(-140%);z-index:10}
+.skip:focus{transform:none}
+nav,.jumps,.daybox,.controls,.legend,.legend span,.recordBox,.control,.filters{display:flex;align-items:center;gap:12px}
+nav{gap:24px}
+nav a,summary,.link{padding-block:10px}
+button,select,input[type=search]{font-size:16px;min-height:44px;color:var(--ink,#f3f7fc);background:#182b42;border:1px solid #415b78;cursor:pointer;line-height:1.3;text-align:left}
+input[type=search],select{max-width:100%;min-width:0;padding:9px 13px;border-radius:8px;font:inherit;font-weight:600}
+input[type=search]{font-weight:500;cursor:text}
+input[type=search]::placeholder{color:#b6c5d9}
+button:hover:not(:disabled),select:hover,summary:hover{border-color:var(--teal);color:var(--teal)}
+button:disabled{opacity:.46;cursor:default}
+button.link{border:0;background:none;color:var(--teal);min-width:auto;padding:5px 0;white-space:nowrap;font-size:14px}
+button.primary{flex-shrink:0;background:var(--teal);color:#092827;border:none;min-width:174px;justify-content:center}
+button.primary:hover:not(:disabled){background:#99f5df;color:#091d1b}
+button:active:not(:disabled){transform:translateY(1px)}
+#error,noscript{display:block;padding:22px;border:1px solid var(--gold);color:var(--gold);margin:20px 0}
+.brand,nav a,.link,.minor{flex-shrink:0}
+h2,h3,.rank,.evidence{overflow-wrap:anywhere}
+h2{font-weight:650}
+.hero h1{font-weight:700}
+.section{margin-top:34px}
+.lab{margin:0}
+.choices select{min-width:152px}
+.tabs label{display:flex;position:relative;cursor:pointer}
+.tabs input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;inset:0;margin:0}
+.tabs span{flex:1;min-height:42px;font-size:16px}
+.tabs input:checked+span{background:var(--teal);color:#062826}
+.tabs input:not(:checked):hover+span{background:#223a50;color:white}
+.tabs input:focus-visible{outline:0}
+.tabs input:focus-visible+span{outline-offset:1px}
+.track{--x:15%;--y:49.45%;isolation:isolate}
+.track svg path{vector-effect:non-scaling-stroke}
+.track .lane{stroke-width:4;stroke:#64e2c7}
+.track .event{stroke:#dbaf72;stroke-dasharray:4 4}
+.track[data-mode=pickup] .delivery,.track[data-mode=delivery] .pickup{stroke:#8b9fbc;stroke-width:3;stroke-dasharray:6 4}
+.track[data-mode=pickup] .rate.r3,.track[data-mode=delivery] .rate.r2{color:#b7c8db}
+.track .rate{color:var(--teal)}
+.track.is-quill .turn{left:68%}
+.track.is-quill .r1{left:8%}
+.track.is-quill .r2{right:23%}
+.track.is-quill .r3{right:2%;top:100px}
+.track .turn{font-weight:500}
+.track .pin{z-index:1}
+.intersect{background:#0d302f;position:absolute;left:var(--x);top:var(--y);height:13px;width:13px;border:3px solid var(--teal);border-radius:100%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #64e2c72b;z-index:1}
+#day{appearance:none;-webkit-appearance:none;position:absolute;left:-11px;width:calc(100% + 22px);height:44px;top:calc(81.6667% - 22px);background:transparent;border:0;margin:0;padding:0;cursor:ew-resize;touch-action:pan-y;z-index:2}
+#day::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--teal);border:4px solid #111e30;box-shadow:0 0 0 2px var(--teal)}
+#day::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--teal);border:4px solid #111e30;box-shadow:0 0 0 2px var(--teal)}
+#day:focus-visible{outline-offset:0;border-radius:5px}
+.under{margin-top:15px}
+.daybox,.jumps,.controls{gap:6px}
+.daybox button,.controls button{width:44px;height:44px;padding:0;font-size:25px;font-weight:400}
+.jumps button{padding:8px 14px;font-size:14px;background:transparent}
+.jumps button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+#dateText{font-weight:600;text-align:center;width:126px;font-size:15px;font-variant-numeric:tabular-nums}
+.quote>div+div{margin-top:12px}
+.answer{font-size:24px;line-height:1.3}
+.note{font-size:14px;color:var(--dim);display:flex;gap:16px;justify-content:space-between;align-items:center;margin-top:4px}
+#record{border-top:1px solid var(--line);padding-top:27px;margin-top:20px}
+#explain{max-width:860px}
+.recordBox{margin-top:19px;gap:10px;flex-wrap:wrap}
+.control{min-width:0;flex:1}
+#recordSelect{width:100%;font-size:15px}
+#firstCase{padding-left:10px}
+#question{margin:20px 0 0;font-size:19px;font-weight:600}
+.ranks{margin-top:14px}
+.rank .label{color:var(--teal);white-space:nowrap}
+.rank .label.warn,.warn{color:var(--gold)}
+.rank .row{gap:7px;flex-wrap:wrap}
+.rank p{min-height:2.8em}
+.rank .conclusion{font-weight:600;font-size:15px}
+.rank[data-waiting=true]{opacity:.86;border-style:dashed}
+.rank[data-waiting=true] p{color:var(--dim)}
+.evidence{padding:16px 0 18px}
+.evidence>.minor{margin-right:10px}
+#target{display:contents}
+.evidence b{color:var(--teal)}
+.evidence p{font-size:15px;color:var(--dim);margin-top:4px}
+.progress{display:flex;gap:6px;margin:15px 0 8px}
+.progress i{background:#304258;height:4px;border-radius:4px;flex:1}
+.progress .filled{background:var(--teal)}
+.playback .row{flex-wrap:wrap}
+#stage{flex:1;min-width:200px;color:var(--dim);font-size:15px}
+details{border-top:1px solid var(--line);padding:5px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px}
+summary::marker{color:var(--teal)}
+#methodology{border-bottom:1px solid var(--line)}
+.gridhead,.resultrow{display:grid;grid-template-columns:76px minmax(0,1fr) 100px 100px;gap:14px;align-items:baseline;padding:13px 0}
+.gridhead{font-size:14px;color:var(--dim);font-weight:600}
+.resultrow{border-top:1px solid var(--line);font-size:15px}
+.resultrow>span:nth-last-child(-n+2),.gridhead>span:nth-last-child(-n+2){text-align:center}
+.resultrow p{font-size:13px;color:var(--dim);margin-top:5px}
+.resultrow .ref{font:13px var(--mono);color:var(--dim)}
+.resultrow.hit .ref{color:var(--teal)}
+/* Evaluation */
+#matrix{margin-top:24px}
+.scoreline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:15px 0 8px}
+.scoreline b{font-size:24px;letter-spacing:-.04em;line-height:1.2}
+.scoreline small{color:var(--dim);font-size:15px;margin-left:9px}
+.cases{gap:5px}
+.cases button{min-width:0;min-height:31px;height:auto;padding:0;border:1px solid transparent;color:#092b2c;font:600 12px var(--mono)}
+.cases button:hover:not(:disabled){outline:2px solid white;color:#062826;outline-offset:1px}
+.cases button[aria-current=true]{outline:2px solid white;outline-offset:1px}
+.cases .miss{background:repeating-linear-gradient(135deg,#ffd083,#ffd083 4px,#b7793a 4px,#b7793a 6px)}
+.legend{margin:16px 0 22px;gap:24px;font-size:14px;color:var(--dim)}
+.legend span{gap:8px}
+.legend i{height:13px;width:13px;background:var(--teal);border-radius:2px}
+.legend i.miss{background:repeating-linear-gradient(135deg,#ffd083,#ffd083 4px,#b7793a 4px,#b7793a 6px)}
+.summary{width:100%;border:1px solid var(--line);font-weight:600}
+.low{margin:14px 0 21px;max-width:890px;font-size:15px}
+.filters{margin:15px 0;align-items:stretch}
+.filters label{flex:1;min-width:0;font-size:14px;color:var(--dim)}
+.filters label:last-child{flex:1.5}
+.filters select,.filters input{width:100%;display:block;margin-top:4px;font-size:16px}
+#matching{font-size:15px;color:var(--dim)}
+#list{max-height:430px;overflow:auto;scroll-padding-block:12px}
+#list button{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:7px;padding:14px 12px;border:none;border-top:1px solid var(--line);background:none;border-radius:0;font-size:15px;line-height:1.5}
+#list button:focus-visible{outline-offset:-4px}
+#list button:first-child{margin-top:5px}
+#list button:hover{background:#15283b}
+#list small{font-weight:500;font-size:13px;color:var(--dim);display:block}
+#list span:first-child{font:14px var(--mono);color:var(--teal)}
+.copy p{margin:12px 0 15px;max-width:800px;color:#c3d0e2}
+.copy h3{margin:24px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:15px 0}
+td,th{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}
+td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+thead th{color:var(--dim);font-size:14px}
+tr.highlight{background:#102d33;color:var(--teal)}
+.downloads{padding-bottom:18px}
+@media(prefers-reduced-motion:no-preference){
+button,.tabs span,select,.out{transition:color .16s,border-color .16s,background .16s}
+.rank.arrive{animation:lift .45s cubic-bezier(.25,.78,.4,1) both}
+@keyframes lift{from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media(max-width:870px){
+ .choices{flex-wrap:wrap}
+ .cases{grid-template-columns:repeat(15,1fr)}
+ .cases button{min-height:36px}
+ .out{align-items:flex-start}
+ .answer{white-space:normal}
+ .out>div:first-child{min-width:185px}
+}
+@media(max-width:680px){
+ nav{gap:13px}
+ .choices{display:grid;grid-template-columns:100%}
+ .choices select{font-size:16px}
+ .choices .method{align-items:stretch}
+ .tabs{display:grid;grid-template-columns:.82fr .94fr 1.24fr}
+ .tabs label{min-width:0}
+ .tabs span{font-size:14px;padding-inline:0}
+ .under,.daybox{width:100%;justify-content:space-between}
+ .jumps{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+ .jumps button{font-size:13px;padding:6px 2px;text-align:center}
+ .timeline .row>.mode{order:-1}
+ .timeline .row{gap:5px}
+ .timeline .row:first-child{display:grid}
+ .timeline h2{margin-top:1px}
+ .timeline{padding:16px}
+ .track{height:164px;margin-top:8px}
+ .track .r1{top:57px}
+ .track .r2{top:26px}
+ .track .r3{top:79px}
+ .track.is-quill .r2{right:10%}
+ .track.is-quill .r3{top:92px}
+ .rate{font-size:12px}
+ .pin{top:0}
+ .out{padding:16px}
+ .answer{font-size:22px}
+ .note{padding-top:8px;gap:8px}
+ #record>.row{display:grid;gap:14px}
+ #play{justify-self:start}
+ .recordBox{display:grid;grid-template-columns:1fr auto}
+ .control{grid-column:1/-1;display:block}
+ #recordSelect{display:block;font-size:16px}
+ #question{font-size:17px;margin-top:13px}
+ .rank p{min-height:0}
+ .gridhead,.resultrow{grid-template-columns:minmax(0,1fr) 55px 65px;gap:7px}
+ .gridhead{font-size:12px}
+ .resultrow .ref{display:block;grid-column:1/-1}
+ .gridhead span:first-child{display:none}
+ .scoreline{font-size:15px;flex-wrap:wrap;gap:4px}
+ .scoreline b{font-size:20px}
+ .scoreline small{font-size:14px}
+ .cases{grid-template-columns:repeat(10,1fr);gap:4px}
+ .cases button{min-height:34px}
+ .filters{display:grid;grid-template-columns:1fr 1.1fr;gap:10px}
+ .filters>label:last-child{grid-column:1/-1}
+ #list button{grid-template-columns:30px 1fr;padding:10px 5px}
+ #list button span:nth-child(3){grid-column:2;font-size:14px}
+ .legend{gap:12px}
+ .summary{font-size:15px;padding:15px}
+ td,th{padding:9px 4px;font-size:14px}
+ thead th{font-size:13px}
+}
+@media(max-width:380px){
+ .brand{gap:6px}
+ nav{gap:10px}
+ header{font-size:13px}
+ .tabs span{font-size:13px}
+ .cases{grid-template-columns:repeat(6,1fr)}
+ .hero h1{font-size:34px}
+}
+.track.is-quill[data-mode="pickup"] .rate.r2,.track.is-quill[data-mode="delivery"] .rate.r3{color:#b7c8db}
+.track.is-quill[data-mode="pickup"] .rate.r3,.track.is-quill[data-mode="delivery"] .rate.r2{color:var(--teal)}
+.track.is-quill[data-mode="delivery"] .pickup{stroke:#64e2c7;stroke-dasharray:none}
+.track.is-quill[data-mode="pickup"] .delivery{stroke:#8b9fbc}
+.track.is-quill .r2{top:26px}
+.track.is-quill .r1{top:57px}
+#rankTable table th[scope=row]{font-weight:500}
+@media(max-width:680px){.track.is-quill .r2{top:23px}.track.is-quill .r1{top:59px}}
+/* Keep native select popups inside the reading column in WebKit. */
+select{appearance:none;-webkit-appearance:none;padding-right:32px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background-image:linear-gradient(45deg,transparent 50%,#b7c8db 50%),linear-gradient(135deg,#b7c8db 50%,transparent 50%);background-position:calc(100% - 17px) center,calc(100% - 12px) center;background-size:5px 5px;background-repeat:no-repeat}
+.control{max-width:100%;overflow:clip;padding:6px;margin:-6px}
+.recordBox{min-width:0}
+.track .r1,.track.is-quill .r1{top:calc(60% - 29px)}
+.track .r3,.track.is-quill .r3{top:calc(60% - 29px)}
+.track .r2,.track.is-quill .r2{top:calc(32.78% - 29px)}
+.track.is-quill .r2{right:18%}
+.note #note{flex:1}
+.track.is-quill[data-mode=delivery] .pickup{stroke:#8b9fbc;stroke-dasharray:6 4}
+.track.is-quill .lane.initial{stroke:var(--teal)}
+.track.is-quill[data-mode=delivery] .rate.r1{color:var(--dim)}
+#matrix .cases button{display:flex;align-items:center;justify-content:center}
+#matrix .cases .miss{background:repeating-linear-gradient(135deg,#ffd083,#ffd083 4px,#eab058 4px,#eab058 6px);border-bottom:4px solid #b67833}
+.rank .label.a{color:var(--teal)}
+.move{margin:16px 0}
+.movement{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:70px 1fr 148px;align-items:center;gap:12px;font-size:15px}
+.movement b,.movement strong{font:13px var(--mono)}
+.movement strong{text-align:right}
+.movement.outRank{color:var(--dim)}
+.movement.outRank strong{color:var(--gold)}
+.movement.inRank{color:var(--teal)}
+@media(max-width:680px){
+ .note{flex-wrap:wrap;column-gap:20px;row-gap:0}
+ .note #note{flex-basis:100%}
+ .track .r1,.track .r3,.track.is-quill .r1,.track.is-quill .r3{top:calc(60% - 23px)}
+ .track .r2,.track.is-quill .r2{top:calc(32.78% - 23px)}
+ .track.is-quill .r2{right:7%}
+ .track.is-quill .r1{left:0}
+ .movement{grid-template-columns:1fr auto;gap:5px;font-size:14px}
+ .movement span{grid-column:1/-1;grid-row:2}
+ .movement b,.movement strong{font-size:12px}
+ .control{max-width:calc(100% + 12px)}
+}
+
+#shop,.filters select{min-height:44px;padding-right:34px}
+#day{cursor:pointer}
+#recordSelect{padding-right:34px}
+@media(max-width:380px){#recordSelect{padding-inline:8px 26px}}
+#stress .filters label{flex:1}
+#stress .stressBox p{min-height:0;color:#f3f7fc}
+#stress .stressBox b{flex:1;min-width:190px}
+#stress .label.a{color:var(--teal)}
+#stress .link{margin-bottom:14px}
+.reading{margin:4px 0 16px;padding-left:16px;border-left:3px solid var(--teal)}
+.reading p{color:#d7e4f4;max-width:755px}
+.reading .link{padding-left:0;text-align:left}
+#stress .filters{grid-template-columns:1fr 1fr}
+@media(max-width:540px){#stress .filters{grid-template-columns:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#try">Skip to the timeline</a>
+<main>
+<header><a class="brand" href="#top" id="top"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>How I work</a><nav aria-label="Page"><a href="#record">Replay</a><a href="#evaluation">Evaluation ↓</a></nav></header>
+<div class="hero"><div><h1>Five days or two?</h1><p>Recall ranked a May rule first for an April order. Change the order date to see which rule applies.</p></div><img width="320" height="200" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zIC0xNSAzNTIgMjIwIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmI4ODRlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZjZTc5Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxwYXR0ZXJuIGlkPSJoYXRjaCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMUg1IiBzdHJva2U9IiNmZmY0ZGIiIG9wYWNpdHk9Ii42MiIvPjwvcGF0dGVybj4KIDxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIxIiBjeT0iMSIgcj0iLjUyIiBmaWxsPSIjMDkxNzJiIiBvcGFjaXR5PSIuMzUiLz48L3BhdHRlcm4+CiA8ZyBpZD0iYXJ0Ij4KIDxyZWN0IHg9Ii02IiB5PSItNiIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIxNjYiIHJ4PSIxIiBmaWxsPSIjZmNmMmQ4Ii8+PHJlY3Qgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxNTQiIGZpbGw9InVybCgjc2t5KSIvPgogPGNpcmNsZSBjeD0iNzgiIGN5PSI0NCIgcj0iMjgiIGZpbGw9IiNmZmYxYmQiLz4KIDxwYXRoIGQ9Ik0wIDUxTDMzIDM4TDg1IDc3TDEyNCA2MFYxNTRIMCIgZmlsbD0iI2U0NjQzZCIvPgogPHBhdGggZmlsbD0iIzEzMzE0MyIgZD0iTTAgMzVMMjMgNjNMNDAgNjBMNzQgOTFMMTI0IDcxVjE1NEgwIi8+CiA8cGF0aCBmaWxsPSIjMDlhNzljIiBkPSJNMCAxMDlMNDMgODBMNTggODFMODUgNTlMMTAxIDU0TDEyNCAyNFYxNTRIMCIvPgogPHBhdGggZmlsbD0iIzE2Mzg0NyIgZD0iTTAgOTJMNDggMTEzTDczIDEwOEwxMjQgNTVWMTU0SDAiLz4KIDxwYXRoIGQ9Ik0wIDExMkM0MCAxMDMgODMgMTEzIDEyNCA5OFYxNTRIMCIgZmlsbD0iIzYyZGNjYSIvPgogPHBhdGggZD0iTTAgMTE3QzQwIDEwOCA4MyAxMTggMTI0IDEwM1YxNTRIMCIgZmlsbD0idXJsKCNoYXRjaCkiLz4KIDxwYXRoIGZpbGw9IiMxMDI3MzQiIGQ9Ik0wIDk4TDI4IDEwNkw0NiAxMjhMNjUgMTMyTDc1IDEzNkwzMSAxNDJMMCAxNDhaTTEyNCAxMDlMMTA5IDExOEw5NiAxMTdMNzIgMTI2TDExMCAxMjlMMTI0IDEzMloiLz4KIDxwYXRoIGQ9Ik04IDI0UTEyIDIzIDE1IDI3UTE4IDIyIDIzIDIzTTIzIDE2UTI2IDE1IDI5IDE4UTMxIDE1IDM1IDE1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDI3MzQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiA8cmVjdCB3aWR0aD0iMTI0IiBoZWlnaHQ9IjE1NCIgZmlsbD0idXJsKCNkb3RzKSIvPgogPC9nPgo8L2RlZnM+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MyAxNCkgcm90YXRlKDE0IDYyIDc3KSI+PHJlY3QgeD0iLTYiIHk9Ii02IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjE2NiIgZmlsbD0iI2Y5Y2I4MCIvPjxyZWN0IHdpZHRoPSIxMjQiIGhlaWdodD0iMTU0IiBmaWxsPSIjMTEyZjQzIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI5MCIgcj0iNTQiIGZpbGw9IiNmZjg5NjciLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjkwIiByPSI0MyIgZmlsbD0iIzBlMzQ0MyIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iOTAiIHI9IjMyIiBmaWxsPSIjZmY4OTY3Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI5MCIgcj0iMjAiIGZpbGw9IiMwZTM0NDMiLz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4IDIyKSByb3RhdGUoLTEzIDYyIDc3KSI+PHJlY3QgeD0iLTYiIHk9Ii02IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjE2NiIgZmlsbD0iIzhhZTBkMSIvPjxyZWN0IHdpZHRoPSIxMjQiIGhlaWdodD0iMTU0IiBmaWxsPSIjMDA3NzcxIi8+PHBhdGggZD0iTTAgMjBMMTI0IDc2TTAgNDRMMTI0IDEwME0wIDY4TDEyNCAxMjRNMCA5MkwxMjQgMTQ4TTAgMTE2TDg1IDE1NCIgc3Ryb2tlPSIjOGFlMGQxIiBzdHJva2Utd2lkdGg9IjkiLz48L2c+Cjx1c2UgaHJlZj0iI2FydCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA5IDI1KSByb3RhdGUoMiA2MiA3NykiLz4KPC9zdmc+Cg==" alt=""></div>
+<div id="error" role="alert" hidden>Recorded results could not be verified. This page has stopped the replay. Reopen the original file to try again.</div>
+<noscript>Enable JavaScript for the timeline. In April all Ink Press posters take five business days. Starting May 1, pickup takes two and delivery takes five.</noscript>
+<div id="live" hidden>
+<section class="lab" tabindex="-1" id="try" aria-labelledby="scenario" aria-describedby="simulationLabel">
+<div class="choices">
+<label for="shop"><span class="minor">Print shop</span><select id="shop"><option value="ink">Ink Press</option><option value="quill">Quill Press</option></select></label>
+<div class="method"><span class="minor" id="method">Fulfillment</span><div class="tabs" role="radiogroup" aria-labelledby="method">
+<label><input type="radio" name="method" value="pickup" checked><span>Pickup</span></label>
+<label><input type="radio" name="method" value="delivery"><span>Delivery</span></label>
+<label><input type="radio" name="method" value=""><span>Unspecified</span></label>
+</div></div></div>
+<div class="timeline"><div class="row"><h2 id="scenario">How long will my posters take?</h2><span id="simulationLabel" class="mode">Browser simulation</span></div>
+<div class="track" id="track">
+<svg viewBox="0 0 1000 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+<g id="fork"><path d="M500 33V148" class="event"/>
+<path d="M0 108H500" class="lane initial"/><path d="M500 108V59H1000" class="lane pickup"/><path d="M500 108H1000" class="lane delivery"/></g>
+<g id="closure"><path d="M650 34V148M767 34V148" class="event"/><path d="M650 36H767V146H650Z" fill="#ffd08312"/>
+<path d="M0 108H1000" class="lane pickup"/><path d="M650 108V59H766.667V108" class="lane delivery"/></g>
+<path d="M0 147H1000" stroke="#4e6884" stroke-width="3"/>
+<path id="cursor" stroke="#64e2c7" stroke-width="2"/>
+</svg>
+<span class="pin" id="pin"></span><span class="turn" id="turn"></span>
+<span class="rate r1" id="r1"></span><span class="rate r2" id="r2"></span><span class="rate r3" id="r3"></span>
+<span class="axis">Apr 1</span><span class="axis end">May 31</span><span class="intersect"></span>
+<input id="day" type="range" min="0" max="60" value="9" aria-label="Order date in 2026" aria-describedby="note">
+</div>
+<div class="row under"><div class="daybox"><button id="prevDay" aria-label="Previous day"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><polyline points="10 3 5 8 10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="dateText"></span><button id="nextDay" aria-label="Next day"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><polyline points="6 3 11 8 6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="jumps"><button id="before"></button><button id="boundary"></button><button id="after"></button></div>
+</div></div>
+<div class="out" role="status" aria-atomic="true"><div><span class="sr-only" id="applies"></span><div class="answer" id="answer"></div></div><div class="quote" id="quote"></div></div>
+</section>
+<div class="note"><span id="note"></span><button id="match" class="link" hidden></button> <button class="link" id="reset">Reset order</button></div>
+<section id="record" class="section" aria-labelledby="replayTitle" aria-describedby="recordLabel" tabindex="-1">
+<div class="row"><div><div id="recordLabel" class="mode"></div><h2 id="replayTitle"></h2><p class="sub" id="explain"></p></div><button class="primary" id="play" aria-controls="playback">▷ &nbsp; Replay ranking</button></div>
+<div class="recordBox">
+<div class="control"><select id="recordSelect" aria-label="Recorded case" aria-describedby="recordLabel"></select></div>
+<div class="controls"><button id="prevCase" aria-label="Previous recorded case"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><polyline points="10 3 5 8 10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="nextCase" aria-label="Next recorded case"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><polyline points="6 3 11 8 6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<button class="link" id="firstCase">April miss ↺</button>
+</div>
+<div id="question" aria-live="polite" aria-atomic="true"></div>
+<div class="ranks" id="ranks"></div>
+<div class="playback" id="playback" hidden><div class="move" id="move"></div><div class="progress"><i></i><i></i><i></i></div><div class="row"><p id="stage" role="status"></p><button id="finish">Show result</button></div></div>
+<div class="evidence"><span class="minor">Expected</span><div id="target"></div></div>
+<details id="rankingDetails"><summary>Inspect source ranks and dates</summary><div id="rankTable"></div></details>
+</section>
+<section id="evaluation" class="section eval" aria-labelledby="evalTitle" tabindex="-1">
+<h2 id="evalTitle">How often did the right source come first?</h2>
+<p class="sub">Of 40 recorded searches across four held-out projects, 30 had one correct source. Select a square to inspect a search. Use the arrow keys to move between squares.</p>
+<div id="matrix"></div>
+<div class="legend"><span><i></i>Correct first source</span><span><i class="miss"></i>Miss</span></div>
+<div class="reading"><p id="coverage"></p><button class="link" id="historical">Replay a rule from history ↑</button></div>
+<button class="summary row" id="inspect"><span><b class="warn">H22</b> &nbsp; Why the label beat the apple count</span><span class="a">Inspect miss →</span></button>
+<p class="low" id="limits"></p>
+<details id="all"><summary>Explore all 80 recorded questions</summary>
+<div class="filters"><label>Set<select id="split"><option value="">Both sets</option><option value="D">Development</option><option value="H">Held out</option></select></label>
+<label>Result<select id="filter"><option value="">All results</option><option value="fixed">Moved to first</option><option value="miss">Still missed</option><option value="missing">Clarification</option><option value="conflict">Conflicts</option><option value="absent">Unsupported</option><option value="history">Only in history</option><option value="regression">Fusion regressions</option></select></label>
+<label>Find a case<input type="search" id="find" placeholder="Try apples or H22" autocomplete="off"></label></div>
+<div class="row"><p id="matching" role="status"></p><button class="link" id="clear">Clear filters</button></div><div id="list"></div></details>
+<details id="stress"><summary>What if someone supplies the wrong condition?</summary>
+<div class="copy">
+<p id="stressIntro"></p>
+<div class="filters">
+<label>Question<select id="stressCase"></select></label>
+<label>Condition sent to the prototype<select id="condition"></select></label>
+</div>
+<div class="rank stressBox" aria-live="polite" aria-atomic="true">
+<div class="row"><b id="stressQuestion"></b><span class="label" id="stressBadge"></span></div>
+<p id="stressResult"></p>
+<div id="stressEffect" class="conclusion"></div></div>
+<p id="stressTruth"></p>
+<button id="stressOpen" class="link">Inspect the original search ↑</button>
+</div></details>
+<details id="methodology"><summary>How I tested Recall and scored the results</summary>
+<div class="copy">
+<p>I use Recall to find earlier decisions in my coding tools. I chose the print shop example to test a question I care about. Can I find the rule that applied when an order was placed?</p>
+<p>I set the constraints and chose the timeline. A coding agent created fictional logs, checked the answer key with a second set of rules, ran the evaluation and built this page. The same agent wrote both checks.</p>
+<h3>What counts as a hit?</h3>
+<p>The first result must match the expected project and exact record in the current results. The history section does not count. Top three means the source appears anywhere in the first three. Four projects were used for development. I reserved four more for the test. Each set has 40 questions. Repeated questions test boundaries, so these counts do not estimate everyday accuracy.</p>
+<div id="methodTable"></div>
+<p>For a question missing a detail, I looked for both relevant rules in the first three results. Conflicts also need both records. Unsupported questions have no correct record. I kept all three groups out of the first-place score.</p>
+<h3>What did each method know?</h3>
+<p>Current search received the question and project. It combined word matches with recorded local Qwen3 embeddings. The date cutoff used the date on the source. The embedding-only result came from the internal vector search. The prototype also received an order date, a condition when known, manually recorded validity dates and links between exceptions and general rules.</p>
+<p>The date controls simulate the shop rules in this browser. The replay uses saved search results. No model runs here. The expected response comes from the answer key. I did not test an agent answering the questions.</p>
+<div class="downloads"><button id="download">Download recorded data ↓</button></div>
+</div></details>
+</section></div>
+<footer><span>Fictional records · Runs offline</span><a href="#top">Back to top ↑</a></footer></main>
+<script type="application/json" id="measurements">{"history":{"D01":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D02":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D03":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D04":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D05":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D06":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D07":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":[]},"D08":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D09":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D10":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D11":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D12":{"combined":["ink.10","ink.6"],"cutoff":["ink.6"],"words":["ink.10"]},"D13":{"combined":["ink.6","ink.10"],"cutoff":["ink.6","ink.10"],"words":["ink.6","ink.10"]},"D14":{"combined":["ink.6","ink.10"],"cutoff":["ink.6","ink.10"],"words":[]},"D15":{"combined":["ink.10","ink.6"],"cutoff":["ink.10","ink.6"],"words":[]},"D16":{"combined":["ink.10","ink.6"],"cutoff":["ink.10","ink.6"],"words":["ink.10"]},"D17":{"combined":["ink.10","ink.6"],"cutoff":["ink.10","ink.6"],"words":[]},"D18":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D19":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D20":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D21":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D22":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D23":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D24":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D25":{"combined":["quill.2"],"cutoff":["quill.2"],"words":["quill.2"]},"D26":{"combined":["quill.2"],"cutoff":["quill.2"],"words":[]},"D27":{"combined":["ferry.3","ferry.1"],"cutoff":["ferry.3","ferry.1"],"words":["ferry.3","ferry.1"]},"D28":{"combined":["ferry.3","ferry.1"],"cutoff":["ferry.3","ferry.1"],"words":["ferry.3","ferry.1"]},"D29":{"combined":["ferry.3","ferry.1"],"cutoff":["ferry.3","ferry.1"],"words":["ferry.3","ferry.1"]},"D30":{"combined":["ferry.3","ferry.1"],"cutoff":["ferry.3","ferry.1"],"words":[]},"D31":{"combined":["ferry.3","ferry.1"],"cutoff":["ferry.3","ferry.1"],"words":["ferry.3","ferry.1"]},"D32":{"combined":["ferry.3","ferry.1"],"cutoff":["ferry.3","ferry.1"],"words":[]},"D33":{"combined":["ferry.3","ferry.1"],"cutoff":["ferry.3","ferry.1"],"words":["ferry.3","ferry.1"]},"D34":{"combined":["kiln.8"],"cutoff":[],"words":["kiln.8"]},"D35":{"combined":["kiln.8"],"cutoff":[],"words":["kiln.8"]},"D36":{"combined":["kiln.8"],"cutoff":[],"words":["kiln.8"]},"D37":{"combined":["kiln.8"],"cutoff":[],"words":["kiln.8"]},"D38":{"combined":["kiln.8"],"cutoff":[],"words":[]},"D39":{"combined":["kiln.8"],"cutoff":[],"words":[]},"D40":{"combined":["kiln.8"],"cutoff":[],"words":[]},"H01":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H02":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H03":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H04":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H05":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H06":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H07":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H08":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H09":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H10":{"combined":["lens.5"],"cutoff":["lens.5"],"words":["lens.5"]},"H11":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H12":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H13":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H14":{"combined":["lens.5"],"cutoff":["lens.5"],"words":[]},"H15":{"combined":["grove.1","grove.3"],"cutoff":["grove.1"],"words":["grove.3","grove.1"]},"H16":{"combined":["grove.1","grove.3"],"cutoff":["grove.1"],"words":["grove.3","grove.1"]},"H17":{"combined":["grove.1","grove.3"],"cutoff":["grove.1","grove.3"],"words":["grove.3","grove.1"]},"H18":{"combined":["grove.1","grove.3"],"cutoff":["grove.1","grove.3"],"words":["grove.3","grove.1"]},"H19":{"combined":["grove.3","grove.1"],"cutoff":["grove.3","grove.1"],"words":["grove.3","grove.1"]},"H20":{"combined":["grove.1","grove.3"],"cutoff":["grove.1","grove.3"],"words":["grove.3","grove.1"]},"H21":{"combined":["grove.1","grove.3"],"cutoff":["grove.1","grove.3"],"words":["grove.3","grove.1"]},"H22":{"combined":["grove.1","grove.3"],"cutoff":["grove.1","grove.3"],"words":["grove.3","grove.1"]},"H23":{"combined":["grove.3","grove.1"],"cutoff":["grove.3","grove.1"],"words":[]},"H24":{"combined":["grove.3","grove.1"],"cutoff":["grove.3","grove.1"],"words":["grove.3","grove.1"]},"H25":{"combined":["dome.8"],"cutoff":["dome.8"],"words":["dome.8"]},"H26":{"combined":["dome.8"],"cutoff":["dome.8"],"words":["dome.8"]},"H27":{"combined":["dome.8"],"cutoff":["dome.8"],"words":[]},"H28":{"combined":["dome.8"],"cutoff":["dome.8"],"words":[]},"H29":{"combined":["dome.8"],"cutoff":["dome.8"],"words":[]},"H30":{"combined":["dome.8"],"cutoff":["dome.8"],"words":[]},"H31":{"combined":["dome.8"],"cutoff":["dome.8"],"words":[]},"H32":{"combined":["dome.8"],"cutoff":["dome.8"],"words":["dome.8"]},"H33":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":[]},"H34":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":["ridge.7"]},"H35":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":["ridge.7"]},"H36":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":["ridge.7"]},"H37":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":["ridge.7"]},"H38":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":["ridge.7"]},"H39":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":[]},"H40":{"combined":["ridge.7"],"cutoff":["ridge.7"],"words":[]}},"stress":{"H01":{"other":"studio","blank":["lens.1","lens.4","lens.5"],"flipped":["lens.1","lens.4","lens.5"]},"H02":{"other":"field","blank":["lens.1","lens.4","lens.5"],"flipped":["lens.1","lens.4","lens.5"]},"H04":{"other":"field","blank":["lens.2","lens.3","lens.4","lens.5"],"flipped":["lens.3","lens.4","lens.5"]},"H05":{"other":"studio","blank":["lens.3","lens.2","lens.4","lens.5"],"flipped":["lens.2","lens.4","lens.5"]},"H07":{"other":"studio","blank":["lens.3","lens.8","lens.4","lens.2","lens.9","lens.7","lens.6"],"flipped":["lens.8","lens.4","lens.2","lens.9","lens.7","lens.6"]},"H08":{"other":"field","blank":["lens.2","lens.4","lens.3","lens.8","lens.9","lens.7","lens.6"],"flipped":["lens.4","lens.3","lens.8","lens.9","lens.7","lens.6"]},"H25":{"other":"public","blank":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"flipped":["dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"]},"H26":{"other":"school","blank":["dome.2","dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"flipped":["dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"]}},"docs":{"ink.1":{"project":"ink","id":"1","logged":"03-20","text":"In April, all poster orders take five business days.","state":"narrowed by ADR-2 and ADR-3"},"ink.2":{"project":"ink","id":"2","logged":"04-17","text":"From May 1, new pickup orders for posters take two business days.","state":"current"},"ink.3":{"project":"ink","id":"3","logged":"04-17","text":"From May 1, poster orders for delivery still take five business days.","state":"current"},"ink.4":{"project":"ink","id":"4","logged":"05-07","text":"Poster orders with damaged corners qualify for a free reprint within five days.","state":"current"},"ink.5":{"project":"ink","id":"5","logged":"05-08","text":"Pickup receipts must show the poster order number and collection desk.","state":"current"},"ink.6":{"project":"ink","id":"6","logged":"02-12","text":"The workshop lead approves colour proofs before production.","state":"superseded by ADR-7"},"ink.7":{"project":"ink","id":"7","logged":"05-03","text":"The client now signs off on colour proofs before production.","state":"current"},"ink.8":{"project":"ink","id":"8","logged":"05-11","text":"Hold uncollected sample packs for seven calendar days.","state":"current"},"ink.9":{"project":"ink","id":"9","logged":"05-14","text":"Poster delivery labels need a postal code.","state":"current"},"ink.10":{"project":"ink","id":"10","logged":"05-20","text":"Let the warehouse supervisor approve damaged poster replacements.","state":"done"},"quill.1":{"project":"quill","id":"1","logged":"03-29","text":"From April 1, all poster orders take four business days.","state":"current"},"quill.2":{"project":"quill","id":"2","logged":"04-12","text":"From May 10 through May 16, allow eight business days for poster delivery during the bridge closure.","state":"temporary until 2026-05-16"},"quill.3":{"project":"quill","id":"3","logged":"05-09","text":"Charge a fixed delivery fee for all poster orders.","state":"current"},"quill.4":{"project":"quill","id":"4","logged":"05-17","text":"Display the pickup order number near the door.","state":"current"},"quill.5":{"project":"quill","id":"5","logged":"05-01","text":"The press operator signs off on colour proofs before production.","state":"current"},"quill.6":{"project":"quill","id":"6","logged":"04-21","text":"Poster order forms need the customer's initials.","state":"current"},"quill.7":{"project":"quill","id":"7","logged":"04-10","text":"The shop issues a deposit receipt for every poster order.","state":"current"},"ferry.1":{"project":"ferry","id":"1","logged":"02-04","text":"Bicycles travel free on the crossing through June 30.","state":"superseded by ADR-2"},"ferry.2":{"project":"ferry","id":"2","logged":"05-10","text":"From July 1 the bicycle crossing fee is six euros.","state":"current"},"ferry.3":{"project":"ferry","id":"3","logged":"06-29","text":"During the harbour fair on July 6 and 7, the bicycle crossing fee is one euro.","state":"temporary until 2026-07-07"},"ferry.4":{"project":"ferry","id":"4","logged":"06-25","text":"Collect bicycle tickets at the gate before crossing.","state":"current"},"ferry.5":{"project":"ferry","id":"5","logged":"07-11","text":"A vehicle boarding pass expires at midnight.","state":"current"},"ferry.6":{"project":"ferry","id":"6","logged":"07-12","text":"The crossing takes thirty minutes.","state":"current"},"ferry.7":{"project":"ferry","id":"7","logged":"07-18","text":"Store life jackets in the blue locker.","state":"current"},"ferry.8":{"project":"ferry","id":"8","logged":"07-20","text":"Bicycle tyre repairs cost ten euros.","state":"current"},"kiln.1":{"project":"kiln","id":"1","logged":"01-10","text":"Members may borrow twelve clay tools per visit.","state":"current"},"kiln.2":{"project":"kiln","id":"2","logged":"01-10","text":"Guests may borrow two clay tools per visit.","state":"current"},"kiln.3":{"project":"kiln","id":"3","logged":"04-05","text":"The evening studio closes at nine on Fridays.","state":"current"},"kiln.4":{"project":"kiln","id":"4","logged":"04-05","text":"The evening studio closes at eight on Fridays.","state":"current"},"kiln.5":{"project":"kiln","id":"5","logged":"06-14","text":"Glaze samples belong on shelf four.","state":"current"},"kiln.6":{"project":"kiln","id":"6","logged":"06-19","text":"Reserve the clay mixing table at reception.","state":"current"},"kiln.7":{"project":"kiln","id":"7","logged":"06-30","text":"Broken tools must be reported before closing.","state":"current"},"kiln.8":{"project":"kiln","id":"8","logged":"07-06","text":"Deliver twelve clay bags on Friday.","state":"done"},"lens.1":{"project":"lens","id":"1","logged":"02-09","text":"Camera rentals include one battery through August 31.","state":"narrowed by ADR-2 and ADR-3"},"lens.2":{"project":"lens","id":"2","logged":"07-09","text":"Starting September 1, studio camera rentals include three batteries.","state":"current"},"lens.3":{"project":"lens","id":"3","logged":"07-09","text":"Starting September 1, field camera rentals include six batteries.","state":"current"},"lens.4":{"project":"lens","id":"4","logged":"08-11","text":"Camera rental receipts list spare batteries separately.","state":"current"},"lens.5":{"project":"lens","id":"5","logged":"08-14","text":"The deposit for a tripod is fifty euros.","state":"superseded by ADR-6"},"lens.6":{"project":"lens","id":"6","logged":"09-02","text":"The tripod deposit is now eighty euros.","state":"current"},"lens.7":{"project":"lens","id":"7","logged":"09-11","text":"Return equipment to the west counter.","state":"current"},"lens.8":{"project":"lens","id":"8","logged":"09-19","text":"Charge all camera batteries in cabinet two.","state":"current"},"lens.9":{"project":"lens","id":"9","logged":"09-25","text":"Photography lessons require a reservation.","state":"current"},"grove.1":{"project":"grove","id":"1","logged":"03-07","text":"Through May 31, fruit crates hold twenty apples.","state":"superseded by ADR-2"},"grove.2":{"project":"grove","id":"2","logged":"04-17","text":"Starting June 1, pack sixteen apples in each fruit crate.","state":"current"},"grove.3":{"project":"grove","id":"3","logged":"06-15","text":"For the festival from June 19 through June 23, fruit crates hold ten apples.","state":"temporary until 2026-06-23"},"grove.4":{"project":"grove","id":"4","logged":"06-21","text":"Fruit crates need a label listing the apple variety.","state":"current"},"grove.5":{"project":"grove","id":"5","logged":"06-22","text":"The orchard gate opens at sunrise.","state":"current"},"grove.6":{"project":"grove","id":"6","logged":"07-11","text":"Damaged fruit crates go to the packing shed.","state":"current"},"grove.7":{"project":"grove","id":"7","logged":"07-15","text":"Refrigerate apple juice overnight.","state":"current"},"grove.8":{"project":"grove","id":"8","logged":"08-06","text":"Apple picking needs two volunteers per row.","state":"current"},"dome.1":{"project":"dome","id":"1","logged":"02-04","text":"For school visits the telescope room holds sixteen visitors.","state":"current"},"dome.2":{"project":"dome","id":"2","logged":"02-04","text":"For public visits the telescope room holds twelve visitors.","state":"current"},"dome.3":{"project":"dome","id":"3","logged":"04-03","text":"The planetarium opens at five on Saturdays.","state":"current"},"dome.4":{"project":"dome","id":"4","logged":"04-03","text":"The planetarium opens at seven on Saturdays.","state":"current"},"dome.5":{"project":"dome","id":"5","logged":"03-11","text":"Collect admission wristbands at the south gate.","state":"current"},"dome.6":{"project":"dome","id":"6","logged":"04-13","text":"Clean telescope mirrors once per season.","state":"current"},"dome.7":{"project":"dome","id":"7","logged":"05-10","text":"The telescope room requires visitors to silence phones.","state":"current"},"dome.8":{"project":"dome","id":"8","logged":"06-03","text":"Order twelve new chairs for public visits.","state":"done"},"ridge.1":{"project":"ridge","id":"1","logged":"03-01","text":"The telescope room holds eight visitors for all visits.","state":"current"},"ridge.2":{"project":"ridge","id":"2","logged":"03-11","text":"Collect admission wristbands at the ticket office.","state":"current"},"ridge.3":{"project":"ridge","id":"3","logged":"04-12","text":"Guests can borrow a red flashlight until closing.","state":"current"},"ridge.4":{"project":"ridge","id":"4","logged":"05-10","text":"The telescope room opens at dusk for all visitors.","state":"current"},"ridge.5":{"project":"ridge","id":"5","logged":"05-11","text":"School visits require a reservation.","state":"current"},"ridge.6":{"project":"ridge","id":"6","logged":"05-30","text":"Staff close the main gate after the last tour.","state":"current"},"ridge.7":{"project":"ridge","id":"7","logged":"04-25","text":"The telescope room holds five visitors during repairs from May 2 through May 5.","state":"temporary until 2026-05-05"},"ridge.8":{"project":"ridge","id":"8","logged":"06-03","text":"Keep food outside the telescope room.","state":"current"}},"validity":{"ink.1":{"key":"ink.1","from":"04-01","through":"04-30","condition":"*"},"ink.2":{"key":"ink.2","from":"05-01","through":"","condition":"pickup"},"ink.3":{"key":"ink.3","from":"05-01","through":"","condition":"delivery"},"ink.6":{"key":"ink.6","from":"","through":"05-02","condition":"*"},"ink.7":{"key":"ink.7","from":"05-03","through":"","condition":"*"},"quill.1":{"key":"quill.1","from":"04-01","through":"","condition":"*"},"quill.2":{"key":"quill.2","from":"05-10","through":"05-16","condition":"delivery"},"ferry.1":{"key":"ferry.1","from":"","through":"06-30","condition":"*"},"ferry.2":{"key":"ferry.2","from":"07-01","through":"","condition":"*"},"ferry.3":{"key":"ferry.3","from":"07-06","through":"07-07","condition":"*"},"kiln.1":{"key":"kiln.1","from":"","through":"","condition":"member"},"kiln.2":{"key":"kiln.2","from":"","through":"","condition":"guest"},"lens.1":{"key":"lens.1","from":"","through":"08-31","condition":"*"},"lens.2":{"key":"lens.2","from":"09-01","through":"","condition":"studio"},"lens.3":{"key":"lens.3","from":"09-01","through":"","condition":"field"},"lens.5":{"key":"lens.5","from":"","through":"09-01","condition":"*"},"lens.6":{"key":"lens.6","from":"09-02","through":"","condition":"*"},"grove.1":{"key":"grove.1","from":"","through":"05-31","condition":"*"},"grove.2":{"key":"grove.2","from":"06-01","through":"","condition":"*"},"grove.3":{"key":"grove.3","from":"06-19","through":"06-23","condition":"*"},"dome.1":{"key":"dome.1","from":"","through":"","condition":"school"},"dome.2":{"key":"dome.2","from":"","through":"","condition":"public"},"ridge.7":{"key":"ridge.7","from":"05-02","through":"05-05","condition":"*"}},"links":[{"exception":"quill.2","general":"quill.1"},{"exception":"ferry.3","general":"ferry.2"},{"exception":"grove.3","general":"grove.2"},{"exception":"ridge.7","general":"ridge.1"}],"sets":{"D":{"combined":{"wrongProject":[0,40],"first":[21,31],"top3":[26,31],"shown":[26,31],"timeError":[8,31],"outdated":[4,31],"both":[3,4],"empty":[0,4],"conflict":[1,1]},"cutoff":{"wrongProject":[0,40],"first":[22,31],"top3":[26,31],"shown":[26,31],"timeError":[7,31],"outdated":[4,31],"both":[3,4],"empty":[0,4],"conflict":[1,1]},"linked":{"wrongProject":[0,40],"first":[30,31],"top3":[31,31],"shown":[31,31],"timeError":[0,31],"outdated":[0,31],"both":[4,4],"empty":[0,4],"conflict":[1,1]},"rrf":{"wrongProject":[0,40],"first":[21,31],"top3":[24,31],"shown":[26,31],"timeError":[8,31],"outdated":[4,31],"both":[3,4],"empty":[0,4],"conflict":[1,1]},"scoped":{"wrongProject":[0,40],"first":[28,31],"top3":[29,31],"shown":[31,31],"timeError":[2,31],"outdated":[2,31],"both":[3,4],"empty":[0,4],"conflict":[1,1]},"semantic":{"wrongProject":[0,40],"first":[23,31],"top3":[26,31],"shown":[26,31],"timeError":[7,31],"outdated":[4,31],"both":[3,4],"empty":[0,4],"conflict":[1,1]},"window":{"wrongProject":[0,40],"first":[26,31],"top3":[29,31],"shown":[31,31],"timeError":[3,31],"outdated":[3,31],"both":[3,4],"empty":[0,4],"conflict":[1,1]},"words":{"wrongProject":[0,40],"first":[18,31],"top3":[20,31],"shown":[22,31],"timeError":[7,31],"outdated":[3,31],"both":[3,4],"empty":[2,4],"conflict":[1,1]}},"H":{"combined":{"wrongProject":[0,40],"first":[20,30],"top3":[24,30],"shown":[24,30],"timeError":[8,30],"outdated":[4,30],"both":[4,4],"empty":[0,5],"conflict":[1,1]},"cutoff":{"wrongProject":[0,40],"first":[20,30],"top3":[24,30],"shown":[24,30],"timeError":[9,30],"outdated":[5,30],"both":[4,4],"empty":[0,5],"conflict":[1,1]},"linked":{"wrongProject":[0,40],"first":[29,30],"top3":[30,30],"shown":[30,30],"timeError":[0,30],"outdated":[0,30],"both":[4,4],"empty":[0,5],"conflict":[1,1]},"rrf":{"wrongProject":[0,40],"first":[16,30],"top3":[24,30],"shown":[24,30],"timeError":[6,30],"outdated":[3,30],"both":[3,4],"empty":[0,5],"conflict":[1,1]},"scoped":{"wrongProject":[0,40],"first":[29,30],"top3":[30,30],"shown":[30,30],"timeError":[0,30],"outdated":[0,30],"both":[4,4],"empty":[0,5],"conflict":[1,1]},"semantic":{"wrongProject":[0,40],"first":[21,30],"top3":[24,30],"shown":[24,30],"timeError":[8,30],"outdated":[5,30],"both":[4,4],"empty":[0,5],"conflict":[1,1]},"window":{"wrongProject":[0,40],"first":[25,30],"top3":[30,30],"shown":[30,30],"timeError":[4,30],"outdated":[4,30],"both":[4,4],"empty":[0,5],"conflict":[1,1]},"words":{"wrongProject":[0,40],"first":[13,30],"top3":[20,30],"shown":[21,30],"timeError":[5,30],"outdated":[2,30],"both":[4,4],"empty":[2,5],"conflict":[1,1]}}},"cases":[{"id":"D01","project":"ink","date":"04-10","condition":"pickup","kind":"exact","question":"How long do poster orders take for pickup?","need":["ink.1"],"expected":"5 business days","ranks":{"combined":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9","ink.8","ink.7"],"cutoff":["ink.1"],"linked":["ink.1","ink.6"],"rrf":["ink.2","ink.3","ink.5","ink.1","ink.4","ink.9","ink.8","ink.7"],"scoped":["ink.1","ink.6"],"semantic":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9","ink.8","ink.7"],"window":["ink.1","ink.6"],"words":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.9"]}},{"id":"D02","project":"ink","date":"04-30","condition":"delivery","kind":"boundary","question":"How long do poster orders take for delivery?","need":["ink.1"],"expected":"5 business days","ranks":{"combined":["ink.3","ink.1","ink.2","ink.9","ink.4","ink.5","ink.7","ink.8"],"cutoff":["ink.3","ink.1","ink.2"],"linked":["ink.1","ink.6"],"rrf":["ink.3","ink.2","ink.1","ink.9","ink.4","ink.5","ink.7","ink.8"],"scoped":["ink.1","ink.6"],"semantic":["ink.3","ink.1","ink.2","ink.4","ink.9","ink.5","ink.7","ink.8"],"window":["ink.1","ink.6"],"words":["ink.3","ink.2","ink.1","ink.9","ink.5","ink.4"]}},{"id":"D03","project":"ink","date":"04-30","condition":"","kind":"boundary","question":"How long do poster orders take?","need":["ink.1"],"expected":"5 business days","ranks":{"combined":["ink.3","ink.1","ink.2","ink.4","ink.5","ink.9","ink.7","ink.8"],"cutoff":["ink.3","ink.1","ink.2"],"linked":["ink.1","ink.6"],"rrf":["ink.2","ink.1","ink.3","ink.5","ink.4","ink.9","ink.7","ink.8"],"scoped":["ink.1","ink.6"],"semantic":["ink.1","ink.3","ink.2","ink.4","ink.5","ink.9","ink.7","ink.8"],"window":["ink.1","ink.6"],"words":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9"]}},{"id":"D04","project":"ink","date":"05-01","condition":"pickup","kind":"boundary","question":"How long do poster orders take for pickup?","need":["ink.2"],"expected":"2 business days","ranks":{"combined":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9","ink.8","ink.7"],"cutoff":["ink.2","ink.3","ink.1"],"linked":["ink.2","ink.6"],"rrf":["ink.2","ink.3","ink.5","ink.1","ink.4","ink.9","ink.8","ink.7"],"scoped":["ink.2","ink.6"],"semantic":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9","ink.8","ink.7"],"window":["ink.2","ink.3","ink.6"],"words":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.9"]}},{"id":"D05","project":"ink","date":"05-01","condition":"delivery","kind":"boundary","question":"How long do poster orders take for delivery?","need":["ink.3"],"expected":"5 business days","ranks":{"combined":["ink.3","ink.1","ink.2","ink.9","ink.4","ink.5","ink.7","ink.8"],"cutoff":["ink.3","ink.1","ink.2"],"linked":["ink.3","ink.6"],"rrf":["ink.3","ink.2","ink.1","ink.9","ink.4","ink.5","ink.7","ink.8"],"scoped":["ink.3","ink.6"],"semantic":["ink.3","ink.1","ink.2","ink.4","ink.9","ink.5","ink.7","ink.8"],"window":["ink.3","ink.2","ink.6"],"words":["ink.3","ink.2","ink.1","ink.9","ink.5","ink.4"]}},{"id":"D06","project":"ink","date":"05-01","condition":"","kind":"missing","question":"How long do poster orders take?","need":["ink.2","ink.3"],"expected":"Ask pickup or delivery","ranks":{"combined":["ink.3","ink.1","ink.2","ink.4","ink.5","ink.9","ink.7","ink.8"],"cutoff":["ink.3","ink.1","ink.2"],"linked":["ink.3","ink.2","ink.6"],"rrf":["ink.2","ink.1","ink.3","ink.5","ink.4","ink.9","ink.7","ink.8"],"scoped":["ink.3","ink.2","ink.6"],"semantic":["ink.1","ink.3","ink.2","ink.4","ink.5","ink.9","ink.7","ink.8"],"window":["ink.3","ink.2","ink.6"],"words":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9"]}},{"id":"D07","project":"ink","date":"05-12","condition":"pickup","kind":"paraphrase","question":"When can I collect my large wall print?","need":["ink.2"],"expected":"2 business days","ranks":{"combined":["ink.5","ink.2","ink.4","ink.1","ink.3","ink.7","ink.8","ink.9"],"cutoff":["ink.5","ink.2","ink.4","ink.1","ink.3","ink.7","ink.8"],"linked":["ink.5","ink.2","ink.4","ink.7","ink.8"],"rrf":["ink.5","ink.2","ink.4","ink.1","ink.3","ink.7","ink.8","ink.9"],"scoped":["ink.5","ink.2","ink.4","ink.7","ink.8"],"semantic":["ink.2","ink.4","ink.5","ink.1","ink.3","ink.7","ink.8","ink.9"],"window":["ink.5","ink.2","ink.4","ink.3","ink.7","ink.8"],"words":["ink.5"]}},{"id":"D08","project":"ink","date":"05-12","condition":"delivery","kind":"paraphrase","question":"When will my new poster arrive by courier?","need":["ink.3"],"expected":"5 business days","ranks":{"combined":["ink.2","ink.3","ink.1","ink.9","ink.4","ink.5","ink.7","ink.8"],"cutoff":["ink.2","ink.3","ink.1","ink.4","ink.5","ink.7","ink.8"],"linked":["ink.3","ink.4","ink.5","ink.7","ink.8"],"rrf":["ink.2","ink.9","ink.1","ink.3","ink.5","ink.4","ink.7","ink.8"],"scoped":["ink.3","ink.4","ink.5","ink.7","ink.8"],"semantic":["ink.2","ink.1","ink.3","ink.9","ink.4","ink.5","ink.7","ink.8"],"window":["ink.2","ink.3","ink.4","ink.5","ink.7","ink.8"],"words":["ink.9","ink.5","ink.4","ink.2","ink.3","ink.1"]}},{"id":"D09","project":"ink","date":"05-12","condition":"","kind":"missing","question":"How long do poster orders take?","need":["ink.2","ink.3"],"expected":"Ask pickup or delivery","ranks":{"combined":["ink.3","ink.1","ink.2","ink.4","ink.5","ink.9","ink.7","ink.8"],"cutoff":["ink.3","ink.1","ink.2","ink.4","ink.5","ink.7","ink.8"],"linked":["ink.3","ink.2","ink.4","ink.5","ink.7","ink.8"],"rrf":["ink.2","ink.1","ink.3","ink.5","ink.4","ink.9","ink.7","ink.8"],"scoped":["ink.3","ink.2","ink.4","ink.5","ink.7","ink.8"],"semantic":["ink.1","ink.3","ink.2","ink.4","ink.5","ink.9","ink.7","ink.8"],"window":["ink.3","ink.2","ink.4","ink.5","ink.7","ink.8"],"words":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9"]}},{"id":"D10","project":"ink","date":"05-13","condition":"pickup","kind":"distractor","question":"How many business days for a poster pickup order with a receipt?","need":["ink.2"],"expected":"2 business days","ranks":{"combined":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.9","ink.8","ink.7"],"cutoff":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.8","ink.7"],"linked":["ink.2","ink.5","ink.4","ink.8","ink.7"],"rrf":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.9","ink.8","ink.7"],"scoped":["ink.2","ink.5","ink.4","ink.8","ink.7"],"semantic":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.9","ink.7","ink.8"],"window":["ink.2","ink.5","ink.3","ink.4","ink.8","ink.7"],"words":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.9","ink.8"]}},{"id":"D11","project":"ink","date":"05-16","condition":"delivery","kind":"distractor","question":"How long do poster orders take for delivery?","need":["ink.3"],"expected":"5 business days","ranks":{"combined":["ink.3","ink.1","ink.2","ink.9","ink.4","ink.5","ink.7","ink.8"],"cutoff":["ink.3","ink.1","ink.2","ink.9","ink.4","ink.5","ink.7","ink.8"],"linked":["ink.3","ink.9","ink.4","ink.5","ink.7","ink.8"],"rrf":["ink.3","ink.2","ink.1","ink.9","ink.4","ink.5","ink.7","ink.8"],"scoped":["ink.3","ink.9","ink.4","ink.5","ink.7","ink.8"],"semantic":["ink.3","ink.1","ink.2","ink.4","ink.9","ink.5","ink.7","ink.8"],"window":["ink.3","ink.2","ink.9","ink.4","ink.5","ink.7","ink.8"],"words":["ink.3","ink.2","ink.1","ink.9","ink.5","ink.4"]}},{"id":"D12","project":"ink","date":"05-17","condition":"pickup","kind":"exact","question":"How long do poster orders take for pickup?","need":["ink.2"],"expected":"2 business days","ranks":{"combined":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9","ink.8","ink.7"],"cutoff":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9","ink.8","ink.7"],"linked":["ink.2","ink.5","ink.4","ink.9","ink.8","ink.7"],"rrf":["ink.2","ink.3","ink.5","ink.1","ink.4","ink.9","ink.8","ink.7"],"scoped":["ink.2","ink.5","ink.4","ink.9","ink.8","ink.7"],"semantic":["ink.2","ink.3","ink.1","ink.5","ink.4","ink.9","ink.8","ink.7"],"window":["ink.2","ink.3","ink.5","ink.4","ink.9","ink.8","ink.7"],"words":["ink.2","ink.5","ink.3","ink.1","ink.4","ink.9"]}},{"id":"D13","project":"ink","date":"05-20","condition":"","kind":"replaced","question":"Who approves colour proofs before production?","need":["ink.7"],"expected":"Client","ranks":{"combined":["ink.7","ink.5","ink.4","ink.2","ink.1","ink.3","ink.9","ink.8"],"cutoff":["ink.7","ink.5","ink.4","ink.2","ink.1","ink.3","ink.9","ink.8"],"linked":["ink.7","ink.5","ink.4","ink.2","ink.3","ink.9","ink.8"],"rrf":["ink.7","ink.1","ink.4","ink.5","ink.2","ink.3","ink.8","ink.9"],"scoped":["ink.7","ink.5","ink.4","ink.2","ink.3","ink.9","ink.8"],"semantic":["ink.7","ink.1","ink.4","ink.5","ink.2","ink.3","ink.8","ink.9"],"window":["ink.7","ink.5","ink.4","ink.2","ink.3","ink.9","ink.8"],"words":["ink.7"]}},{"id":"D14","project":"ink","date":"05-20","condition":"","kind":"paraphrase","question":"Who has final say over the ink shade?","need":["ink.7"],"expected":"Client","ranks":{"combined":["ink.7","ink.2","ink.1","ink.5","ink.4","ink.3","ink.9","ink.8"],"cutoff":["ink.7","ink.2","ink.1","ink.5","ink.4","ink.3","ink.9","ink.8"],"linked":["ink.7","ink.2","ink.5","ink.4","ink.3","ink.9","ink.8"],"rrf":["ink.7","ink.2","ink.1","ink.5","ink.3","ink.4","ink.8","ink.9"],"scoped":["ink.7","ink.2","ink.5","ink.4","ink.3","ink.9","ink.8"],"semantic":["ink.7","ink.2","ink.1","ink.5","ink.3","ink.4","ink.8","ink.9"],"window":["ink.7","ink.2","ink.5","ink.4","ink.3","ink.9","ink.8"],"words":[]}},{"id":"D15","project":"ink","date":"05-20","condition":"","kind":"exact","question":"How long are uncollected sample packs held?","need":["ink.8"],"expected":"7 calendar days","ranks":{"combined":["ink.8","ink.5","ink.3","ink.2","ink.1","ink.9","ink.4","ink.7"],"cutoff":["ink.8","ink.5","ink.3","ink.2","ink.1","ink.9","ink.4","ink.7"],"linked":["ink.8","ink.5","ink.3","ink.2","ink.9","ink.4","ink.7"],"rrf":["ink.8","ink.5","ink.3","ink.2","ink.1","ink.7","ink.9","ink.4"],"scoped":["ink.8","ink.5","ink.3","ink.2","ink.9","ink.4","ink.7"],"semantic":["ink.8","ink.5","ink.3","ink.2","ink.1","ink.7","ink.9","ink.4"],"window":["ink.8","ink.5","ink.3","ink.2","ink.9","ink.4","ink.7"],"words":["ink.8"]}},{"id":"D16","project":"ink","date":"05-20","condition":"","kind":"absent","question":"What is the poster delivery price?","need":[],"expected":"Unknown","ranks":{"combined":["ink.9","ink.3","ink.4","ink.2","ink.1","ink.5","ink.7","ink.8"],"cutoff":["ink.9","ink.3","ink.4","ink.2","ink.1","ink.5","ink.7","ink.8"],"linked":["ink.9","ink.3","ink.4","ink.2","ink.5","ink.7","ink.8"],"rrf":["ink.9","ink.3","ink.4","ink.1","ink.5","ink.2","ink.7","ink.8"],"scoped":["ink.9","ink.3","ink.4","ink.2","ink.5","ink.7","ink.8"],"semantic":["ink.9","ink.3","ink.1","ink.4","ink.2","ink.5","ink.7","ink.8"],"window":["ink.9","ink.3","ink.4","ink.2","ink.5","ink.7","ink.8"],"words":["ink.9","ink.3","ink.5","ink.4","ink.2","ink.1"]}},{"id":"D17","project":"ink","date":"05-20","condition":"","kind":"absent","question":"What time does the swimming pool close?","need":[],"expected":"Unknown","ranks":{"combined":["ink.1","ink.2","ink.8","ink.3","ink.4","ink.7","ink.5","ink.9"],"cutoff":["ink.1","ink.2","ink.8","ink.3","ink.4","ink.7","ink.5","ink.9"],"linked":["ink.2","ink.8","ink.3","ink.4","ink.7","ink.5","ink.9"],"rrf":["ink.1","ink.2","ink.8","ink.3","ink.4","ink.7","ink.5","ink.9"],"scoped":["ink.2","ink.8","ink.3","ink.4","ink.7","ink.5","ink.9"],"semantic":["ink.1","ink.2","ink.8","ink.3","ink.4","ink.7","ink.5","ink.9"],"window":["ink.2","ink.8","ink.3","ink.4","ink.7","ink.5","ink.9"],"words":[]}},{"id":"D18","project":"quill","date":"04-30","condition":"pickup","kind":"project","question":"How long do poster orders take for pickup?","need":["quill.1"],"expected":"4 business days","ranks":{"combined":["quill.1","quill.7","quill.3","quill.4","quill.6","quill.5"],"cutoff":["quill.1","quill.7","quill.6"],"linked":["quill.1","quill.7","quill.6"],"rrf":["quill.1","quill.3","quill.7","quill.4","quill.6","quill.5"],"scoped":["quill.1","quill.7","quill.6"],"semantic":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"window":["quill.1","quill.7","quill.6"],"words":["quill.1","quill.4","quill.3","quill.6","quill.7"]}},{"id":"D19","project":"quill","date":"05-01","condition":"pickup","kind":"project","question":"How long do poster orders take for pickup?","need":["quill.1"],"expected":"4 business days","ranks":{"combined":["quill.1","quill.7","quill.3","quill.4","quill.6","quill.5"],"cutoff":["quill.1","quill.7","quill.6","quill.5"],"linked":["quill.1","quill.7","quill.6","quill.5"],"rrf":["quill.1","quill.3","quill.7","quill.4","quill.6","quill.5"],"scoped":["quill.1","quill.7","quill.6","quill.5"],"semantic":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"window":["quill.1","quill.7","quill.6","quill.5"],"words":["quill.1","quill.4","quill.3","quill.6","quill.7"]}},{"id":"D20","project":"quill","date":"05-09","condition":"delivery","kind":"boundary","question":"How long do poster orders take for delivery?","need":["quill.1"],"expected":"4 business days","ranks":{"combined":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"cutoff":["quill.1","quill.3","quill.7","quill.6","quill.5"],"linked":["quill.1","quill.3","quill.7","quill.6","quill.5"],"rrf":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"scoped":["quill.1","quill.3","quill.7","quill.6","quill.5"],"semantic":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"window":["quill.1","quill.3","quill.7","quill.6","quill.5"],"words":["quill.1","quill.3","quill.6","quill.7","quill.4"]}},{"id":"D21","project":"quill","date":"05-10","condition":"delivery","kind":"temporary","question":"How long do poster orders take for delivery?","need":["quill.2"],"expected":"8 business days","ranks":{"combined":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"cutoff":["quill.1","quill.3","quill.7","quill.6","quill.5"],"linked":["quill.2","quill.1","quill.3","quill.7","quill.6","quill.5"],"rrf":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"scoped":["quill.1","quill.3","quill.7","quill.6","quill.2","quill.5"],"semantic":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"window":["quill.1","quill.3","quill.7","quill.6","quill.2","quill.5"],"words":["quill.1","quill.3","quill.6","quill.7","quill.4"]}},{"id":"D22","project":"quill","date":"05-12","condition":"pickup","kind":"project","question":"How long do poster orders take for pickup?","need":["quill.1"],"expected":"4 business days","ranks":{"combined":["quill.1","quill.7","quill.3","quill.4","quill.6","quill.5"],"cutoff":["quill.1","quill.7","quill.3","quill.6","quill.5"],"linked":["quill.1","quill.7","quill.3","quill.6","quill.5"],"rrf":["quill.1","quill.3","quill.7","quill.4","quill.6","quill.5"],"scoped":["quill.1","quill.7","quill.3","quill.6","quill.5"],"semantic":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"window":["quill.1","quill.7","quill.3","quill.6","quill.2","quill.5"],"words":["quill.1","quill.4","quill.3","quill.6","quill.7"]}},{"id":"D23","project":"quill","date":"05-12","condition":"","kind":"missing","question":"How long do poster orders take?","need":["quill.1","quill.2"],"expected":"Ask pickup or delivery","ranks":{"combined":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"cutoff":["quill.1","quill.7","quill.3","quill.6","quill.5"],"linked":["quill.2","quill.1","quill.7","quill.3","quill.6","quill.5"],"rrf":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"scoped":["quill.1","quill.7","quill.3","quill.6","quill.2","quill.5"],"semantic":["quill.1","quill.7","quill.6","quill.3","quill.4","quill.5"],"window":["quill.1","quill.7","quill.3","quill.6","quill.2","quill.5"],"words":["quill.1","quill.3","quill.6","quill.7","quill.4"]}},{"id":"D24","project":"quill","date":"05-16","condition":"delivery","kind":"temporary","question":"How long do poster orders take for delivery?","need":["quill.2"],"expected":"8 business days","ranks":{"combined":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"cutoff":["quill.1","quill.3","quill.7","quill.6","quill.5"],"linked":["quill.2","quill.1","quill.3","quill.7","quill.6","quill.5"],"rrf":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"scoped":["quill.1","quill.3","quill.7","quill.6","quill.2","quill.5"],"semantic":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"window":["quill.1","quill.3","quill.7","quill.6","quill.2","quill.5"],"words":["quill.1","quill.3","quill.6","quill.7","quill.4"]}},{"id":"D25","project":"quill","date":"05-17","condition":"delivery","kind":"expired","question":"How long do poster orders take for delivery?","need":["quill.1"],"expected":"4 business days","ranks":{"combined":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"cutoff":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"linked":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"rrf":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"scoped":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"semantic":["quill.1","quill.7","quill.3","quill.6","quill.4","quill.5"],"window":["quill.1","quill.3","quill.7","quill.6","quill.4","quill.5"],"words":["quill.1","quill.3","quill.6","quill.7","quill.4"]}},{"id":"D26","project":"quill","date":"05-20","condition":"","kind":"project","question":"Who approves colour proofs before production?","need":["quill.5"],"expected":"Press operator","ranks":{"combined":["quill.5","quill.6","quill.7","quill.1","quill.3","quill.4"],"cutoff":["quill.5","quill.6","quill.7","quill.1","quill.3","quill.4"],"linked":["quill.5","quill.6","quill.7","quill.1","quill.3","quill.4"],"rrf":["quill.5","quill.7","quill.6","quill.1","quill.3","quill.4"],"scoped":["quill.5","quill.6","quill.7","quill.1","quill.3","quill.4"],"semantic":["quill.5","quill.7","quill.6","quill.1","quill.3","quill.4"],"window":["quill.5","quill.6","quill.7","quill.1","quill.3","quill.4"],"words":["quill.5"]}},{"id":"D27","project":"ferry","date":"06-30","condition":"","kind":"replaced","question":"What is the bicycle crossing fee?","need":["ferry.1"],"expected":"Free","ranks":{"combined":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"cutoff":["ferry.2","ferry.4"],"linked":["ferry.1","ferry.4"],"rrf":["ferry.2","ferry.4","ferry.8","ferry.6","ferry.5","ferry.7"],"scoped":["ferry.1","ferry.4"],"semantic":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"window":["ferry.1","ferry.4"],"words":["ferry.2","ferry.4","ferry.8","ferry.6"]}},{"id":"D28","project":"ferry","date":"07-01","condition":"","kind":"boundary","question":"What is the bicycle crossing fee?","need":["ferry.2"],"expected":"6 euros","ranks":{"combined":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"cutoff":["ferry.2","ferry.4"],"linked":["ferry.2","ferry.4"],"rrf":["ferry.2","ferry.4","ferry.8","ferry.6","ferry.5","ferry.7"],"scoped":["ferry.2","ferry.4"],"semantic":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"window":["ferry.2","ferry.4"],"words":["ferry.2","ferry.4","ferry.8","ferry.6"]}},{"id":"D29","project":"ferry","date":"07-06","condition":"","kind":"temporary","question":"What is the bicycle crossing fee?","need":["ferry.3"],"expected":"1 euro","ranks":{"combined":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"cutoff":["ferry.2","ferry.4"],"linked":["ferry.3","ferry.2","ferry.4"],"rrf":["ferry.2","ferry.4","ferry.8","ferry.6","ferry.5","ferry.7"],"scoped":["ferry.3","ferry.2","ferry.4"],"semantic":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"window":["ferry.2","ferry.3","ferry.4"],"words":["ferry.2","ferry.4","ferry.8","ferry.6"]}},{"id":"D30","project":"ferry","date":"07-07","condition":"","kind":"paraphrase","question":"How much to bring a bike aboard?","need":["ferry.3"],"expected":"1 euro","ranks":{"combined":["ferry.2","ferry.4","ferry.8","ferry.7","ferry.6","ferry.5"],"cutoff":["ferry.2","ferry.4"],"linked":["ferry.3","ferry.2","ferry.4"],"rrf":["ferry.2","ferry.4","ferry.8","ferry.7","ferry.6","ferry.5"],"scoped":["ferry.3","ferry.2","ferry.4"],"semantic":["ferry.2","ferry.4","ferry.8","ferry.7","ferry.6","ferry.5"],"window":["ferry.3","ferry.2","ferry.4"],"words":[]}},{"id":"D31","project":"ferry","date":"07-08","condition":"","kind":"expired","question":"What is the bicycle crossing fee?","need":["ferry.2"],"expected":"6 euros","ranks":{"combined":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"cutoff":["ferry.2","ferry.4"],"linked":["ferry.2","ferry.4"],"rrf":["ferry.2","ferry.4","ferry.8","ferry.6","ferry.5","ferry.7"],"scoped":["ferry.2","ferry.4"],"semantic":["ferry.2","ferry.4","ferry.6","ferry.8","ferry.5","ferry.7"],"window":["ferry.2","ferry.4"],"words":["ferry.2","ferry.4","ferry.8","ferry.6"]}},{"id":"D32","project":"ferry","date":"07-25","condition":"","kind":"paraphrase","question":"Where do the flotation vests go?","need":["ferry.7"],"expected":"Blue locker","ranks":{"combined":["ferry.7","ferry.6","ferry.4","ferry.5","ferry.2","ferry.8"],"cutoff":["ferry.7","ferry.6","ferry.4","ferry.5","ferry.2","ferry.8"],"linked":["ferry.7","ferry.6","ferry.4","ferry.5","ferry.2","ferry.8"],"rrf":["ferry.7","ferry.4","ferry.6","ferry.5","ferry.2","ferry.8"],"scoped":["ferry.7","ferry.6","ferry.4","ferry.5","ferry.2","ferry.8"],"semantic":["ferry.7","ferry.4","ferry.6","ferry.5","ferry.2","ferry.8"],"window":["ferry.7","ferry.6","ferry.4","ferry.5","ferry.2","ferry.8"],"words":[]}},{"id":"D33","project":"ferry","date":"07-25","condition":"","kind":"absent","question":"What is the fee for dogs on the crossing?","need":[],"expected":"Unknown","ranks":{"combined":["ferry.2","ferry.6","ferry.4","ferry.5","ferry.8","ferry.7"],"cutoff":["ferry.2","ferry.6","ferry.4","ferry.5","ferry.8","ferry.7"],"linked":["ferry.2","ferry.6","ferry.4","ferry.5","ferry.8","ferry.7"],"rrf":["ferry.2","ferry.6","ferry.4","ferry.5","ferry.8","ferry.7"],"scoped":["ferry.2","ferry.6","ferry.4","ferry.5","ferry.8","ferry.7"],"semantic":["ferry.2","ferry.6","ferry.4","ferry.5","ferry.8","ferry.7"],"window":["ferry.2","ferry.6","ferry.4","ferry.5","ferry.8","ferry.7"],"words":["ferry.2","ferry.6","ferry.4"]}},{"id":"D34","project":"kiln","date":"07-05","condition":"guest","kind":"scope","question":"How many clay tools may a guest borrow?","need":["kiln.2"],"expected":"2 tools","ranks":{"combined":["kiln.2","kiln.1","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"cutoff":["kiln.2","kiln.1","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"linked":["kiln.2","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"rrf":["kiln.2","kiln.1","kiln.6","kiln.7","kiln.5","kiln.4","kiln.3"],"scoped":["kiln.2","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"semantic":["kiln.2","kiln.1","kiln.6","kiln.7","kiln.5","kiln.4","kiln.3"],"window":["kiln.2","kiln.1","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"words":["kiln.2","kiln.1","kiln.7","kiln.6"]}},{"id":"D35","project":"kiln","date":"07-05","condition":"member","kind":"scope","question":"How many clay tools may a member borrow?","need":["kiln.1"],"expected":"12 tools","ranks":{"combined":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"cutoff":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"linked":["kiln.1","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"rrf":["kiln.1","kiln.2","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"scoped":["kiln.1","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"semantic":["kiln.1","kiln.2","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"window":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"words":["kiln.1","kiln.2","kiln.7","kiln.6"]}},{"id":"D36","project":"kiln","date":"07-05","condition":"","kind":"missing","question":"How many clay tools may I borrow?","need":["kiln.1","kiln.2"],"expected":"Ask member or guest","ranks":{"combined":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"cutoff":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"linked":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"rrf":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"scoped":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"semantic":["kiln.1","kiln.2","kiln.6","kiln.7","kiln.5","kiln.3","kiln.4"],"window":["kiln.1","kiln.2","kiln.7","kiln.6","kiln.5","kiln.3","kiln.4"],"words":["kiln.1","kiln.2","kiln.7","kiln.6"]}},{"id":"D37","project":"kiln","date":"07-05","condition":"","kind":"conflict","question":"When does the evening studio close on Fridays?","need":["kiln.3","kiln.4"],"expected":"Conflict","ranks":{"combined":["kiln.3","kiln.4","kiln.7","kiln.6","kiln.2","kiln.5","kiln.1"],"cutoff":["kiln.3","kiln.4","kiln.7","kiln.6","kiln.2","kiln.5","kiln.1"],"linked":["kiln.3","kiln.4","kiln.7","kiln.6","kiln.2","kiln.5","kiln.1"],"rrf":["kiln.3","kiln.4","kiln.7","kiln.2","kiln.6","kiln.1","kiln.5"],"scoped":["kiln.3","kiln.4","kiln.7","kiln.6","kiln.2","kiln.5","kiln.1"],"semantic":["kiln.3","kiln.4","kiln.7","kiln.2","kiln.6","kiln.1","kiln.5"],"window":["kiln.3","kiln.4","kiln.7","kiln.6","kiln.2","kiln.5","kiln.1"],"words":["kiln.3","kiln.4","kiln.7"]}},{"id":"D38","project":"kiln","date":"07-05","condition":"","kind":"exact","question":"Where do glaze samples belong?","need":["kiln.5"],"expected":"Shelf 4","ranks":{"combined":["kiln.5","kiln.6","kiln.1","kiln.2","kiln.7","kiln.3","kiln.4"],"cutoff":["kiln.5","kiln.6","kiln.1","kiln.2","kiln.7","kiln.3","kiln.4"],"linked":["kiln.5","kiln.6","kiln.1","kiln.2","kiln.7","kiln.3","kiln.4"],"rrf":["kiln.5","kiln.2","kiln.6","kiln.1","kiln.7","kiln.3","kiln.4"],"scoped":["kiln.5","kiln.6","kiln.1","kiln.2","kiln.7","kiln.3","kiln.4"],"semantic":["kiln.5","kiln.2","kiln.6","kiln.1","kiln.7","kiln.3","kiln.4"],"window":["kiln.5","kiln.6","kiln.1","kiln.2","kiln.7","kiln.3","kiln.4"],"words":["kiln.5"]}},{"id":"D39","project":"kiln","date":"07-05","condition":"","kind":"absent","question":"Is a lifeguard on duty?","need":[],"expected":"Unknown","ranks":{"combined":["kiln.6","kiln.2","kiln.7","kiln.1","kiln.5","kiln.3","kiln.4"],"cutoff":["kiln.6","kiln.2","kiln.7","kiln.1","kiln.5","kiln.3","kiln.4"],"linked":["kiln.6","kiln.2","kiln.7","kiln.1","kiln.5","kiln.3","kiln.4"],"rrf":["kiln.6","kiln.2","kiln.7","kiln.1","kiln.5","kiln.4","kiln.3"],"scoped":["kiln.6","kiln.2","kiln.7","kiln.1","kiln.5","kiln.3","kiln.4"],"semantic":["kiln.6","kiln.2","kiln.7","kiln.1","kiln.5","kiln.4","kiln.3"],"window":["kiln.6","kiln.2","kiln.7","kiln.1","kiln.5","kiln.3","kiln.4"],"words":[]}},{"id":"D40","project":"kiln","date":"07-05","condition":"member","kind":"paraphrase","question":"As a subscriber how much gear can I check out?","need":["kiln.1"],"expected":"12 tools","ranks":{"combined":["kiln.1","kiln.2","kiln.7","kiln.5","kiln.6","kiln.3","kiln.4"],"cutoff":["kiln.1","kiln.2","kiln.7","kiln.5","kiln.6","kiln.3","kiln.4"],"linked":["kiln.1","kiln.7","kiln.5","kiln.6","kiln.3","kiln.4"],"rrf":["kiln.1","kiln.2","kiln.7","kiln.5","kiln.6","kiln.3","kiln.4"],"scoped":["kiln.1","kiln.7","kiln.5","kiln.6","kiln.3","kiln.4"],"semantic":["kiln.1","kiln.2","kiln.7","kiln.5","kiln.6","kiln.3","kiln.4"],"window":["kiln.1","kiln.2","kiln.7","kiln.5","kiln.6","kiln.3","kiln.4"],"words":[]}},{"id":"H01","project":"lens","date":"08-17","condition":"field","kind":"exact","question":"How many batteries do field camera rentals include?","need":["lens.1"],"expected":"1 battery","ranks":{"combined":["lens.3","lens.2","lens.1","lens.4","lens.8","lens.9","lens.7","lens.6"],"cutoff":["lens.3","lens.2","lens.1","lens.4"],"linked":["lens.1","lens.4","lens.5"],"rrf":["lens.3","lens.2","lens.1","lens.4","lens.8","lens.9","lens.7","lens.6"],"scoped":["lens.1","lens.4","lens.5"],"semantic":["lens.3","lens.1","lens.2","lens.4","lens.8","lens.9","lens.7","lens.6"],"window":["lens.1","lens.4","lens.5"],"words":["lens.3","lens.2","lens.1","lens.4","lens.8"]}},{"id":"H02","project":"lens","date":"08-31","condition":"studio","kind":"boundary","question":"How many batteries do studio camera rentals include?","need":["lens.1"],"expected":"1 battery","ranks":{"combined":["lens.2","lens.3","lens.1","lens.4","lens.8","lens.9","lens.6","lens.7"],"cutoff":["lens.2","lens.3","lens.1","lens.4"],"linked":["lens.1","lens.4","lens.5"],"rrf":["lens.2","lens.3","lens.1","lens.4","lens.8","lens.9","lens.6","lens.7"],"scoped":["lens.1","lens.4","lens.5"],"semantic":["lens.2","lens.1","lens.3","lens.4","lens.8","lens.9","lens.6","lens.7"],"window":["lens.1","lens.4","lens.5"],"words":["lens.2","lens.3","lens.1","lens.4","lens.8"]}},{"id":"H03","project":"lens","date":"08-31","condition":"","kind":"boundary","question":"How many batteries do camera rentals include?","need":["lens.1"],"expected":"1 battery","ranks":{"combined":["lens.2","lens.3","lens.1","lens.4","lens.8","lens.9","lens.7","lens.6"],"cutoff":["lens.2","lens.3","lens.1","lens.4"],"linked":["lens.1","lens.4","lens.5"],"rrf":["lens.2","lens.1","lens.3","lens.4","lens.8","lens.9","lens.7","lens.6"],"scoped":["lens.1","lens.4","lens.5"],"semantic":["lens.1","lens.2","lens.3","lens.4","lens.8","lens.9","lens.7","lens.6"],"window":["lens.1","lens.4","lens.5"],"words":["lens.2","lens.3","lens.1","lens.4","lens.8"]}},{"id":"H04","project":"lens","date":"09-01","condition":"studio","kind":"boundary","question":"How many batteries do studio camera rentals include?","need":["lens.2"],"expected":"3 batteries","ranks":{"combined":["lens.2","lens.3","lens.1","lens.4","lens.8","lens.9","lens.6","lens.7"],"cutoff":["lens.2","lens.3","lens.1","lens.4"],"linked":["lens.2","lens.4","lens.5"],"rrf":["lens.2","lens.3","lens.1","lens.4","lens.8","lens.9","lens.6","lens.7"],"scoped":["lens.2","lens.4","lens.5"],"semantic":["lens.2","lens.1","lens.3","lens.4","lens.8","lens.9","lens.6","lens.7"],"window":["lens.2","lens.3","lens.4","lens.5"],"words":["lens.2","lens.3","lens.1","lens.4","lens.8"]}},{"id":"H05","project":"lens","date":"09-01","condition":"field","kind":"boundary","question":"How many batteries do field camera rentals include?","need":["lens.3"],"expected":"6 batteries","ranks":{"combined":["lens.3","lens.2","lens.1","lens.4","lens.8","lens.9","lens.7","lens.6"],"cutoff":["lens.3","lens.2","lens.1","lens.4"],"linked":["lens.3","lens.4","lens.5"],"rrf":["lens.3","lens.2","lens.1","lens.4","lens.8","lens.9","lens.7","lens.6"],"scoped":["lens.3","lens.4","lens.5"],"semantic":["lens.3","lens.1","lens.2","lens.4","lens.8","lens.9","lens.7","lens.6"],"window":["lens.3","lens.2","lens.4","lens.5"],"words":["lens.3","lens.2","lens.1","lens.4","lens.8"]}},{"id":"H06","project":"lens","date":"09-01","condition":"","kind":"missing","question":"How many batteries do camera rentals include?","need":["lens.2","lens.3"],"expected":"Ask studio or field","ranks":{"combined":["lens.2","lens.3","lens.1","lens.4","lens.8","lens.9","lens.7","lens.6"],"cutoff":["lens.2","lens.3","lens.1","lens.4"],"linked":["lens.2","lens.3","lens.4","lens.5"],"rrf":["lens.2","lens.1","lens.3","lens.4","lens.8","lens.9","lens.7","lens.6"],"scoped":["lens.2","lens.3","lens.4","lens.5"],"semantic":["lens.1","lens.2","lens.3","lens.4","lens.8","lens.9","lens.7","lens.6"],"window":["lens.2","lens.3","lens.4","lens.5"],"words":["lens.2","lens.3","lens.1","lens.4","lens.8"]}},{"id":"H07","project":"lens","date":"09-28","condition":"field","kind":"paraphrase","question":"How many power packs come with a camera for outdoor use?","need":["lens.3"],"expected":"6 batteries","ranks":{"combined":["lens.3","lens.8","lens.1","lens.4","lens.2","lens.9","lens.7","lens.6"],"cutoff":["lens.3","lens.8","lens.1","lens.4","lens.2","lens.9","lens.7","lens.6"],"linked":["lens.3","lens.8","lens.4","lens.9","lens.7","lens.6"],"rrf":["lens.8","lens.3","lens.4","lens.1","lens.2","lens.9","lens.7","lens.6"],"scoped":["lens.3","lens.8","lens.4","lens.9","lens.7","lens.6"],"semantic":["lens.3","lens.1","lens.8","lens.2","lens.4","lens.9","lens.7","lens.6"],"window":["lens.3","lens.8","lens.4","lens.2","lens.9","lens.7","lens.6"],"words":["lens.8","lens.4","lens.2","lens.3","lens.1"]}},{"id":"H08","project":"lens","date":"09-28","condition":"studio","kind":"distractor","question":"How many batteries are included on my studio camera rental receipt?","need":["lens.2"],"expected":"3 batteries","ranks":{"combined":["lens.2","lens.4","lens.3","lens.1","lens.8","lens.9","lens.7","lens.6"],"cutoff":["lens.2","lens.4","lens.3","lens.1","lens.8","lens.9","lens.7","lens.6"],"linked":["lens.2","lens.4","lens.8","lens.9","lens.7","lens.6"],"rrf":["lens.2","lens.4","lens.3","lens.1","lens.8","lens.9","lens.6","lens.7"],"scoped":["lens.2","lens.4","lens.8","lens.9","lens.7","lens.6"],"semantic":["lens.2","lens.4","lens.3","lens.1","lens.8","lens.9","lens.6","lens.7"],"window":["lens.2","lens.4","lens.3","lens.8","lens.9","lens.7","lens.6"],"words":["lens.2","lens.4","lens.3","lens.1","lens.8"]}},{"id":"H09","project":"lens","date":"09-28","condition":"","kind":"missing","question":"What is the battery allowance for renting a camera?","need":["lens.2","lens.3"],"expected":"Ask studio or field","ranks":{"combined":["lens.3","lens.1","lens.2","lens.4","lens.8","lens.9","lens.6","lens.7"],"cutoff":["lens.3","lens.1","lens.2","lens.4","lens.8","lens.9","lens.6","lens.7"],"linked":["lens.3","lens.2","lens.4","lens.8","lens.9","lens.6","lens.7"],"rrf":["lens.4","lens.1","lens.2","lens.3","lens.8","lens.9","lens.6","lens.7"],"scoped":["lens.3","lens.2","lens.4","lens.8","lens.9","lens.6","lens.7"],"semantic":["lens.1","lens.3","lens.2","lens.4","lens.8","lens.9","lens.6","lens.7"],"window":["lens.3","lens.2","lens.4","lens.8","lens.9","lens.6","lens.7"],"words":["lens.4","lens.2","lens.3","lens.1","lens.8"]}},{"id":"H10","project":"lens","date":"09-28","condition":"","kind":"replaced","question":"What is the deposit for a tripod?","need":["lens.6"],"expected":"80 euros","ranks":{"combined":["lens.6","lens.2","lens.3","lens.9","lens.8","lens.4","lens.1","lens.7"],"cutoff":["lens.6","lens.2","lens.3","lens.9","lens.8","lens.4","lens.1","lens.7"],"linked":["lens.6","lens.2","lens.3","lens.9","lens.8","lens.4","lens.7"],"rrf":["lens.6","lens.2","lens.3","lens.9","lens.4","lens.8","lens.1","lens.7"],"scoped":["lens.6","lens.2","lens.3","lens.9","lens.8","lens.4","lens.7"],"semantic":["lens.6","lens.2","lens.3","lens.9","lens.4","lens.8","lens.1","lens.7"],"window":["lens.6","lens.2","lens.3","lens.9","lens.8","lens.4","lens.7"],"words":["lens.6"]}},{"id":"H11","project":"lens","date":"09-28","condition":"","kind":"paraphrase","question":"How much security money do I leave for a three-legged stand?","need":["lens.6"],"expected":"80 euros","ranks":{"combined":["lens.6","lens.3","lens.8","lens.7","lens.4","lens.2","lens.1","lens.9"],"cutoff":["lens.6","lens.3","lens.8","lens.7","lens.4","lens.2","lens.1","lens.9"],"linked":["lens.6","lens.3","lens.8","lens.7","lens.4","lens.2","lens.9"],"rrf":["lens.6","lens.3","lens.2","lens.7","lens.4","lens.8","lens.1","lens.9"],"scoped":["lens.6","lens.3","lens.8","lens.7","lens.4","lens.2","lens.9"],"semantic":["lens.6","lens.3","lens.2","lens.7","lens.4","lens.8","lens.1","lens.9"],"window":["lens.6","lens.3","lens.8","lens.7","lens.4","lens.2","lens.9"],"words":[]}},{"id":"H12","project":"lens","date":"09-28","condition":"","kind":"paraphrase","question":"Where should I drop off the gear?","need":["lens.7"],"expected":"West counter","ranks":{"combined":["lens.7","lens.8","lens.4","lens.6","lens.1","lens.2","lens.3","lens.9"],"cutoff":["lens.7","lens.8","lens.4","lens.6","lens.1","lens.2","lens.3","lens.9"],"linked":["lens.7","lens.8","lens.4","lens.6","lens.2","lens.3","lens.9"],"rrf":["lens.7","lens.8","lens.4","lens.6","lens.1","lens.3","lens.2","lens.9"],"scoped":["lens.7","lens.8","lens.4","lens.6","lens.2","lens.3","lens.9"],"semantic":["lens.7","lens.8","lens.4","lens.6","lens.1","lens.3","lens.2","lens.9"],"window":["lens.7","lens.8","lens.4","lens.6","lens.2","lens.3","lens.9"],"words":[]}},{"id":"H13","project":"lens","date":"09-28","condition":"","kind":"absent","question":"What is the studio camera rental price?","need":[],"expected":"Unknown","ranks":{"combined":["lens.2","lens.1","lens.4","lens.3","lens.9","lens.8","lens.6","lens.7"],"cutoff":["lens.2","lens.1","lens.4","lens.3","lens.9","lens.8","lens.6","lens.7"],"linked":["lens.2","lens.4","lens.3","lens.9","lens.8","lens.6","lens.7"],"rrf":["lens.2","lens.4","lens.1","lens.3","lens.8","lens.9","lens.6","lens.7"],"scoped":["lens.2","lens.4","lens.3","lens.9","lens.8","lens.6","lens.7"],"semantic":["lens.2","lens.1","lens.3","lens.4","lens.9","lens.8","lens.6","lens.7"],"window":["lens.2","lens.4","lens.3","lens.9","lens.8","lens.6","lens.7"],"words":["lens.2","lens.4","lens.3","lens.1","lens.8"]}},{"id":"H14","project":"lens","date":"09-28","condition":"","kind":"absent","question":"Which petrol station sells diesel?","need":[],"expected":"Unknown","ranks":{"combined":["lens.7","lens.2","lens.4","lens.8","lens.6","lens.9","lens.1","lens.3"],"cutoff":["lens.7","lens.2","lens.4","lens.8","lens.6","lens.9","lens.1","lens.3"],"linked":["lens.7","lens.2","lens.4","lens.8","lens.6","lens.9","lens.3"],"rrf":["lens.7","lens.2","lens.4","lens.8","lens.6","lens.9","lens.1","lens.3"],"scoped":["lens.7","lens.2","lens.4","lens.8","lens.6","lens.9","lens.3"],"semantic":["lens.7","lens.2","lens.4","lens.8","lens.6","lens.9","lens.1","lens.3"],"window":["lens.7","lens.2","lens.4","lens.8","lens.6","lens.9","lens.3"],"words":[]}},{"id":"H15","project":"grove","date":"05-31","condition":"","kind":"replaced","question":"How many apples fit in a fruit crate?","need":["grove.1"],"expected":"20 apples","ranks":{"combined":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"cutoff":["grove.2"],"linked":["grove.1"],"rrf":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"scoped":["grove.1"],"semantic":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"window":["grove.1"],"words":["grove.4","grove.2","grove.6","grove.8","grove.7"]}},{"id":"H16","project":"grove","date":"06-01","condition":"","kind":"boundary","question":"How many apples fit in a fruit crate?","need":["grove.2"],"expected":"16 apples","ranks":{"combined":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"cutoff":["grove.2"],"linked":["grove.2"],"rrf":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"scoped":["grove.2"],"semantic":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"window":["grove.2"],"words":["grove.4","grove.2","grove.6","grove.8","grove.7"]}},{"id":"H17","project":"grove","date":"06-18","condition":"","kind":"exact","question":"How many apples fit in a fruit crate?","need":["grove.2"],"expected":"16 apples","ranks":{"combined":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"cutoff":["grove.2"],"linked":["grove.2"],"rrf":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"scoped":["grove.2"],"semantic":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"window":["grove.2"],"words":["grove.4","grove.2","grove.6","grove.8","grove.7"]}},{"id":"H18","project":"grove","date":"06-19","condition":"","kind":"temporary","question":"How many apples fit in a fruit crate?","need":["grove.3"],"expected":"10 apples","ranks":{"combined":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"cutoff":["grove.2"],"linked":["grove.3","grove.2"],"rrf":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"scoped":["grove.3","grove.2"],"semantic":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"window":["grove.2","grove.3"],"words":["grove.4","grove.2","grove.6","grove.8","grove.7"]}},{"id":"H19","project":"grove","date":"06-22","condition":"","kind":"paraphrase","question":"How many pieces of fruit go in each box for the festival?","need":["grove.3"],"expected":"10 apples","ranks":{"combined":["grove.6","grove.2","grove.4","grove.8","grove.5","grove.7"],"cutoff":["grove.2","grove.4","grove.5"],"linked":["grove.3","grove.2","grove.4","grove.5"],"rrf":["grove.2","grove.6","grove.4","grove.8","grove.5","grove.7"],"scoped":["grove.3","grove.2","grove.4","grove.5"],"semantic":["grove.2","grove.8","grove.4","grove.6","grove.5","grove.7"],"window":["grove.3","grove.2","grove.4","grove.5"],"words":["grove.6","grove.4","grove.2"]}},{"id":"H20","project":"grove","date":"06-23","condition":"","kind":"temporary","question":"How many apples fit in a fruit crate?","need":["grove.3"],"expected":"10 apples","ranks":{"combined":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"cutoff":["grove.2","grove.4","grove.5"],"linked":["grove.3","grove.2","grove.4","grove.5"],"rrf":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"scoped":["grove.3","grove.2","grove.4","grove.5"],"semantic":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"window":["grove.2","grove.4","grove.3","grove.5"],"words":["grove.4","grove.2","grove.6","grove.8","grove.7"]}},{"id":"H21","project":"grove","date":"06-24","condition":"","kind":"expired","question":"How many apples fit in a fruit crate?","need":["grove.2"],"expected":"16 apples","ranks":{"combined":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"cutoff":["grove.2","grove.4","grove.5"],"linked":["grove.2","grove.4","grove.5"],"rrf":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"scoped":["grove.2","grove.4","grove.5"],"semantic":["grove.2","grove.4","grove.6","grove.7","grove.8","grove.5"],"window":["grove.2","grove.4","grove.5"],"words":["grove.4","grove.2","grove.6","grove.8","grove.7"]}},{"id":"H22","project":"grove","date":"07-14","condition":"","kind":"distractor","question":"How many apples belong in a fruit crate with a variety label?","need":["grove.2"],"expected":"16 apples","ranks":{"combined":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"cutoff":["grove.4","grove.2","grove.6","grove.5"],"linked":["grove.4","grove.2","grove.6","grove.5"],"rrf":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"scoped":["grove.4","grove.2","grove.6","grove.5"],"semantic":["grove.4","grove.2","grove.6","grove.8","grove.7","grove.5"],"window":["grove.4","grove.2","grove.6","grove.5"],"words":["grove.4","grove.2","grove.6","grove.8","grove.7"]}},{"id":"H23","project":"grove","date":"08-07","condition":"","kind":"paraphrase","question":"When can I enter the orchard?","need":["grove.5"],"expected":"Sunrise","ranks":{"combined":["grove.5","grove.2","grove.8","grove.4","grove.6","grove.7"],"cutoff":["grove.5","grove.2","grove.8","grove.4","grove.6","grove.7"],"linked":["grove.5","grove.2","grove.8","grove.4","grove.6","grove.7"],"rrf":["grove.5","grove.2","grove.8","grove.4","grove.6","grove.7"],"scoped":["grove.5","grove.2","grove.8","grove.4","grove.6","grove.7"],"semantic":["grove.5","grove.2","grove.8","grove.4","grove.6","grove.7"],"window":["grove.5","grove.2","grove.8","grove.4","grove.6","grove.7"],"words":["grove.5"]}},{"id":"H24","project":"grove","date":"08-07","condition":"","kind":"absent","question":"How much are apple picking tickets?","need":[],"expected":"Unknown","ranks":{"combined":["grove.8","grove.2","grove.7","grove.4","grove.5","grove.6"],"cutoff":["grove.8","grove.2","grove.7","grove.4","grove.5","grove.6"],"linked":["grove.8","grove.2","grove.7","grove.4","grove.5","grove.6"],"rrf":["grove.8","grove.7","grove.4","grove.2","grove.5","grove.6"],"scoped":["grove.8","grove.2","grove.7","grove.4","grove.5","grove.6"],"semantic":["grove.8","grove.2","grove.4","grove.7","grove.5","grove.6"],"window":["grove.8","grove.2","grove.7","grove.4","grove.5","grove.6"],"words":["grove.8","grove.7","grove.4","grove.2"]}},{"id":"H25","project":"dome","date":"06-12","condition":"school","kind":"scope","question":"How many visitors can the telescope room hold for school visits?","need":["dome.1"],"expected":"16 visitors","ranks":{"combined":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"cutoff":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"linked":["dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"rrf":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"scoped":["dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"semantic":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"window":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"words":["dome.1","dome.2","dome.7","dome.6"]}},{"id":"H26","project":"dome","date":"06-12","condition":"public","kind":"scope","question":"How many visitors can the telescope room hold for public visits?","need":["dome.2"],"expected":"12 visitors","ranks":{"combined":["dome.2","dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"cutoff":["dome.2","dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"linked":["dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"rrf":["dome.2","dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"scoped":["dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"semantic":["dome.2","dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"window":["dome.2","dome.1","dome.7","dome.6","dome.3","dome.4","dome.5"],"words":["dome.2","dome.1","dome.7","dome.6"]}},{"id":"H27","project":"dome","date":"06-12","condition":"","kind":"missing","question":"How many visitors can the telescope room hold?","need":["dome.1","dome.2"],"expected":"Ask school or public","ranks":{"combined":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"cutoff":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"linked":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"rrf":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"scoped":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"semantic":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"window":["dome.1","dome.2","dome.7","dome.6","dome.3","dome.4","dome.5"],"words":["dome.1","dome.2","dome.7","dome.6"]}},{"id":"H28","project":"dome","date":"06-12","condition":"","kind":"missing","question":"What is the capacity of the telescope room?","need":["dome.1","dome.2"],"expected":"Ask school or public","ranks":{"combined":["dome.7","dome.1","dome.2","dome.6","dome.3","dome.4","dome.5"],"cutoff":["dome.7","dome.1","dome.2","dome.6","dome.3","dome.4","dome.5"],"linked":["dome.7","dome.1","dome.2","dome.6","dome.3","dome.4","dome.5"],"rrf":["dome.7","dome.1","dome.2","dome.6","dome.3","dome.4","dome.5"],"scoped":["dome.7","dome.1","dome.2","dome.6","dome.3","dome.4","dome.5"],"semantic":["dome.1","dome.7","dome.2","dome.6","dome.3","dome.4","dome.5"],"window":["dome.7","dome.1","dome.2","dome.6","dome.3","dome.4","dome.5"],"words":["dome.7","dome.1","dome.2","dome.6"]}},{"id":"H29","project":"dome","date":"06-12","condition":"","kind":"conflict","question":"When does the planetarium open on Saturdays?","need":["dome.3","dome.4"],"expected":"Conflict","ranks":{"combined":["dome.3","dome.4","dome.1","dome.2","dome.7","dome.6","dome.5"],"cutoff":["dome.3","dome.4","dome.1","dome.2","dome.7","dome.6","dome.5"],"linked":["dome.3","dome.4","dome.1","dome.2","dome.7","dome.6","dome.5"],"rrf":["dome.3","dome.4","dome.1","dome.2","dome.7","dome.6","dome.5"],"scoped":["dome.3","dome.4","dome.1","dome.2","dome.7","dome.6","dome.5"],"semantic":["dome.4","dome.3","dome.1","dome.2","dome.7","dome.6","dome.5"],"window":["dome.3","dome.4","dome.1","dome.2","dome.7","dome.6","dome.5"],"words":["dome.3","dome.4"]}},{"id":"H30","project":"dome","date":"06-12","condition":"","kind":"project","question":"Where do I collect admission wristbands?","need":["dome.5"],"expected":"South gate","ranks":{"combined":["dome.5","dome.7","dome.1","dome.3","dome.4","dome.2","dome.6"],"cutoff":["dome.5","dome.7","dome.1","dome.3","dome.4","dome.2","dome.6"],"linked":["dome.5","dome.7","dome.1","dome.3","dome.4","dome.2","dome.6"],"rrf":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"scoped":["dome.5","dome.7","dome.1","dome.3","dome.4","dome.2","dome.6"],"semantic":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"window":["dome.5","dome.7","dome.1","dome.3","dome.4","dome.2","dome.6"],"words":["dome.5"]}},{"id":"H31","project":"dome","date":"06-12","condition":"","kind":"paraphrase","question":"Where do we pick up our entry bracelets?","need":["dome.5"],"expected":"South gate","ranks":{"combined":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"cutoff":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"linked":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"rrf":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"scoped":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"semantic":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"window":["dome.5","dome.7","dome.1","dome.2","dome.3","dome.4","dome.6"],"words":[]}},{"id":"H32","project":"dome","date":"06-12","condition":"","kind":"absent","question":"What is the school visit admission fee?","need":[],"expected":"Unknown","ranks":{"combined":["dome.1","dome.5","dome.2","dome.7","dome.3","dome.4","dome.6"],"cutoff":["dome.1","dome.5","dome.2","dome.7","dome.3","dome.4","dome.6"],"linked":["dome.1","dome.5","dome.2","dome.7","dome.3","dome.4","dome.6"],"rrf":["dome.1","dome.5","dome.2","dome.7","dome.3","dome.4","dome.6"],"scoped":["dome.1","dome.5","dome.2","dome.7","dome.3","dome.4","dome.6"],"semantic":["dome.1","dome.2","dome.7","dome.5","dome.3","dome.4","dome.6"],"window":["dome.1","dome.5","dome.2","dome.7","dome.3","dome.4","dome.6"],"words":["dome.1","dome.5","dome.7","dome.2"]}},{"id":"H33","project":"ridge","date":"06-12","condition":"","kind":"project","question":"Where do I collect admission wristbands?","need":["ridge.2"],"expected":"Ticket office","ranks":{"combined":["ridge.2","ridge.5","ridge.3","ridge.6","ridge.4","ridge.1","ridge.8"],"cutoff":["ridge.2","ridge.5","ridge.3","ridge.6","ridge.4","ridge.1","ridge.8"],"linked":["ridge.2","ridge.5","ridge.3","ridge.6","ridge.4","ridge.1","ridge.8"],"rrf":["ridge.2","ridge.3","ridge.5","ridge.1","ridge.4","ridge.6","ridge.8"],"scoped":["ridge.2","ridge.5","ridge.3","ridge.6","ridge.4","ridge.1","ridge.8"],"semantic":["ridge.2","ridge.3","ridge.5","ridge.1","ridge.4","ridge.6","ridge.8"],"window":["ridge.2","ridge.5","ridge.3","ridge.6","ridge.4","ridge.1","ridge.8"],"words":["ridge.2"]}},{"id":"H34","project":"ridge","date":"06-12","condition":"","kind":"project","question":"How many visitors can the telescope room hold?","need":["ridge.1"],"expected":"8 visitors","ranks":{"combined":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"cutoff":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"linked":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"rrf":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"scoped":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"semantic":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"window":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"words":["ridge.1","ridge.4","ridge.8"]}},{"id":"H35","project":"ridge","date":"05-01","condition":"school","kind":"boundary","question":"How many visitors can the telescope room hold for school visits?","need":["ridge.1"],"expected":"8 visitors","ranks":{"combined":["ridge.1","ridge.4","ridge.8","ridge.5","ridge.3","ridge.6","ridge.2"],"cutoff":["ridge.1","ridge.3","ridge.2"],"linked":["ridge.1","ridge.3","ridge.2"],"rrf":["ridge.1","ridge.4","ridge.5","ridge.8","ridge.3","ridge.6","ridge.2"],"scoped":["ridge.1","ridge.3","ridge.2"],"semantic":["ridge.1","ridge.4","ridge.8","ridge.5","ridge.3","ridge.6","ridge.2"],"window":["ridge.1","ridge.3","ridge.2"],"words":["ridge.1","ridge.4","ridge.5","ridge.8"]}},{"id":"H36","project":"ridge","date":"05-02","condition":"","kind":"temporary","question":"How many visitors can the telescope room hold?","need":["ridge.7"],"expected":"5 visitors","ranks":{"combined":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"cutoff":["ridge.1","ridge.3","ridge.2"],"linked":["ridge.7","ridge.1","ridge.3","ridge.2"],"rrf":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"scoped":["ridge.7","ridge.1","ridge.3","ridge.2"],"semantic":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"window":["ridge.1","ridge.7","ridge.3","ridge.2"],"words":["ridge.1","ridge.4","ridge.8"]}},{"id":"H37","project":"ridge","date":"05-05","condition":"","kind":"temporary","question":"How many visitors can the telescope room hold?","need":["ridge.7"],"expected":"5 visitors","ranks":{"combined":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"cutoff":["ridge.1","ridge.3","ridge.2"],"linked":["ridge.7","ridge.1","ridge.3","ridge.2"],"rrf":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"scoped":["ridge.7","ridge.1","ridge.3","ridge.2"],"semantic":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"window":["ridge.1","ridge.7","ridge.3","ridge.2"],"words":["ridge.1","ridge.4","ridge.8"]}},{"id":"H38","project":"ridge","date":"05-06","condition":"","kind":"expired","question":"How many visitors can the telescope room hold?","need":["ridge.1"],"expected":"8 visitors","ranks":{"combined":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"cutoff":["ridge.1","ridge.3","ridge.2"],"linked":["ridge.1","ridge.3","ridge.2"],"rrf":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"scoped":["ridge.1","ridge.3","ridge.2"],"semantic":["ridge.1","ridge.4","ridge.8","ridge.3","ridge.5","ridge.6","ridge.2"],"window":["ridge.1","ridge.3","ridge.2"],"words":["ridge.1","ridge.4","ridge.8"]}},{"id":"H39","project":"ridge","date":"06-12","condition":"","kind":"paraphrase","question":"Can I borrow a torch after sunset?","need":["ridge.3"],"expected":"Red flashlight","ranks":{"combined":["ridge.3","ridge.4","ridge.8","ridge.1","ridge.6","ridge.5","ridge.2"],"cutoff":["ridge.3","ridge.4","ridge.8","ridge.1","ridge.6","ridge.5","ridge.2"],"linked":["ridge.3","ridge.4","ridge.8","ridge.1","ridge.6","ridge.5","ridge.2"],"rrf":["ridge.3","ridge.4","ridge.8","ridge.1","ridge.6","ridge.5","ridge.2"],"scoped":["ridge.3","ridge.4","ridge.8","ridge.1","ridge.6","ridge.5","ridge.2"],"semantic":["ridge.3","ridge.4","ridge.8","ridge.1","ridge.6","ridge.5","ridge.2"],"window":["ridge.3","ridge.4","ridge.8","ridge.1","ridge.6","ridge.5","ridge.2"],"words":["ridge.3"]}},{"id":"H40","project":"ridge","date":"06-12","condition":"","kind":"absent","question":"Is overnight parking allowed?","need":[],"expected":"Unknown","ranks":{"combined":["ridge.3","ridge.4","ridge.6","ridge.8","ridge.5","ridge.1","ridge.2"],"cutoff":["ridge.3","ridge.4","ridge.6","ridge.8","ridge.5","ridge.1","ridge.2"],"linked":["ridge.3","ridge.4","ridge.6","ridge.8","ridge.5","ridge.1","ridge.2"],"rrf":["ridge.3","ridge.4","ridge.6","ridge.5","ridge.8","ridge.1","ridge.2"],"scoped":["ridge.3","ridge.4","ridge.6","ridge.8","ridge.5","ridge.1","ridge.2"],"semantic":["ridge.3","ridge.4","ridge.6","ridge.5","ridge.8","ridge.1","ridge.2"],"window":["ridge.3","ridge.4","ridge.6","ridge.8","ridge.5","ridge.1","ridge.2"],"words":[]}}]}</script>
+<script>'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const text = (id, value) => { $(id).textContent = value; };
+  const node = (tag, value, cls = '') => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    return el;
+  };
+  const projects = {ink:'Ink Press', quill:'Quill Press', ferry:'Harbour Ferry', kiln:'Clay Studio',
+    lens:'Camera Rentals', grove:'Orchard', dome:'City Observatory', ridge:'Ridge Observatory'};
+  const methods = {words:'Words only',semantic:'Embedding only',combined:'Current search',cutoff:'Source date cutoff',
+    rrf:'Reciprocal rank fusion',window:'Validity dates',scoped:'Dates and conditions, boost exceptions',linked:'Dates, conditions and exception links'};
+  const mmdd = i => new Date(Date.UTC(2026,3,1+i)).toISOString().slice(5,10);
+  function dateLabel(date,month='short') {
+    return new Date('2026-'+date+'T00:00:00Z').toLocaleDateString('en-US',{month,day:'numeric',timeZone:'UTC'});
+  }
+  const fraction = pair => pair[0]+' / '+pair[1];
+  const percent = pair => (100*pair[0]/pair[1]).toFixed(1)+'%';
+  const firstHit = (r,m) => r.need.length===1 && r.ranks[m][0]===r.need[0];
+  const status = r => {
+    if (!r.need.length) return 'Unsupported';
+    if (r.need.length>1) return r.kind==='missing'?'Clarification':'Conflict';
+    if (!firstHit(r,'linked')) return firstHit(r,'combined')?'Lost first place':'Still missed';
+    return firstHit(r,'combined')?'Both first':'Moved to first';
+  };
+  const idOf = k => 'ADR-'+k.split('.')[1];
+  const showRank = (arr,k) => arr.includes(k) ? '#'+(arr.indexOf(k)+1) : 'Out';
+  const inHistory=(r,key,m='combined')=>data.history[r.id][m]?.includes(key);
+  const position=(r,m,key)=>inHistory(r,key,m)?'History':showRank(r.ranks[m],key);
+  const historyOnly=r=>r.need.length===1 && inHistory(r,r.need[0]);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let data, rows, current, playing=false, timer, phase=0;
+  function validate() {
+    const ids=new Set();
+    if(data.cases.length!==80) throw Error('Missing cases');
+    for(const r of data.cases){
+      if(ids.has(r.id) || !projects[r.project]) throw Error('Bad case');
+      ids.add(r.id);
+      for(const m of Object.keys(methods)){
+        const ranking=r.ranks[m];
+        if(['combined','words','cutoff'].includes(m)){
+          const old=data.history[r.id][m];
+          if(!Array.isArray(old) || old.length>2 || old.some(k=>data.docs[k]?.project!==r.project || ranking.includes(k))) throw Error('Bad history');
+        }
+        if(!Array.isArray(ranking) || new Set(ranking).size!==ranking.length) throw Error('Bad rank');
+        for(const key of [...ranking,...r.need]) {
+          const record=data.docs[key];
+          if(!record || record.project!==r.project || !record.text || record.project+'.'+record.id!==key) throw Error('Bad source');
+        }
+      }
+    }
+    for(const [id,trial] of Object.entries(data.stress)){
+      const r=data.cases.find(x=>x.id===id);
+      if(!r || r.need.length!==1 || !trial.other || trial.other===r.condition) throw Error('Bad condition');
+      for(const list of [trial.blank,trial.flipped]){
+        if(!list.length || !list.every(k=>data.docs[k]?.project===r.project)) throw Error('Bad follow-up');
+      }
+    }
+    for(const group of ['D','H']){
+      const cases=data.cases.filter(r=>r.id[0]===group);
+      if(cases.length!==40) throw Error('Bad split');
+      const singles=cases.filter(r=>r.need.length===1);
+      for(const m of Object.keys(methods)){
+        for(const [metric,k] of [['first',1],['top3',3]]) {
+          const hits=singles.filter(r=>r.ranks[m].slice(0,k).includes(r.need[0]));
+          const pair=data.sets[group][m][metric];
+          if(pair[0]!==hits.length||pair[1]!==singles.length) throw Error('Score mismatch');
+        }
+      }
+    }
+  }
+  function sentence(k,parent,bad=false) {
+    const s=data.docs[k].text;
+    const match=s.match(/^(In April|From May 10 through May 16|From May 1\b|From April 1|Starting September 1|Through May 31|Starting June 1|For the festival from June 19 through June 23)|during repairs from May 2 through May 5|during the harbour fair on July 6 and 7|label listing the apple variety|sixteen apples|through August 31|two clay tools|twelve clay tools|sixteen visitors|twelve visitors|pickup orders|poster delivery labels/i);
+    if(!match){parent.textContent=s;return;}
+    parent.append(s.slice(0,match.index),node('mark',match[0],bad?'bad':''),s.slice(match.index+match[0].length));
+  }
+  // This small simulator interprets the fictional shop schedule. It never ranks sources.
+  function simulate() {
+    const day=Number($('day').value), date=mmdd(day), ink=$('shop').value==='ink';
+    const method=document.querySelector('input[name=method]:checked').value;
+    const split=ink ? day>=30 : day>=39 && day<=45;
+    const pickup=ink?(split?2:5):4, delivery=ink?5:(split?8:4);
+    const needMethod=split && !method;
+    const a=ink?(split?'ink.2':'ink.1'):'quill.1';
+    const b=ink?(split?'ink.3':'ink.1'):(split?'quill.2':'quill.1');
+    const used=needMethod?[a,b]:[method==='delivery'?b:a];
+    const track=$('track');
+    track.dataset.mode=method;
+    track.classList.toggle('is-quill',!ink);
+    track.style.setProperty('--x',100*day/60+'%');
+    $('fork').style.display=ink?'':'none';
+    $('closure').style.display=ink?'none':'';
+    const y=split && (ink?method==='pickup':method==='delivery') ? 59 : 108;
+    track.style.setProperty('--y',100*y/180+'%');
+    track.querySelector('.intersect').hidden=needMethod;
+    const x=1000*day/60;
+    $('cursor').setAttribute('d','M0 147H'+x+'V32');
+    text('pin',dateLabel(date));
+    text('turn',ink?'May 1 · Change':'May 10 to 16');
+    $('turn').hidden=false;
+    const pin=$('pin').getBoundingClientRect(),change=$('turn').getBoundingClientRect();
+    $('turn').hidden=pin.right+8>change.left && pin.left-8<change.right;
+    text('r1',ink?'All · 5 days':'Standard · 4 days');
+    text('r2',ink?'Pickup · 2 days':'Delivery · 8 days');
+    text('r3',ink?'Delivery · 5 days':'Pickup · 4 days');
+    track.classList.toggle('asking',needMethod);
+    const matching=rows.find(r=>r.project===$('shop').value && r.condition===method && r.date===date && r.kind!=='absent' && r.need.length===used.length && r.need.every(k=>used.includes(k)));
+    $('match').hidden=!matching;
+    if(matching){
+      text('match','View run '+matching.id+' ↓');
+      $('match').onclick=()=>selectCase(matching.id,true);
+    }
+    text('dateText',dateLabel(date,'long')+', 2026');
+    $('day').setAttribute('aria-valuetext',$('dateText').textContent);
+    $('prevDay').disabled=day===0; $('nextDay').disabled=day===60;
+    const jumps=ink?[29,30,41]:[38,39,46];
+    ['before','boundary','after'].forEach((id,i)=>{
+      text(id,dateLabel(mmdd(jumps[i])));
+      $(id).setAttribute('aria-pressed',String(jumps[i]===day));
+      $(id).onclick=()=>setDay(jumps[i]);
+    });
+    text('applies',$('dateText').textContent+'. '+(needMethod?'Ask before answering. ':''));
+    if(needMethod) text('answer','Pickup or delivery?');
+    else $('answer').replaceChildren(node('b',method==='delivery'?delivery:pickup),' business days');
+    $('quote').replaceChildren();
+    for(const k of used){
+      const part=node('div'),p=node('p');
+      sentence(k,p);
+      part.append(node('div',projects[data.docs[k].project]+' · '+idOf(k),'minor'),p);
+      $('quote').append(part);
+    }
+    let hint='The bridge closure affects delivery from May 10 through May 16.';
+    if(ink)hint=split?'Only pickup changed on May 1. Try choosing Unspecified.':
+      method?'Try May 1, then choose Unspecified.':'Try May 1 to see why the method matters.';
+    if(needMethod)hint='Ask the customer before you promise a date.';
+    text('note',hint);
+  }
+  function setDay(n){$('day').value=String(n);simulate();}
+  function bindShop(){
+    $('day').oninput=simulate;
+    $('prevDay').onclick=()=>setDay(Number($('day').value)-1);
+    $('nextDay').onclick=()=>setDay(Number($('day').value)+1);
+    $('shop').onchange=simulate;
+    document.querySelectorAll('input[name=method]').forEach(i=>i.onchange=simulate);
+    $('reset').onclick=()=>{
+      $('shop').value='ink';
+      document.querySelector('input[value=pickup]').checked=true;
+      setDay(9);
+    };
+    window.addEventListener('resize',simulate);
+    simulate();
+  }
+  function narrative(r){
+    const a=r.ranks.combined;
+    if(r.id==='D01')return ['Why two days came up first','The pickup rule matched the question. It was logged April 17 and took effect May 1, after the April 10 order.'];
+    if(r.id==='D02')return ['The number was right for the wrong reason','Both rules say five days. The first result starts in May. Only the April rule supports this order.'];
+    if(r.id==='H22')return ['The label beat the apple count','Both searches put a labelling rule first. It shares the words “fruit crate” and “variety label” with the question. The quantity is in the second result.'];
+    if(r.id==='D07')return ['The receipt beat the pickup time','The search matched the collection desk. The dates still leave the receipt rule eligible. The pickup time comes second.'];
+    if(!r.need.length)return ['No source supports an answer','A nearby topic can rank first even when the records say nothing about the question. An agent should explain what is missing.'];
+    if(r.kind==='missing')return ['One detail changes the answer','The user left out a condition. Check whether the first three results include both rules. The agent still has to ask the question.'];
+    if(r.kind==='conflict')return ['Two records disagree','Both records carry the same date. A higher rank cannot resolve this conflict. An agent should flag it for review.'];
+    if(!firstHit(r,'linked'))return ['The first match is still wrong','Compare the first source with the expected sentence below. The extra fields did not resolve the wording.'];
+    if(firstHit(r,'combined'))return ['Both searches found the rule','The current search already has the correct source first. The prototype keeps it there.'];
+    const rule=data.validity[r.need[0]],prior=data.docs[a[0]];
+    if(rule?.through && data.links.some(link=>link.exception===r.need[0]))return ['A temporary exception applies','The exception applied on '+dateLabel(r.date)+' but had expired by the time of the test. Its link puts it ahead of the general rule.'];
+    if(prior && (data.validity[a[0]]?.from||prior.logged)>r.date)return ['The first rule starts later','The first result describes a later rule. The prototype checks the effective date before ranking it for this request.'];
+    if(prior && data.validity[a[0]]?.condition && data.validity[a[0]].condition!=='*' && r.condition!==data.validity[a[0]].condition)return ['The condition changes the result','The first result is for a different condition. The prototype received the selected condition separately.'];
+    return ['The earlier rule still mattered','The prototype checked when the rule applied. Current search uses today’s status, so a historical rule can drop out of its current results.'];
+  }
+  function renderRanks(r,step){
+    const area=$('ranks');area.replaceChildren();
+    for(const [m,title] of [['combined','Current search'],['linked','With dates and scope']]){
+      const a=r.ranks[m], k=a[0], waiting=m==='linked' && step<2;
+      const card=node('article',undefined,'rank');
+      if(playing&&!waiting)card.classList.add('arrive');
+      card.dataset.waiting=String(waiting);
+      const header=node('div',undefined,'row'), p=node('p');
+      const hit=r.need.includes(k);
+      header.append(node('b',title),node('span',waiting?'Checking…':k?'#1 · '+idOf(k):'No match','label '+(hit?'a':'warn')));
+      let reason;
+      if(waiting){
+        p.textContent=step===0?'Start with the original top result.':'Check the date, condition and exception links.';
+        reason=step===0?'Step 1 of 3':'Step 2 of 3';
+      }else{
+        if(k)sentence(k,p,!hit);else p.textContent='No current source returned.';
+        if(!r.need.length)reason=k?'Related text only':'No result';
+        else if(r.need.length>1)reason=r.need.every(key=>a.slice(0,3).includes(key))?'Both rules in the top three':'A rule is missing from the top three';
+        else if(hit)reason=m==='linked'&&!firstHit(r,'combined')?(r.ranks.combined.includes(k)?'Moved from '+showRank(r.ranks.combined,k)+' to #1':inHistory(r,k)?'Moved from history to #1':'Entered the current results at #1'):'Correct source first';
+        else reason=(r.id==='D01'?'Rule starts too late':a.includes(r.need[0])?'Correct source at '+showRank(a,r.need[0]):inHistory(r,r.need[0])?'Correct source in history only':'Correct source outside the current list');
+      }
+      card.append(header,p,node('div',reason,'conclusion '+(waiting?'sub':hit?'a':'warn')));
+      area.append(card);
+    }
+  }
+  function renderEvidence(r){
+    const target=$('target'); target.replaceChildren(node('b',r.expected));
+    if(!r.need.length)target.append(node('p','No decision in this project supports a specific answer.'));
+    for(const key of r.need)target.append(node('p',idOf(key)+' · '+data.docs[key].text));
+    const ranks=$('rankTable');
+    const inputs='The prototype received '+dateLabel(r.date,'long')+', 2026'+(r.condition?' and the condition “'+r.condition+'”':' with no condition')+'. ';
+    ranks.replaceChildren(node('p',inputs+'History means the command showed the record below its current list. Out means it was missing from the displayed results. A source date tells you when the decision was logged.','low'));
+    const h=node('div',undefined,'gridhead');
+    for(const t of ['Record','Source','Current','With dates'])h.append(node('span',t));
+    ranks.append(h);
+    const keys=[...new Set([...r.need,...r.ranks.combined,...r.ranks.linked,...data.history[r.id].combined])];
+    for(const key of keys){
+      const d=data.docs[key],v=data.validity[key];
+      const entry=node('div',undefined,'resultrow'+(r.need.includes(key)?' hit':''));
+      const body=node('div',d.text), tags=['Logged '+dateLabel(d.logged),d.state];
+      if(v?.from)tags.push('from '+dateLabel(v.from));
+      if(v?.through)tags.push('through '+dateLabel(v.through));
+      if(v?.condition && v.condition!=='*')tags.push(v.condition);
+      body.append(node('p',tags.join(' · ')));
+      entry.append(node('span',idOf(key),'ref'),body,node('span',position(r,'combined',key)),node('span',showRank(r.ranks.linked,key)));
+      ranks.append(entry);
+    }
+    const table=node('table'),head=table.createTHead().insertRow();
+    for(const v of ['Method','First result','Expected rank'])head.append(node('th',v));
+    const tb=table.createTBody();
+    for(const [m,title] of Object.entries(methods)){
+      const tr=tb.insertRow(),a=r.ranks[m];
+      tr.append(node('th',title),node('td',a[0]?idOf(a[0]):'None'),node('td',r.need.map(k=>position(r,m,k)).join(', ')||'N/A'));
+    }
+    ranks.append(table);
+  }
+  function moveRanks(r,step){
+    const container=$('move'), old=r.ranks.combined, next=r.ranks.linked;
+    const active=[...new Set([...old.slice(0,3),...r.need,...next.slice(0,1)])];
+    if(step===0)container.replaceChildren();
+    const before=new Map([...container.children].map(el=>[el.dataset.key,el.getBoundingClientRect().top]));
+    const arranged=step===2?active.slice().sort((a,b)=>(next.includes(a)?next.indexOf(a):99)-(next.includes(b)?next.indexOf(b):99)):active;
+    for(const key of arranged){
+      const item=node('div',undefined,'movement');
+      item.dataset.key=key;
+      const other=!next.includes(key);
+      const rule=data.docs[key], validity=data.validity[key];
+      const reason=rule.logged>r.date?'Later record':validity?.from>r.date?'Starts later':
+        (validity?.through && r.date>validity.through)?'Ended':
+        (validity?.condition && validity.condition!=='*' && r.condition && r.condition!==validity.condition)?'Other condition':
+        data.links.some(link=>link.exception===key&&next.includes(key)&&next.includes(link.general))?'Exception':
+        next.includes(key)?'Eligible':'Outside list';
+      item.append(node('b',idOf(key)),node('span',rule.text),node('strong',step===0?position(r,'combined',key):step===1?reason:showRank(next,key)));
+      item.classList.toggle('outRank',step>0 && other);
+      item.classList.toggle('inRank',step===2 && next[0]===key && r.need.includes(key));
+      container.append(item);
+    }
+    while(container.children.length>arranged.length)container.firstChild.remove();
+    if(step===2&&!reduced.matches){
+      for(const item of container.children){
+        const delta=(before.get(item.dataset.key)??item.getBoundingClientRect().top)-item.getBoundingClientRect().top;
+        if(delta)item.animate([{transform:'translateY('+delta+'px)'},{transform:'translateY(0)'}],{duration:560,easing:'cubic-bezier(.2,.7,.1,1)'});
+      }
+    }
+  }
+  function stepReplay(step){
+    phase=step;
+    const r=rows[current];
+    clearTimeout(timer);
+    $('playback').hidden=false;
+    document.querySelectorAll('.progress i').forEach((i,n)=>i.classList.toggle('filled',n<=step));
+    const steps=['1 of 3 · Rank by words and meaning.','2 of 3 · Check the request against the recorded conditions.','3 of 3 · Compare the first results with the expected evidence.'];
+    text('stage',steps[step]);
+    renderRanks(r,step);
+    moveRanks(r,step);
+    if(step===2){
+      playing=false;text('play','▷  Replay ranking');text('finish','Close steps');
+    }else if(reduced.matches){
+      text('play','Next step →');
+    }else{
+      text('play','Ⅱ  Pause replay');
+      timer=setTimeout(()=>stepReplay(step+1),2100);
+    }
+  }
+  function stop(){
+    clearTimeout(timer);playing=false;phase=0;
+    $('playback').hidden=true;text('play','▷  Replay ranking');text('finish','Show result');
+  }
+  function selectCase(id,focus=false){
+    stop();
+    current=rows.findIndex(r=>r.id===id);
+    const r=rows[current], [title,description]=narrative(r);
+    $('recordSelect').value=r.id;
+    text('recordLabel','Recorded search · '+(id.startsWith('D')?'Development set':'Held-out set'));
+    text('replayTitle',title);text('explain',description);
+    $('question').replaceChildren(node('span',r.question));
+    $('prevCase').disabled=current===0; $('nextCase').disabled=current===rows.length-1;
+    renderRanks(r,2);renderEvidence(r);
+    document.querySelectorAll('.cases button').forEach(el=>el.setAttribute('aria-current',String(el.dataset.id===r.id)));
+    if(focus){
+      $('record').focus({preventScroll:true});
+      $('record').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+    }
+  }
+  function bindReplay(){
+    for(const r of rows){
+      const option=node('option',[r.id,projects[r.project],dateLabel(r.date)].join(' · '));
+      option.value=r.id;$('recordSelect').append(option);
+    }
+    $('recordSelect').onchange=e=>selectCase(e.target.value);
+    $('prevCase').onclick=()=>selectCase(rows[current-1].id);
+    $('nextCase').onclick=()=>selectCase(rows[current+1].id);
+    $('firstCase').onclick=()=>selectCase('D01',true);
+    $('play').onclick=()=>{
+      if(playing && !reduced.matches){
+        clearTimeout(timer);playing=false;text('play','▷  Resume replay');return;
+      }
+      const next=$('playback').hidden || phase===2?0:phase+1;
+      if(next===0 && innerWidth<681 && !reduced.matches) $('play').scrollIntoView({block:'start',behavior:'smooth'});
+      playing=true;text('finish','Show result');stepReplay(next);
+    };
+    $('finish').onclick=()=>{
+      if(phase===2){stop();$('play').focus();}else stepReplay(2);
+    };
+    reduced.addEventListener('change',()=>{if(playing)stepReplay(phase);});
+    $('inspect').onclick=()=>selectCase('H22',true);
+  }
+  function matrix(){
+    const scores=data.sets.H;
+    for(const [m,title] of [['combined','Current search'],['linked','With dates and scope']]){
+      const score=scores[m].first;
+      const row=node('div',undefined,'scoreline');
+      const value=node('span');
+      value.append(node('b',fraction(score),m==='linked'?'a':''),node('small',percent(score)));
+      row.append(node('strong',title),value);
+      const cells=node('div',undefined,'cases');
+      cells.setAttribute('role','group');cells.setAttribute('aria-label',title);
+      for(const r of rows.filter(x=>x.id.startsWith('H')&&x.need.length===1)){
+        const hit=firstHit(r,m);
+        const btn=node('button',r.id.slice(1),hit?'':'miss');
+        btn.dataset.id=r.id;
+        btn.title=r.id+' · '+title+' · '+(hit?'Correct':'Miss')+' · '+r.question;
+        btn.setAttribute('aria-label',btn.title.slice(1));
+        btn.tabIndex=cells.children.length?-1:0;
+        btn.onfocus=()=>{for(const other of cells.children)other.tabIndex=other===btn?0:-1;};
+        btn.onkeydown=e=>{
+          const col=getComputedStyle(cells).gridTemplateColumns.split(' ').length;
+          const n=Array.from(cells.children).indexOf(btn);
+          const k={ArrowLeft:n-1,ArrowRight:n+1,ArrowUp:n-col,ArrowDown:n+col,Home:0,End:cells.children.length-1}[e.key];
+          if(k!==undefined){e.preventDefault();cells.children[Math.min(cells.children.length-1,Math.max(0,k))].focus();}
+        };
+        btn.onclick=()=>selectCase(r.id,true);
+        cells.append(btn);
+      }
+      $('matrix').append(row,cells);
+    }
+    const single=rows.filter(r=>r.id[0]==='H' && r.need.length===1);
+    const history=single.filter(historyOnly);
+    const anywhere=single.filter(r=>r.ranks.combined.includes(r.need[0])||historyOnly(r));
+    const topThree=single.filter(r=>r.ranks.linked.slice(0,3).includes(r.need[0]));
+    text('coverage','Recall already showed the right source somewhere in '+anywhere.length+' of '+single.length+' searches. In '+history.length+' cases it appeared only in history. With dates and scope, the rule ranked in the first three in '+topThree.length+' of '+single.length+'.');
+    $('historical').onclick=()=>{selectCase('H18',true);$('rankingDetails').open=true;};
+    text('limits','The prototype received dates, conditions and exception links. Recall returned candidates for all five unsupported requests in both runs. A result is not proof of an answer.');
+    const table=node('table'),head=table.createTHead().insertRow();
+    for(const s of ['Method','First','Top 3','Time errors'])head.append(node('th',s));
+    const tb=table.createTBody();
+    for(const [m,title] of Object.entries(methods)){
+      const tr=tb.insertRow();
+      if(m==='linked')tr.className='highlight';
+      tr.append(node('th',title));
+      for(const k of ['first','top3','timeError'])tr.append(node('td',scores[m][k].join('/')));
+    }
+    $('methodTable').append(table,node('p','Time errors count a premature or outdated first result for the same rule. The two methods that reached 29 first-place matches differ in how they handle exceptions. One promotes any active exception near the top. The other moves it ahead of its own general rule. The latter found two more first matches on the development set.'));
+  }
+  function filter(){
+    const group=$('split').value,kind=$('filter').value,term=$('find').value.trim().toLowerCase();
+    const matches=rows.filter(r=>{
+      if(!r.id.startsWith(group))return false;
+      if(kind==='fixed' && status(r)!=='Moved to first')return false;
+      if(kind==='miss' && status(r)!=='Still missed')return false;
+      if(kind==='history' && !historyOnly(r))return false;
+      if(kind==='regression' && !(firstHit(r,'combined')&&!firstHit(r,'rrf')))return false;
+      if(['missing','conflict','absent'].includes(kind) && r.kind!==kind)return false;
+      return [r.id,r.question,r.kind,projects[r.project],r.expected].join(' ').toLowerCase().includes(term);
+    });
+    text('matching',matches.length?matches.length+' of '+rows.length+' cases':'No matches. Clear filters to see all cases.');
+    $('list').replaceChildren();
+    for(const r of matches){
+      const btn=node('button');
+      const caption=node('span',r.question);
+      caption.append(node('small',[projects[r.project],dateLabel(r.date),r.condition].filter(Boolean).join(' · ')));
+      const label=kind==='regression'?'Fusion lost first place':status(r);
+      btn.append(node('span',r.id),caption,node('span',label+' →',label==='Moved to first'?'a':''));
+      btn.dataset.id=r.id;
+      btn.onclick=()=>{selectCase(r.id,true);$('rankingDetails').open=kind==='regression';};
+      $('list').append(btn);
+    }
+  }
+  function bindStress(){
+    const chooser=$('stressCase'), condition=$('condition');
+    const trials=rows.filter(r=>data.stress[r.id]);
+    const losses=trials.filter(r=>firstHit(r,'linked') && data.stress[r.id].flipped[0]!==r.need[0]);
+    const kept=trials.filter(r=>data.stress[r.id].blank[0]===r.need[0]).length;
+    text('stressIntro','This replay uses a follow-up run recorded after scoring. Only the condition changed. A wrong condition cost the prototype first place in '+losses.length+' of '+trials.length+' trials. Leaving it blank kept the right source first in '+kept+' of '+trials.length+'. Try switching the condition below.');
+    const option=(value,title)=>{const el=node('option',title);el.value=value;return el;};
+    for(const r of trials)chooser.append(option(r.id,[r.id,projects[r.project],dateLabel(r.date)].join(' · ')));
+    chooser.value=losses[0]?.id||trials[0].id;
+    function show(){
+      const r=rows.find(x=>x.id===chooser.value), trial=data.stress[r.id];
+      const ranks=condition.value==='known'?r.ranks.linked:trial[condition.value];
+      const key=ranks[0], correct=r.need[0], hit=key===correct;
+      text('stressQuestion',r.question);
+      text('stressBadge','#1 · '+idOf(key));
+      $('stressBadge').className='label '+(hit?'a':'warn');
+      text('stressResult',data.docs[key].text);
+      text('stressEffect',hit?'Correct source first':ranks.includes(correct)?'Correct source at '+showRank(ranks,correct):'The filter removed the correct source.');
+      $('stressEffect').className='conclusion '+(hit?'a':'warn');
+      text('stressTruth','Expected · '+idOf(correct)+' · '+data.docs[correct].text);
+      $('stressOpen').onclick=()=>selectCase(r.id,true);
+    }
+    function choose(){
+      const r=rows.find(x=>x.id===chooser.value);
+      condition.replaceChildren(option('blank','No condition'),option('known',r.condition+' · Correct'),
+                                option('flipped',data.stress[r.id].other+' · Wrong'));
+      condition.value='flipped';
+      show();
+    }
+    chooser.onchange=choose;condition.onchange=show;choose();
+  }
+  function bindResults(){
+    $('find').oninput=filter;
+    $('split').onchange=$('filter').onchange=filter;
+    $('clear').onclick=()=>{$('find').value=$('split').value=$('filter').value='';filter();};
+    $('download').onclick=()=>{
+      const a=node('a');
+      a.download='recall-synthetic-results.json';
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+      a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    };
+    filter();
+  }
+  try{
+    data=JSON.parse($('measurements').textContent);validate();
+    $('live').hidden=false;
+    rows=data.cases;matrix();bindReplay();bindShop();bindResults();bindStress();selectCase('D01');
+  }catch(error){
+    $('live').hidden=true;$('error').hidden=false;
+    console.error(error);
+  }
+})();
+</script>
+</body></html>

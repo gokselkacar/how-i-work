@@ -1,0 +1,81 @@
+id|project|date|condition|task|kind|question
+D01|ink|04-10|pickup|turn|exact|How long do poster orders take for pickup?
+D02|ink|04-30|delivery|turn|boundary|How long do poster orders take for delivery?
+D03|ink|04-30||turn|boundary|How long do poster orders take?
+D04|ink|05-01|pickup|turn|boundary|How long do poster orders take for pickup?
+D05|ink|05-01|delivery|turn|boundary|How long do poster orders take for delivery?
+D06|ink|05-01||turn|missing|How long do poster orders take?
+D07|ink|05-12|pickup|turn|paraphrase|When can I collect my large wall print?
+D08|ink|05-12|delivery|turn|paraphrase|When will my new poster arrive by courier?
+D09|ink|05-12||turn|missing|How long do poster orders take?
+D10|ink|05-13|pickup|turn|distractor|How many business days for a poster pickup order with a receipt?
+D11|ink|05-16|delivery|turn|distractor|How long do poster orders take for delivery?
+D12|ink|05-17|pickup|turn|exact|How long do poster orders take for pickup?
+D13|ink|05-20||proof|replaced|Who approves colour proofs before production?
+D14|ink|05-20||proof|paraphrase|Who has final say over the ink shade?
+D15|ink|05-20||pack|exact|How long are uncollected sample packs held?
+D16|ink|05-20||price|absent|What is the poster delivery price?
+D17|ink|05-20||hours|absent|What time does the swimming pool close?
+D18|quill|04-30|pickup|turn|project|How long do poster orders take for pickup?
+D19|quill|05-01|pickup|turn|project|How long do poster orders take for pickup?
+D20|quill|05-09|delivery|turn|boundary|How long do poster orders take for delivery?
+D21|quill|05-10|delivery|turn|temporary|How long do poster orders take for delivery?
+D22|quill|05-12|pickup|turn|project|How long do poster orders take for pickup?
+D23|quill|05-12||turn|missing|How long do poster orders take?
+D24|quill|05-16|delivery|turn|temporary|How long do poster orders take for delivery?
+D25|quill|05-17|delivery|turn|expired|How long do poster orders take for delivery?
+D26|quill|05-20||proof|project|Who approves colour proofs before production?
+D27|ferry|06-30||fare|replaced|What is the bicycle crossing fee?
+D28|ferry|07-01||fare|boundary|What is the bicycle crossing fee?
+D29|ferry|07-06||fare|temporary|What is the bicycle crossing fee?
+D30|ferry|07-07||fare|paraphrase|How much to bring a bike aboard?
+D31|ferry|07-08||fare|expired|What is the bicycle crossing fee?
+D32|ferry|07-25||vest|paraphrase|Where do the flotation vests go?
+D33|ferry|07-25||pets|absent|What is the fee for dogs on the crossing?
+D34|kiln|07-05|guest|tools|scope|How many clay tools may a guest borrow?
+D35|kiln|07-05|member|tools|scope|How many clay tools may a member borrow?
+D36|kiln|07-05||tools|missing|How many clay tools may I borrow?
+D37|kiln|07-05||close|conflict|When does the evening studio close on Fridays?
+D38|kiln|07-05||samples|exact|Where do glaze samples belong?
+D39|kiln|07-05||swim|absent|Is a lifeguard on duty?
+D40|kiln|07-05|member|tools|paraphrase|As a subscriber how much gear can I check out?
+H01|lens|08-17|field|power|exact|How many batteries do field camera rentals include?
+H02|lens|08-31|studio|power|boundary|How many batteries do studio camera rentals include?
+H03|lens|08-31||power|boundary|How many batteries do camera rentals include?
+H04|lens|09-01|studio|power|boundary|How many batteries do studio camera rentals include?
+H05|lens|09-01|field|power|boundary|How many batteries do field camera rentals include?
+H06|lens|09-01||power|missing|How many batteries do camera rentals include?
+H07|lens|09-28|field|power|paraphrase|How many power packs come with a camera for outdoor use?
+H08|lens|09-28|studio|power|distractor|How many batteries are included on my studio camera rental receipt?
+H09|lens|09-28||power|missing|What is the battery allowance for renting a camera?
+H10|lens|09-28||deposit|replaced|What is the deposit for a tripod?
+H11|lens|09-28||deposit|paraphrase|How much security money do I leave for a three-legged stand?
+H12|lens|09-28||return|paraphrase|Where should I drop off the gear?
+H13|lens|09-28||price|absent|What is the studio camera rental price?
+H14|lens|09-28||fuel|absent|Which petrol station sells diesel?
+H15|grove|05-31||crate|replaced|How many apples fit in a fruit crate?
+H16|grove|06-01||crate|boundary|How many apples fit in a fruit crate?
+H17|grove|06-18||crate|exact|How many apples fit in a fruit crate?
+H18|grove|06-19||crate|temporary|How many apples fit in a fruit crate?
+H19|grove|06-22||crate|paraphrase|How many pieces of fruit go in each box for the festival?
+H20|grove|06-23||crate|temporary|How many apples fit in a fruit crate?
+H21|grove|06-24||crate|expired|How many apples fit in a fruit crate?
+H22|grove|07-14||crate|distractor|How many apples belong in a fruit crate with a variety label?
+H23|grove|08-07||gate|paraphrase|When can I enter the orchard?
+H24|grove|08-07||rate|absent|How much are apple picking tickets?
+H25|dome|06-12|school|room|scope|How many visitors can the telescope room hold for school visits?
+H26|dome|06-12|public|room|scope|How many visitors can the telescope room hold for public visits?
+H27|dome|06-12||room|missing|How many visitors can the telescope room hold?
+H28|dome|06-12||room|missing|What is the capacity of the telescope room?
+H29|dome|06-12||open|conflict|When does the planetarium open on Saturdays?
+H30|dome|06-12||bands|project|Where do I collect admission wristbands?
+H31|dome|06-12||bands|paraphrase|Where do we pick up our entry bracelets?
+H32|dome|06-12||price|absent|What is the school visit admission fee?
+H33|ridge|06-12||bands|project|Where do I collect admission wristbands?
+H34|ridge|06-12||room|project|How many visitors can the telescope room hold?
+H35|ridge|05-01|school|room|boundary|How many visitors can the telescope room hold for school visits?
+H36|ridge|05-02||room|temporary|How many visitors can the telescope room hold?
+H37|ridge|05-05||room|temporary|How many visitors can the telescope room hold?
+H38|ridge|05-06||room|expired|How many visitors can the telescope room hold?
+H39|ridge|06-12||light|paraphrase|Can I borrow a torch after sunset?
+H40|ridge|06-12||parking|absent|Is overnight parking allowed?
