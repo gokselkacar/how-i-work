@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 246" fill="none" stroke="#183f36" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="weave" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(30)"><path d="M1 0v4" stroke="#183f36" stroke-width=".8" opacity=".63"/></pattern>
+<pattern id="dash" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(-30)"><path d="M1 0v5" stroke="#183f36" stroke-width=".7" opacity=".52"/></pattern>
+</defs>
+<g transform="translate(14 1) rotate(-7 126 140)">
+<path d="M109 37Q110 6 134 9Q151 10 153 35L145 36Q143 15 131 16Q119 17 118 37Z" fill="url(#weave)"/>
+<path d="M150 47Q211 43 209 121Q206 178 180 204L170 196Q194 134 187 96Q184 61 142 66Z" fill="url(#weave)"/>
+<path d="M133 44Q190 42 197 96Q203 130 189 164M185 72Q199 93 196 130"/>
+<path d="M65 41L150 35L180 56Q177 75 184 100L187 194Q184 207 172 213L70 220Q44 218 43 201L45 99Q49 78 53 65Z" fill="#e2e7d6"/>
+<path d="M152 51Q142 90 146 115L143 193Q142 206 133 215L171 211Q183 206 186 194L184 102L178 65Z" fill="url(#weave)"/>
+<path d="M49 65L45 44L56 37L153 28L181 40L177 68L163 79L151 66L148 77L60 82Z" fill="#e2e7d6"/>
+<path d="M45 44L151 36L180 41M151 36L149 66M50 65L148 58L165 71L179 55M57 79L71 84M57 56L139 50M169 41L162 63L172 56M71 37L145 31"/>
+<path d="M152 36L179 42L175 53L163 67L151 58Z" fill="url(#dash)"/>
+<path d="M49 67L53 78L61 93M146 69L148 86M69 84L133 79M51 94L53 166M141 80L140 125" stroke-dasharray="2.5 3"/>
+<path d="M87 40L102 39L103 70L91 71Z" fill="url(#weave)"/>
+<path d="M91 82L104 81L105 111L98 118L92 112Z" fill="url(#weave)"/>
+<path d="M87 63L106 62L107 84L89 85Z" fill="#e2e7d6" stroke-width="3"/><path d="M88 70L105 69M90 77L106 76M94 70L95 76M101 69L102 75"/>
+<path d="M55 124Q57 117 67 117L128 111Q136 112 136 121L135 185Q132 193 125 193L66 197Q57 195 55 188Z" fill="#e2e7d6"/>
+<path d="M56 134L136 127M57 139L135 132M120 133L120 143L125 143L125 132M63 144L63 185Q64 190 68 190L123 187Q129 186 129 180L129 139" stroke-dasharray="3 3"/>
+<path d="M153 131L181 125L183 181Q183 190 171 193L153 198Z" fill="#e2e7d6"/>
+<path d="M153 134L181 129L183 181Q183 190 171 193L153 198Z" fill="url(#dash)"/>
+<path d="M49 192Q54 207 67 207L139 202L172 198L186 190L184 202Q178 214 165 214L70 222Q44 220 44 203L44 189Z" fill="url(#weave)"/>
+<path d="M74 158L113 155L113 174L74 177Z"/><path d="M79 172L88 162L96 171L102 164L109 170M43 122L38 128L42 165L46 165M150 95L181 88M150 103L182 96M158 116L163 104L173 117"/>
+</g></svg>

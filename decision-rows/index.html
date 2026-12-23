@@ -18,7 +18,7 @@
 * {box-sizing:border-box}
 body {margin:0; min-height:100vh; background:radial-gradient(ellipse at 76% 20%,#16333658,transparent 55%)}
 main {width:min(90%,1040px); margin:auto; padding:26px 0 40px}
-header,footer,.over {display:flex; align-items:center; justify-content:space-between; gap:16px}
+header,footer {display:flex; align-items:center; justify-content:space-between; gap:16px}
 header {padding-bottom:20px; border-bottom:1px solid var(--line); font-weight:600}
 footer {margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; flex-wrap:wrap}
 .brand {display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); font-size:17px}
@@ -30,8 +30,6 @@ h1,h2,h3,p {margin:0}
 h1 {font-size:clamp(33px,4.7vw,53px); line-height:1.1; letter-spacing:-.05em; margin:34px 0 12px; text-wrap:balance}
 h2 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em; font-weight:600}
 .intro {font-size:18px; color:var(--muted); max-width:800px}
-.kicker,.serial {font:bold 12px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--teal)}
-.serial {font-weight:400; color:var(--muted)}
 @media(max-width:620px) {
   main {width:calc(100% - 32px); padding:20px 0 30px}
   header {padding-bottom:16px; font-size:14px}
@@ -61,7 +59,6 @@ input[type=checkbox] {width:19px; height:19px; flex-shrink:0}
 .panel h2 {font-size:24px}
 .bodycopy {color:var(--muted); margin-top:8px; max-width:810px}
 .bodycopy strong {color:var(--ink)}
-.kicker {margin-bottom:6px}
 aside h2 {font-size:21px}
 aside a,.bodycopy a {text-decoration:underline}
 .pos {color:var(--teal)}
@@ -92,10 +89,10 @@ code,.mono {font-family:var(--mono); font-size:.9em}
 .legend span {display:inline-flex; align-items:center; gap:7px}
 .legend i {display:inline-block; width:12px; height:12px; border-radius:2px; background:#283951; outline:1px solid #59708d}
 .readout {background:#0b1624; border:1px solid #354861; border-radius:13px; padding:20px 22px; align-self:stretch}
+.readout p {font-size:15px; color:var(--muted)}
 .counter {font:600 17px/1.3 var(--mono); color:var(--muted)}
 .counter strong {font:bold 38px/1.2 var(--mono); letter-spacing:-.055em; color:var(--ink)}
 #search-report {border-top:1px solid #31465c; margin-top:16px; padding-top:15px}
-#search-report p {font-size:15px; color:var(--muted)}
 #search-report strong {display:block; font-size:22px; margin:3px 0 0}
 #search-report code {color:var(--ink)}
 .inspect {border-top:1px solid #374d61; padding-top:21px}
@@ -141,7 +138,6 @@ code,.mono {font-family:var(--mono); font-size:.9em}
   .readout {display:block; padding:12px 14px}
   #search-report {border-top:1px solid var(--line); padding-top:9px; margin-top:7px}
   #search-report code {display:inline}
-  .readout .kicker {display:inline; margin-right:4px; font-size:11px}
   .counter {font-size:15px}
   .counter strong {font-size:23px}
   .readout>div:first-child {display:flex; align-items:center; justify-content:space-between; gap:6px}
@@ -150,7 +146,7 @@ code,.mono {font-family:var(--mono); font-size:.9em}
   .legend i {width:10px; height:10px}
 }
 @media(max-width:365px) {
-  .readout>div:first-child {display:block}
+  .readout>div:first-child {flex-wrap:wrap}
   .bit {aspect-ratio:1; border-radius:2px}
   #matrix {gap:3px}
 }
@@ -160,10 +156,10 @@ code,.mono {font-family:var(--mono); font-size:.9em}
 <main>
 <header><a class="brand" href="../"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a><a href="https://github.com/gokselkacar/how-i-work">GitHub <span aria-hidden="true">↗</span></a></header>
 <h1>Where did the last row go?</h1>
-<p class="intro">The search for “samovar rentals” came back empty. The decision was on line 155. Switch the rule, then pick a square or move the slider.</p>
+<p class="intro">The search missed “samovar rentals” on line 155. Try indexing the same file two ways.</p>
 <section class="panel" aria-label="Compare two recorded searches" id="demo" hidden>
   <div class="top">
-    <div><p class="kicker">One square per decision</p><h2>151 rows in the same file</h2></div>
+    <h2>One square per decision</h2>
     <div class="choices" role="radiogroup" aria-label="How the index reads the table">
       <label><input name="rule" value="0" type="radio" checked><span>Whole table</span></label>
       <label><input name="rule" value="1" type="radio"><span>Each dated row</span></label>
@@ -175,7 +171,7 @@ code,.mono {font-family:var(--mono); font-size:.9em}
       <div class="legend" aria-hidden="true"><span><i class="full"></i>Complete</span><span><i class="partial"></i>Partial</span><span><i></i>Missing</span></div>
     </div>
     <div class="readout" aria-live="polite" aria-atomic="true">
-      <div><p class="kicker">Complete rows</p><div class="counter"><strong id="count">65</strong> / 151</div></div>
+      <div><p>Complete rows</p><div class="counter"><strong id="count">65</strong> / 151</div></div>
       <div id="search-report"><p>Search for <code>samovar rentals</code></p><strong id="result"></strong></div>
     </div>
   </div>

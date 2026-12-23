@@ -18,7 +18,7 @@
 * {box-sizing:border-box}
 body {margin:0; min-height:100vh; background:radial-gradient(ellipse at 76% 20%,#16333658,transparent 55%)}
 main {width:min(90%,1040px); margin:auto; padding:26px 0 40px}
-header,footer,.over {display:flex; align-items:center; justify-content:space-between; gap:16px}
+header,footer {display:flex; align-items:center; justify-content:space-between; gap:16px}
 header {padding-bottom:20px; border-bottom:1px solid var(--line); font-weight:600}
 footer {margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; flex-wrap:wrap}
 .brand {display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); font-size:17px}
@@ -30,8 +30,6 @@ h1,h2,h3,p {margin:0}
 h1 {font-size:clamp(33px,4.7vw,53px); line-height:1.1; letter-spacing:-.05em; margin:34px 0 12px; text-wrap:balance}
 h2 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em; font-weight:600}
 .intro {font-size:18px; color:var(--muted); max-width:800px}
-.kicker,.serial {font:bold 12px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--teal)}
-.serial {font-weight:400; color:var(--muted)}
 @media(max-width:620px) {
   main {width:calc(100% - 32px); padding:20px 0 30px}
   header {padding-bottom:16px; font-size:14px}
@@ -61,7 +59,6 @@ input[type=checkbox] {width:19px; height:19px; flex-shrink:0}
 .panel h2 {font-size:24px}
 .bodycopy {color:var(--muted); margin-top:8px; max-width:810px}
 .bodycopy strong {color:var(--ink)}
-.kicker {margin-bottom:6px}
 aside h2 {font-size:21px}
 aside a,.bodycopy a {text-decoration:underline}
 .pos {color:var(--teal)}
@@ -80,10 +77,8 @@ code,.mono {font-family:var(--mono); font-size:.9em}
   button {padding:9px 12px; font-size:15px}
   .panel h2 {font-size:22px}
 }
-.top,.controls,.controls>div,.challenge,.model-actions,.commits,.bar {display:flex; align-items:center; gap:12px}
-.top,.controls {justify-content:space-between}
-.top .kicker {margin:0}
-.choices {width:58%}
+.controls,.controls>div,.challenge,.model-actions,.commits,.bar {display:flex; align-items:center; gap:12px}
+.controls {justify-content:space-between}
 .bar {border:1px solid #344a61; border-radius:14px; background:#0b1624; margin:22px 0 8px; padding:22px 24px; gap:34px}
 .commits {flex-shrink:0; color:var(--gold); justify-content:center; gap:5px; min-width:32%}
 .commits div {display:flex; flex-direction:column; align-items:center; gap:6px; font:13px/1.3 var(--mono)}
@@ -92,10 +87,10 @@ code,.mono {font-family:var(--mono); font-size:.9em}
 .node {display:grid; place-items:center; width:48px; height:48px; border-radius:50%; font:600 19px/1 var(--mono); color:inherit; border:2px solid currentColor; background:#182839}
 .now {background:#33291f}
 .ready .now {background:#143633}
-.ready .commits,.ready .kicker,.ready h2 {color:var(--teal)}
-.stopped .commits,.stopped .kicker,.stopped h2 {color:var(--red)}
+.ready .commits,.ready h2 {color:var(--teal)}
+.stopped .commits,.stopped h2 {color:var(--red)}
 .verdict {border-left:1px solid #374a60; padding-left:32px; flex:1}
-.verdict .kicker {color:var(--muted); margin-bottom:4px}
+.sr-only {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; white-space:nowrap; clip-path:inset(50%)}
 .verdict h2 {font-size:clamp(22px,2.5vw,28px)}
 .bar:not(.ready):not(.stopped) .verdict h2 {color:var(--gold)}
 #why {margin-top:5px; color:var(--muted); font-size:15px}
@@ -124,7 +119,6 @@ button[aria-disabled="true"] {background:#152f33; color:#8beeda; border-color:#3
 @media(max-width:880px) {
   .bar {padding:18px; gap:20px}
   .verdict {padding-left:20px}
-  .choices {width:65%}
   .checks li {gap:12px}
   .model-actions {gap:6px}
 }
@@ -133,8 +127,7 @@ button[aria-disabled="true"] {background:#152f33; color:#8beeda; border-color:#3
   .verdict {padding:12px 0 0; border-left:0; border-top:1px solid #33465c}
   .commits svg {width:34%; max-width:124px}
   .node {width:37px; height:37px; font-size:16px}
-  .top,.controls {flex-direction:column; align-items:stretch}
-  .controls {flex-direction:column-reverse}
+  .controls {flex-direction:column-reverse; align-items:stretch}
   .controls>div button {flex:auto}
   .choices {width:100%}
   .challenge {margin:12px 0; gap:0}
@@ -162,15 +155,12 @@ button[aria-disabled="true"] {background:#152f33; color:#8beeda; border-color:#3
 <main>
 <header><a class="brand" href="../"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a><a href="https://github.com/gokselkacar/how-i-work">GitHub <span aria-hidden="true">↗</span></a></header>
 <h1>Can this change merge?</h1>
-<p class="intro">Commit A passed. Then an agent changed one file. Try to get commit B through review with the checks I require for that change.</p>
+<p class="intro">An agent changed one file after commit A passed. Run the checks for commit B.</p>
 <section class="panel" aria-label="Merge simulation" id="demo" hidden>
-  <div class="top">
-    <p class="kicker">Choose a change</p>
-    <div class="choices" role="radiogroup" aria-label="Example change">
-      <label><input type="radio" name="tier" value="0"><span>Docs</span></label>
-      <label><input type="radio" name="tier" value="1" checked><span>Ordinary fix</span></label>
-      <label><input type="radio" name="tier" value="2"><span>Migration</span></label>
-    </div>
+  <div class="choices" role="radiogroup" aria-label="Choose a change">
+    <label><input type="radio" name="tier" value="0"><span>Docs</span></label>
+    <label><input type="radio" name="tier" value="1" checked><span>Ordinary fix</span></label>
+    <label><input type="radio" name="tier" value="2"><span>Migration</span></label>
   </div>
   <div class="bar">
     <div class="commits" aria-hidden="true">
@@ -179,7 +169,7 @@ button[aria-disabled="true"] {background:#152f33; color:#8beeda; border-color:#3
       <div><span class="node now">B</span><span>Current</span></div>
     </div>
     <div class="verdict" role="status" aria-atomic="true">
-      <p id="tier-label" class="kicker"></p>
+      <p id="tier-label" class="sr-only"></p>
       <h2 id="outcome"></h2>
       <p id="why"></p>
     </div>
@@ -217,7 +207,7 @@ button[aria-disabled="true"] {background:#152f33; color:#8beeda; border-color:#3
 <noscript><p class="bodycopy">Enable JavaScript to run the simulation. Commit B needs its own passing checks, the reviews for its risk level and a passing verdict from a worker who neither wrote nor fixed it.</p></noscript>
 <aside>
   <h2>What I check before a merge</h2>
-  <p class="bodycopy">The files decide the risk. Documentation needs no model review. An ordinary fix needs one. A migration needs two different models. The coordinator checks each finding against the code. A worker who neither wrote nor fixed the change tests the exact commit.</p>
+  <p class="bodycopy">The files decide the risk. Documentation (T0) needs no model review. An ordinary fix (T1) needs one. A migration (T2) needs two different models. The coordinator checks each finding against the code. A worker who neither wrote nor fixed the change tests the exact commit.</p>
   <p class="bodycopy">An open finding about security, privacy, tenant isolation, payments or data loss comes to me. I also sign off on changes that take effect as soon as they merge. A passing review alone never authorizes a deployment.</p>
 </aside>
 <footer><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/02-review-and-merge.md">Read the review rules <span aria-hidden="true">↗</span></a><a href="../context-separation/#try">Try the guard <span aria-hidden="true">→</span></a></footer>
@@ -281,7 +271,7 @@ function render() {
     why = 'All the evidence applies to ' + head + '. Add a commit to see what changes.';
   } else {
     result = remaining === 1 ? 'One step left' : remaining + ' steps left';
-    why = 'Results for ' + before + ' do not cover ' + head + '. Run the remaining steps on ' + head + '.';
+    why = 'Checks on ' + before + ' do not carry over to ' + head + '.';
   }
   el('outcome').textContent = result;
   el('why').textContent = why;

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Decisions and Recall | A search in two commands</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111d;--ink:#f2f6ff;--mute:#b5c3d7;--aqua:#69e5cb;--gold:#ffd098;--stroke:#2c4158;--mono:ui-monospace,Menlo,Consolas,monospace;font:17px/1.46 'Avenir Next',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,p,ul,pre{margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 74% 25%,#1239385c,transparent 47%)}
+main{margin:auto;width:min(1024px,91%);padding:24px 0 38px}
+header,.bar,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid var(--stroke)}
+a,summary{color:var(--aqua);text-decoration-thickness:1px;text-underline-offset:4px}a:hover,summary:hover{color:#baffef;text-decoration:underline}
+a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header a,footer a{display:inline-flex;align-items:center;gap:9px;min-height:40px;font-weight:600;text-decoration:none}
+header a:first-child{color:var(--ink)}header svg{color:var(--aqua)}
+h1{font-size:clamp(2rem,4.45vw,3.32rem);font-weight:650;letter-spacing:-.039em;line-height:1.11;margin:36px 0 11px;text-wrap:balance}
+.intro{font-size:1.12rem;line-height:1.48;color:var(--mute);max-width:70ch;text-wrap:pretty}
+section{margin:28px 0 15px;border-radius:19px;border:1px solid #344d62;background:linear-gradient(118deg,#142338,#10252f);overflow:hidden}
+.bar{padding:20px 28px;border-bottom:1px solid #304459;gap:20px}
+.modes{display:flex;gap:5px;background:#09131f;border:1px solid #324860;border-radius:12px;padding:5px}
+button{scroll-margin-top:100vh}button,select{cursor:pointer;font:600 .95rem/1.25 var(--mono);border-radius:8px;padding:10px 22px;color:var(--mute);background:none;min-height:44px;border:1px solid transparent}
+button:hover{background:#192b40;color:white}button[aria-pressed=true]{color:#092128;background:var(--aqua)}
+label{display:flex;gap:12px;align-items:center;font-size:.9rem;color:var(--mute)}select{color:var(--ink);background:#0e1a2b;border:1px solid #50667b;font-weight:450;font-size:.92rem;padding:10px 14px}
+.answer{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:24px;min-height:166px;padding:25px 33px}
+.answer h2{font-size:clamp(1.65rem,3.15vw,2.28rem);line-height:1.14;font-weight:650;letter-spacing:-.029em;text-wrap:pretty}
+.answer p{color:#c4d3e6;max-width:72ch;margin-top:8px;text-wrap:pretty}
+.clock{width:100%;max-width:102px;color:var(--gold)}
+#readout[data-found=true] .clock{color:var(--aqua)}
+#readout[data-found=true] .unknown,#readout[data-found=false] .known{display:none}
+.result{padding:0 28px 24px}
+code,samp{font-family:var(--mono);font-size:.92em}code{color:var(--ink)}
+.command{color:#c1d4e8;background:#0a1421;border-radius:12px 12px 0 0;border:1px solid #34485f;padding:13px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.command code{color:var(--aqua);overflow-wrap:anywhere}
+.command .n{font-size:.87rem;margin-left:auto}
+ol{margin:0;padding:0;list-style:none}
+li,.empty{display:flex;align-items:flex-start;gap:15px;padding:17px 21px 18px;border:1px solid #34485f;border-top:none;background:#0c1828}
+li>div{min-width:0;flex:1}.source{margin:0;display:inline-block;border:0;padding:0;font-size:.87rem}.source summary{min-height:0;text-decoration:underline;text-underline-offset:3px}.source[open]{display:block;margin-top:8px}.source pre{margin:8px 0 5px}.source a{overflow-wrap:anywhere}li:last-child,.empty{border-radius:0 0 12px 12px}
+li svg{width:25px;flex-shrink:0;color:var(--gold);margin-top:1px}
+li.track svg{color:var(--aqua)}
+li p{font-weight:500}li a,li span{font-size:.87rem;color:var(--mute)}li a{display:inline-block;margin-top:3px}li span{margin-right:15px}
+[hidden]{display:none!important}
+details{padding:14px 0 4px;color:var(--mute);border-bottom:1px solid var(--stroke)}
+summary{font-weight:580;cursor:pointer;min-height:42px}
+details p{max-width:81ch;margin:0 0 14px}
+pre{padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font:14px/1.62 var(--mono);background:#060c14;margin-bottom:18px;color:#d4dfef}
+footer{margin-top:20px;font-size:.93rem}
+footer p{color:var(--mute);font-size:.93rem;max-width:62ch}
+@media(prefers-reduced-motion:no-preference){.enter .record{animation:appear .23s ease both}.enter .elapsed{animation:measure .55s cubic-bezier(.25,.7,.3,1) both}@keyframes appear{from{opacity:.12;transform:translateY(4px)}}@keyframes measure{from{stroke-dasharray:0 60}to{stroke-dasharray:14 60}}}
+@media(max-width:740px){:root{font-size:16px}main{width:92%;padding-top:12px}header{padding-bottom:10px}header a{font-size:.94rem}h1{margin:24px 0 10px;max-width:18ch}.intro{font-size:1.04rem}section{margin-top:20px;border-radius:14px}.bar{padding:13px 14px;gap:13px}.modes,label{width:100%}button{flex:1;padding:9px 6px}select{padding:8px 10px;min-width:0}label{justify-content:space-between;gap:6px}.answer{padding:19px 15px;grid-template-columns:54px 1fr;gap:5px 12px;min-height:0}.answer div{display:contents}.answer p{grid-column:1/-1;margin-top:2px;font-size:.97rem}.answer h2{font-size:1.51rem}.result{padding:0 13px 14px}.command,li,.empty{padding:13px 14px}.command .n{display:none}li{gap:10px}li svg{width:19px;margin-top:3px}li p{font-size:.97rem}li span,li a{font-size:.86rem}li span{display:block;margin:5px 0 0}li a{margin:0}footer{margin-top:16px;gap:7px}footer p{font-size:.87rem}details{padding-top:12px}summary{font-size:.98rem}}
+@media(max-width:362px){label{flex-wrap:wrap}select{flex:1}h1{font-size:1.87rem}.answer h2{font-size:1.34rem}.bar{padding:11px}.command code{font-size:.82rem}main{width:91%}li svg{display:none}header a{font-size:.9rem}}
+</style>
+</head>
+<body><main>
+<header>
+<a href="../"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All projects</a>
+<a href="https://github.com/gokselkacar/how-i-work/tree/main/tools/decision-search#try-both-commands">Run it yourself <span aria-hidden="true">↗</span></a>
+</header>
+<h1>How long did the restore take?</h1>
+<p class="intro">A fictional tea shop tested a backup before its spring sale. Switch commands to see what the agent could find.</p>
+<noscript><p>The decision index marks the test as done. The tracker adds the time, 14 minutes. Enable JavaScript to compare the six recorded searches.</p></noscript>
+<section aria-label="Recorded searches" id="demo" hidden>
+<div class="bar">
+<div class="modes" role="group" aria-label="Search command">
+<button id="decisions" type="button" data-cmd="decisions" aria-pressed="true" aria-controls="readout">decisions</button>
+<button id="recall" type="button" data-cmd="recall" aria-pressed="false" aria-controls="readout">recall</button>
+</div>
+<label>Search words <select id="terms"><option>backup restore</option><option>backup</option><option>restore</option></select></label>
+</div>
+<div id="readout" aria-live="polite" aria-atomic="true" data-found="false">
+<div class="answer">
+<svg class="clock" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+<circle cx="54" cy="54" r="49" stroke="currentColor" opacity=".2" stroke-width="2"/>
+<circle cx="54" cy="54" r="41" stroke="currentColor" opacity=".65" stroke-width="5" pathLength="60" stroke-dasharray=".37 4.63" transform="rotate(-91 54 54)"/>
+<g class="unknown" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M42 44a12 12 0 1 1 18 10q-6 3-6 9"/><circle cx="54" cy="74" r="1" fill="currentColor"/></g>
+<g class="known" stroke="currentColor">
+<circle class="elapsed" cx="54" cy="54" r="49" stroke-width="5" pathLength="60" stroke-dasharray="14 60" transform="rotate(-90 54 54)" stroke-linecap="round"/>
+<path d="M54 24V54L84 51" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="54" r="4.5" fill="currentColor"/>
+</g></svg>
+<div><h2 id="answer"></h2><p id="context"></p></div></div>
+<div class="result"><div class="command"><code id="invocation"></code><span class="n" id="quantity"></span></div>
+<ol id="records" aria-label="Matches in returned order">
+<li class="track record" id="tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l4 4v14H4V3h2M15 3v5h5M8 12h8M8 16h6"/></svg><div><p>The restore took 14 minutes.</p><span>31 March 2026 · Tracker</span><details class="source"><summary>Read line 8</summary><pre>- 2026-03-31: backup test for D-7 done. The restore took 14 minutes.</pre><a href="https://github.com/gokselkacar/how-i-work/blob/main/tools/decision-search/example/notes/spring-sale-tracker.md">spring-sale-tracker.md</a></details></div></li>
+<li class="record" id="decision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><p>Run the database backup test once, before the spring sale.</p><span>30 March 2026 · D-7 · Done</span><details class="source"><summary>Read line 9</summary><pre>- 2026-03-30 · D-7 · Run the database backup test once, before the spring sale. · status: done</pre><a href="https://github.com/gokselkacar/how-i-work/blob/main/tools/decision-search/example/decision-index.md">decision-index.md</a></details></div></li>
+</ol><p class="empty" id="empty" hidden>There is no match for “restore” in the decision index.</p></div>
+</div></section>
+<details><summary>See the recorded output</summary>
+<p>The command runs from the public example folder. I shortened file paths and omitted the refresh details. The records are fictional.</p>
+<pre id="output"></pre></details>
+<details><summary>Why do the results change?</summary>
+<p>I built <code>decisions</code> to find what I decided. It includes decision records and notes marked as my words. <code>recall</code> also searches trackers, notes and earlier reports. Both use the same local index.</p>
+<p>Try <strong>backup</strong> on its own. Both commands show the completed decision. The search groups records by reference and skips the later tracker match for D-7. Adding <strong>restore</strong> puts that tracker entry first in <code>recall</code>, so you can see both sources.</p>
+<p>These are six saved searches using word matches. This page runs no model and reads no files on your computer.</p>
+</details>
+<footer><p>Recorded with the public search tool and the tea shop example.</p><a href="../decision-check/">Which decision still applies? <span aria-hidden="true">→</span></a></footer>
+<script>
+'use strict';
+const saved={"decisions":{"backup restore":{"count":1,"decision":true,"tracker":false,"text":"== Older or one-off entries (history only, do not follow; a CURRENT entry above or a newer decision replaces them; --history shows the full chain):\n2026-03-30 · [DONE] index · D-7 · decision-index.md:9\n    - 2026-03-30 · D-7 · Run the database backup test once, before the spring sale. · status: done"},"backup":{"count":1,"decision":true,"tracker":false,"text":"== Older or one-off entries (history only, do not follow; a CURRENT entry above or a newer decision replaces them; --history shows the full chain):\n2026-03-30 · [DONE] index · D-7 · decision-index.md:9\n    - 2026-03-30 · D-7 · Run the database backup test once, before the spring sale. · status: done"},"restore":{"count":0,"decision":false,"tracker":false,"text":"-- 0 results, profile example"}},"recall":{"backup restore":{"count":2,"decision":true,"tracker":true,"text":"2026-03-31 · tracker · D-7 · notes/spring-sale-tracker.md:8\n    - 2026-03-31: backup test for D-7 done. The restore took 14 minutes.\n== Older or one-off entries (history only, do not follow; a CURRENT entry above or a newer decision replaces them; --history shows the full chain):\n2026-03-30 · [DONE] index · D-7 · decision-index.md:9\n    - 2026-03-30 · D-7 · Run the database backup test once, before the spring sale. · status: done"},"backup":{"count":1,"decision":true,"tracker":false,"text":"== Older or one-off entries (history only, do not follow; a CURRENT entry above or a newer decision replaces them; --history shows the full chain):\n2026-03-30 · [DONE] index · D-7 · decision-index.md:9\n    - 2026-03-30 · D-7 · Run the database backup test once, before the spring sale. · status: done"},"restore":{"count":1,"decision":false,"tracker":true,"text":"2026-03-31 · tracker · D-7 · notes/spring-sale-tracker.md:8\n    - 2026-03-31: backup test for D-7 done. The restore took 14 minutes."}}};
+const el=id=>document.getElementById(id);
+const options=Array.from(document.querySelectorAll('[data-cmd]'));
+function render(){
+ const mode=location.hash==='#recall'?'recall':'decisions';
+ const search=el('terms').value;
+ const run=saved[mode][search];
+ const more=mode==='recall';
+ const found=run.tracker;
+ const text=found?'It took 14 minutes.':run.decision?'The test is marked done.':'No matching decision.';
+ let why;
+ if (found) why='Recall found the time in the tracker. The decision only says the test was done.';
+ else if (!more) why='I use decisions to look up what I approved. Switch to recall to search the tracker too.';
+ else why='The tracker mentions D-7, so the search groups it with the decision. Add “restore” to see the missing detail.';
+ for(const b of options)b.setAttribute('aria-pressed',String(mode===b.dataset.cmd));
+ el('readout').dataset.found=String(found);
+ el('answer').textContent=text;
+ el('context').textContent=why;
+ el('tracker').hidden=!found;el('decision').hidden=!run.decision;el('empty').hidden=found||run.decision;
+ el('quantity').textContent=run.count+(run.count===1?' match':' matches');
+ el('invocation').textContent='$ '+mode+' '+search;
+ el('output').textContent=run.text;
+ el('readout').getAnimations({subtree:true}).forEach(a=>{a.cancel();a.play()});
+}
+for(const button of options)button.addEventListener('click',()=>{
+ const dest='#'+button.dataset.cmd;
+ if(location.hash!==dest)location.hash=dest;
+});
+window.addEventListener('hashchange',render);
+window.addEventListener('pageshow',render);
+el('terms').addEventListener('change',render);
+el('demo').hidden=false;
+el('readout').classList.add('enter');
+render();
+</script>
+</main></body></html>

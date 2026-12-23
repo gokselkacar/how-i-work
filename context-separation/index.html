@@ -45,12 +45,10 @@ button:focus-visible, input:focus-visible + span, summary:focus-visible { outlin
 .nav button { display: inline-flex; align-items: center; gap: 10px; padding: 15px 2px; border-bottom: 3px solid transparent; color: var(--muted); font-size: 16px; font-weight: 600 }
 .nav button[aria-pressed="true"] { color: var(--teal); border-color: currentColor }
 .nav button:hover { color: var(--ink) }
-.nav button span { font: 13px var(--mono); opacity: .82 }
 .lab { background: var(--paper); border: 1px solid #304258; border-radius: 0 18px 18px 18px; overflow: hidden }
 .pane { display: grid; grid-template-columns: 45% 55% }
 .controls { padding: 32px 34px 35px; min-width: 0 }
-.eyebrow { font: bold 11px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--muted) }
-h2 { font-size: 26px; line-height: 1.22; font-weight: 610; letter-spacing: -.04em; margin: 10px 0 18px }
+h2 { font-size: 26px; line-height: 1.22; font-weight: 610; letter-spacing: -.04em; margin: 0 0 18px }
 .choices { gap: 4px; background: #080f1b; border-radius: 10px; padding: 4px; border: 1px solid var(--line) }
 .choices label { flex: 1; text-align: center; position: relative; min-width: 0 }
 .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 50%; top: 50%; margin: 0 }
@@ -94,12 +92,10 @@ footer button span { margin-left: 6px }
   h1 { margin: 22px 0 10px; font-size: clamp(29px, 7.45vw, 38px); line-height: 1.13; text-wrap: balance }
   .lead { font-size: 15px }
   .nav { margin: 12px 0 -1px; justify-content: space-between; gap: 12px; padding: 0 3px }
-  .nav button { text-align: left; display: grid; padding: 9px 0; font-size: 14px; gap: 2px; min-height: 50px }
-  .nav button span { font-size: 10px }
+  .nav button { text-align: center; justify-content: center; padding: 10px 0; font-size: 14px; min-height: 46px }
   .pane { display: block }
   .controls { padding: 19px 18px 16px }
-  .eyebrow { font-size: 10px }
-  h2 { font-size: 21px; margin: 6px 0 13px }
+  h2 { font-size: 21px; margin: 0 0 13px }
   pre { font-size: 15px; margin: 16px 0 5px }
   .explain { font-size: 14px; min-height: 0 }
   .scene { border: none; border-block: 1px solid var(--line); padding: 10px 8px }
@@ -142,7 +138,7 @@ a {color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
 .jump {font-size:15px;font-weight:600}
 #try {margin:40px auto;padding-top:28px;border-block:1px solid var(--line);scroll-margin-top:4px}
 #try h2:first-of-type {font-size:34px;margin:0 0 9px;text-wrap:balance}
-#try h3 {font-size:23px;line-height:1.25;letter-spacing:-.03em;margin:8px 0 18px}
+#try h3 {font-size:23px;line-height:1.25;letter-spacing:-.03em;margin:0 0 18px}
 #try .lead {font-size:16px;max-width:none}
 #try .nav {margin-top:15px}
 #results {border-top:1px solid var(--line);padding-top:29px}
@@ -156,7 +152,7 @@ a {color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
   .story h2,#try h2:first-of-type {font-size:24px;line-height:1.17}
   .story li {padding-left:2px}
   #try {margin:25px 0;padding-top:24px}
-  #try h3 {font-size:20px;margin:6px 0 12px}
+  #try h3 {font-size:20px;margin:0 0 12px}
   #try .lead {font-size:15px}
   .jump {font-size:13px}
 }
@@ -256,14 +252,13 @@ a:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
 <p class="lead">These examples use invented data. Change one detail to see what the agent can do.</p>
 <noscript><p class="explain">This page shows the first example. Turn on JavaScript to explore all six outcomes.</p></noscript>
 <div class="nav" role="group" aria-label="Choose an example">
-<button aria-pressed="true" data-scene="folders"><span>01</span>Folder scope</button>
-<button aria-pressed="false" data-scene="notes"><span>02</span>Personal notes</button>
-<button aria-pressed="false" data-scene="trust"><span>03</span>Hook trust</button>
+<button aria-pressed="true" data-scene="folders">Folder scope</button>
+<button aria-pressed="false" data-scene="notes">Personal notes</button>
+<button aria-pressed="false" data-scene="trust">Hook trust</button>
 </div>
 <section class="lab" aria-labelledby="question">
 <div class="pane">
 <div class="controls">
-<p class="eyebrow" id="label">Directory listing</p>
 <h3 id="question">Which folders should I list?</h3>
 <div class="choices" role="radiogroup" aria-labelledby="question">
 <label><input type="radio" name="option" value="0" checked><span>All folders</span></label>
@@ -331,7 +326,6 @@ a:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
 // This is a fixed set of illustrations. It never evaluates the displayed commands.
 const examples = {
   folders: {
-    label: 'Directory listing',
     question: 'Which folders should I list?',
     options: ['All folders', 'Work only'],
     states: [
@@ -352,7 +346,6 @@ const examples = {
     ]
   },
   notes: {
-    label: 'One personal search',
     question: 'Which agent needs the note?',
     options: ['Claude Code', 'Codex'],
     states: [
@@ -373,8 +366,7 @@ const examples = {
     ]
   },
   trust: {
-    label: 'Scripted Codex review',
-    question: 'Do the hooks still match?',
+    question: 'Do the Codex hooks still match?',
     options: ['Changed', 'Verified'],
     states: [
       {
@@ -470,7 +462,6 @@ function render() {
     choice.checked = index === selected[active];
     choice.nextElementSibling.textContent = example.options[index];
   });
-  select('#label').textContent = example.label;
   select('#question').textContent = example.question;
   select('pre b').textContent = active === 'notes' ? '›' : '$';
   select('#snippet').textContent = state.snippet;
