@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Compare seven AI models on 20 pairs of fictional listings. See who accepted each original, who found the planted edit and where responses stopped early."
+    />
+    <title>Compare seven listing verifiers | Private vs. Hosted AI</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="listings.css" />
+    <script src="records.js" defer></script>
+    <script src="compare.js" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="../private-vs-hosted/index.html"
+          ><svg viewBox="0 0 36 32" aria-hidden="true" fill="currentColor">
+            <path d="M0 1h2v30H0zm4 0h3v30H4zm5 0h4v30H9zm6 0h4v30h-4zm6 0a15 15 0 0 1 0 30z" /></svg
+          >Private vs. Hosted AI</a
+        >
+        <nav aria-label="Study">
+          <button id="original" aria-pressed="false">3 models · 40 pairs</button
+          ><button id="seven" aria-pressed="true">7 models · 20 pairs</button>
+        </nav>
+        <span class="date">Nov &amp; Dec 2026</span>
+      </header>
+      <noscript
+        >This comparison needs JavaScript.
+        <a
+          href="https://github.com/gokselkacar/private-vs-hosted-ai/blob/435a23c05ad96994c34fedae2cf0d82d58077319/comparison/Listings-cases.csv"
+          >View the 140 case records</a
+        >.</noscript
+      >
+      <main>
+        <section id="shared">
+          <div class="hero">
+            <h1 id="headline">Why did three models score <em>16/20?</em></h1>
+            <p id="sub">
+              A pass takes two decisions. Accept the original and name the changed fact. Sol and Qwen3.5
+              flagged different originals. DeepSeek left two pairs unfinished.
+            </p>
+          </div>
+          <div class="layout">
+            <div class="plot">
+              <div class="tools">
+                <h2 id="total">20 factual pairs</h2>
+                <div class="compareControl">
+                  <button id="resetShared" class="resetAll" hidden>Show all</button
+                  ><button class="choose" aria-haspopup="dialog">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      stroke="currentColor"
+                      fill="none"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    >
+                      <path d="M2 6h4m5 0h7M2 14h8m5 0h3" />
+                      <circle cx="8.5" cy="6" r="2.3" />
+                      <circle cx="12.5" cy="14" r="2.3" /></svg
+                    >Choose models
+                  </button>
+                </div>
+                <div class="legend">
+                  <span class="key"><i class="swatch pass"></i>Passed</span
+                  ><span class="key"><i class="swatch flag"></i>Original flagged</span
+                  ><span class="key"><i class="swatch incomplete"></i>Incomplete</span>
+                </div>
+              </div>
+              <div id="matrix" class="chart"></div>
+              <template id="verifier-row">
+                <div class="row">
+                  <div class="model"></div>
+                  <div class="strip" aria-hidden="true"></div>
+                  <div class="score"></div>
+                </div>
+              </template>
+              <p class="hint" id="guidance">
+                <b>Select a column</b> to inspect one product across all seven models. The first three also
+                checked the full set of 40 pairs.
+              </p>
+              <button id="jump" class="diffJump" hidden></button
+              ><label class="choice"
+                ><input type="checkbox" id="omit" />Exclude four disputed backpack pairs</label
+              >
+              <p id="warning" class="warning" hidden>
+                These four exclusions come from Sol’s own objections, so this view favours Sol.
+              </p>
+              <details id="parts">
+                <summary>See both decisions behind each score</summary>
+                <div id="counts"></div>
+                <p id="outputNote">
+                  DeepSeek hit the output limit on both versions of BAG-001 and the original of BAG-005. A
+                  named change still counts on its own. An incomplete pair earns no credit.
+                </p>
+              </details>
+            </div>
+            <aside id="inspect">
+              <div class="pager">
+                <div class="select"><select id="which" aria-label="Choose a product"></select></div>
+                <span class="count" id="counter"></span
+                ><button class="step" id="prev" aria-label="Previous pair">←</button
+                ><button class="step" id="next" aria-label="Next pair">→</button>
+              </div>
+              <div id="feature">
+                <div class="art"><img id="productImage" alt="" /></div>
+                <h2 id="productName"></h2>
+                <div class="change">
+                  <div><span>Original</span><b id="before"></b></div>
+                  <div><span>Edited</span><b id="after"></b></div>
+                </div>
+                <p class="explain" id="explanation"></p>
+              </div>
+              <a class="evidence" href="#evidence">Inspect the evidence <span>↓</span></a>
+            </aside>
+          </div>
+          <section id="evidence" class="notes" tabindex="-1">
+            <h2 id="evidenceTitle"></h2>
+            <p id="caseNote"></p>
+            <div class="twocol">
+              <div>
+                <h3>Supplier sheet</h3>
+                <p id="fields"></p>
+                <p id="supplierNotes"></p>
+                <h3 id="originalTitle"></h3>
+                <p class="bullet" id="originalBullet"></p>
+                <p><b>Description</b> <span id="originalText"></span></p>
+                <h3 id="editTitle"></h3>
+                <p class="bullet" id="editBullet"></p>
+                <p><b>Description</b> <span id="editText"></span></p>
+              </div>
+              <div>
+                <h3>What each verifier did</h3>
+                <div id="decisions"></div>
+              </div>
+            </div>
+          </section>
+          <details>
+            <summary>How to repeat the comparison</summary>
+            <p>
+              Keep the supplier sheets, original listings and verification task fixed. Ten edits add a
+              material and ten change a measurement. Score the first response. A verifier must accept the
+              original and name the edit in the flagged claim. Quoting the edit only as evidence earns no
+              credit.
+            </p>
+            <p>
+              These are recorded runs from November and December 2026. Models, precision, settings and
+              hardware varied. The results cannot isolate the effect of hosting or predict performance on
+              other work. A disputed original stays in the primary score.
+            </p>
+            <p>
+              Use the case rows to check all seven runs. The published follow-up script recounts Qwen4,
+              DeepSeek and GLM only.
+            </p>
+            <div class="docs">
+              <a
+                href="https://github.com/gokselkacar/private-vs-hosted-ai/blob/435a23c05ad96994c34fedae2cf0d82d58077319/comparison/Listings-cases.csv"
+                >140 case records ↗</a
+              ><a
+                href="https://github.com/gokselkacar/private-vs-hosted-ai/tree/435a23c05ad96994c34fedae2cf0d82d58077319/local-models"
+                >Local settings ↗</a
+              ><a
+                href="https://github.com/gokselkacar/private-vs-hosted-ai/tree/435a23c05ad96994c34fedae2cf0d82d58077319/comparison"
+                >Hosted settings ↗</a
+              >
+            </div>
+          </details>
+        </section>
+        <section id="study" hidden>
+          <div class="hero">
+            <h1>What did the <em>rules</em> catch?</h1>
+            <p>
+              Each model checked 40 originals and 40 altered listings. Half the edits changed facts. The
+              other half used banned wording or left out a required field.
+            </p>
+          </div>
+          <div class="layout">
+            <div class="plot">
+              <div class="tools">
+                <h2>40 listing pairs</h2>
+                <div class="compareControl">
+                  <button id="resetStudy" class="resetAll" hidden>Show all</button
+                  ><button class="choose" aria-haspopup="dialog">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      stroke="currentColor"
+                      fill="none"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    >
+                      <path d="M2 6h4m5 0h7M2 14h8m5 0h3" />
+                      <circle cx="8.5" cy="6" r="2.3" />
+                      <circle cx="12.5" cy="14" r="2.3" /></svg
+                    >Choose models
+                  </button>
+                </div>
+              </div>
+              <div id="full"></div>
+              <p class="hint">
+                An alert on any detail counts here, even if the verifier missed the planted edit. Store
+                rules caught all 20 wording and field errors.
+              </p>
+              <a class="evidence" href="../private-vs-hosted/index.html"
+                >Open the full original study<span>→</span></a
+              >
+            </div>
+            <aside>
+              <div class="art"><img src="../images/lamp.svg" alt="" /></div>
+              <h2>Would it pass the original?</h2>
+              <p class="explain">
+                Qwen3.5 caught the invented walnut base. It also challenged a USB-C adapter that only
+                appeared in the supplier notes. The factual pair score checks both decisions.
+              </p>
+              <button id="lamp" class="evidence jump">Compare seven verifiers <span>→</span></button>
+            </aside>
+          </div>
+        </section>
+        <div id="status" class="sr" role="status"></div>
+      </main>
+      <footer>
+        <span>Recorded results · Fictional listings</span>
+        <div class="docs">
+          <a href="../index.html">All projects</a
+          ><a href="../local-models/index.html#listings">Local tests</a
+          ><a href="../comparison/index.html#listings">Hosted follow-up</a>
+        </div>
+      </footer>
+    </div>
+    <dialog id="picker" aria-labelledby="pickTitle" aria-describedby="pickInfo">
+      <div class="pickerTitle">
+        <h2 id="pickTitle">Choose models</h2>
+        <button id="cancel" aria-label="Close without applying">×</button>
+      </div>
+      <p id="pickInfo"></p>
+      <div class="quick">
+        <button id="allModels">Select all</button><button id="onlyLocal">Local</button
+        ><button id="onlyHosted">Hosted</button><button id="none">Clear</button>
+      </div>
+      <div id="options"></div>
+      <div id="commitBar">
+        <span id="pickedCount" role="status"></span><button id="apply">Compare</button>
+      </div>
+    </dialog>
+  </body>
+</html>
