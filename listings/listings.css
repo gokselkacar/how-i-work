@@ -377,6 +377,25 @@ main {
   text-underline-offset: 4px;
 }
 
+.link-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.diffJump.down .link-icon {
+  transform: rotate(90deg);
+}
+.docs .link-icon {
+  margin-inline-start: 0.36em;
+}
+
 /* Product inspector */
 aside {
   align-self: start;
@@ -493,7 +512,7 @@ aside h2 {
 .evidence:hover {
   background: #0d392b;
 }
-.evidence span {
+.evidence .link-icon {
   font-size: 20px;
   line-height: 1;
 }
@@ -650,6 +669,18 @@ dialog {
   box-shadow: 0 25px 85px #08241b38;
   overscroll-behavior: contain;
 }
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#options {
+  min-height: 86px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Leave room for the focus ring at the edge of the scrolling list. */
+  padding-inline: 8px;
+  margin-inline: -8px;
+}
 dialog::backdrop {
   background: rgba(8, 34, 30, 0.4);
   backdrop-filter: blur(3px);
@@ -697,7 +728,8 @@ body:has(dialog[open]) {
   text-underline-offset: 3px;
 }
 #options label {
-  min-height: 51px;
+  min-height: 57px;
+  padding: 5px 0;
   border-top: 1px solid var(--line);
   gap: 12px;
   cursor: pointer;
@@ -707,8 +739,8 @@ body:has(dialog[open]) {
 #options label:hover {
   background: #e9eddf;
 }
-#options label span {
-  margin-left: auto;
+#options label small {
+  display: block;
   color: var(--sub);
   font-size: 14px;
   font-weight: 500;
@@ -922,10 +954,17 @@ body:has(dialog[open]) {
     font-size: 15px;
     letter-spacing: -0.022em;
   }
-  .model small {
-    display: inline;
-    font-size: 12.5px;
-    margin: 0 0 0 6px;
+  .model small,
+  #study th small {
+    font-size: 13px;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+  #study th .weights {
+    display: block;
+  }
+  #study th .separator {
+    display: none;
   }
   .score {
     font: 600 18px/1.15 var(--sans);
@@ -1087,7 +1126,7 @@ body:has(dialog[open]) {
     min-height: 50px;
     gap: 9px;
   }
-  #options label span {
+  #options label small {
     font-size: 13px;
   }
   #apply {
@@ -1169,5 +1208,21 @@ body:has(dialog[open]) {
   }
   .chart {
     --gap: 2px;
+  }
+}
+@media (max-height: 620px) {
+  dialog {
+    padding-block: 10px;
+    max-height: calc(100dvh - 20px);
+  }
+  #pickInfo {
+    margin: 0 0 7px;
+    line-height: 1.3;
+  }
+  .quick {
+    padding-bottom: 6px;
+  }
+  #commitBar {
+    padding-top: 8px;
   }
 }

@@ -13,9 +13,9 @@
     />
     <title>Compare seven listing verifiers | Private vs. Hosted AI</title>
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="listings.css" />
-    <script src="records.js" defer></script>
-    <script src="compare.js" defer></script>
+    <link rel="stylesheet" href="listings.css?v=fa941ec24a" />
+    <script src="records.js?v=c1d2ff2983" defer></script>
+    <script src="compare.js?v=fc8a22df38" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -86,7 +86,11 @@
                 <b>Select a column</b> to inspect one product across all seven models. The first three also
                 checked the full set of 40 pairs.
               </p>
-              <button id="jump" class="diffJump" hidden></button
+              <button id="jump" class="diffJump" hidden>
+                <span id="jumpLabel"></span
+                ><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2 10h16m-6-6 6 6-6 6" />
+                </svg></button
               ><label class="choice"
                 ><input type="checkbox" id="omit" />Exclude four disputed backpack pairs</label
               >
@@ -106,8 +110,15 @@
               <div class="pager">
                 <div class="select"><select id="which" aria-label="Choose a product"></select></div>
                 <span class="count" id="counter"></span
-                ><button class="step" id="prev" aria-label="Previous pair">←</button
-                ><button class="step" id="next" aria-label="Next pair">→</button>
+                ><button class="step" id="prev" aria-label="Previous pair">
+                  <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M18 10H2m6-6-6 6 6 6" />
+                  </svg></button
+                ><button class="step" id="next" aria-label="Next pair">
+                  <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M2 10h16m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
               </div>
               <div id="feature">
                 <div class="art"><img id="productImage" alt="" /></div>
@@ -118,7 +129,11 @@
                 </div>
                 <p class="explain" id="explanation"></p>
               </div>
-              <a class="evidence" href="#evidence">Inspect the evidence <span>↓</span></a>
+              <a class="evidence" href="#evidence"
+                >Inspect the evidence
+                <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M10 2v16m-6-6 6 6 6-6" /></svg
+              ></a>
             </aside>
           </div>
           <section id="evidence" class="notes" tabindex="-1">
@@ -162,14 +177,17 @@
             <div class="docs">
               <a
                 href="https://github.com/gokselkacar/private-vs-hosted-ai/blob/435a23c05ad96994c34fedae2cf0d82d58077319/comparison/Listings-cases.csv"
-                >140 case records ↗</a
+                >140 case records<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 16 16 4M5 4h11v11" /></svg></a
               ><a
                 href="https://github.com/gokselkacar/private-vs-hosted-ai/tree/435a23c05ad96994c34fedae2cf0d82d58077319/local-models"
-                >Local settings ↗</a
+                >Local settings<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 16 16 4M5 4h11v11" /></svg></a
               ><a
                 href="https://github.com/gokselkacar/private-vs-hosted-ai/tree/435a23c05ad96994c34fedae2cf0d82d58077319/comparison"
-                >Hosted settings ↗</a
-              >
+                >Hosted settings<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 16 16 4M5 4h11v11" /></svg
+              ></a>
             </div>
           </details>
         </section>
@@ -209,8 +227,9 @@
                 rules caught all 20 wording and field errors.
               </p>
               <a class="evidence" href="../private-vs-hosted/index.html"
-                >Open the full original study<span>→</span></a
-              >
+                >Open the full original study<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2 10h16m-6-6 6 6-6 6" /></svg
+              ></a>
             </div>
             <aside>
               <div class="art"><img src="../images/lamp.svg" alt="" /></div>
@@ -219,7 +238,12 @@
                 Qwen3.5 caught the invented walnut base. It also challenged a USB-C adapter that only
                 appeared in the supplier notes. The factual pair score checks both decisions.
               </p>
-              <button id="lamp" class="evidence jump">Compare seven verifiers <span>→</span></button>
+              <button id="lamp" class="evidence jump">
+                Compare seven verifiers
+                <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2 10h16m-6-6 6 6-6 6" />
+                </svg>
+              </button>
             </aside>
           </div>
         </section>

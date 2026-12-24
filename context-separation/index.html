@@ -71,7 +71,6 @@ pre b { color: var(--teal); margin-right: .75em; font-weight: 500; user-select: 
 footer { color: var(--muted); line-height: 1.55; padding: 22px 0; font-size: 14px }
 footer button { color: var(--teal); font-weight: 600; min-height: 40px; flex: none }
 footer button:hover { text-decoration: underline }
-footer button span { margin-left: 6px }
 [hidden] { display:none !important }
 @media(max-width:910px) {
   .controls { padding: 26px 20px }
@@ -132,7 +131,7 @@ footer button span { margin-left: 6px }
 .story li {padding-left:6px;margin:12px 0}
 .story li::marker {color:var(--teal)}
 .story code {background:#192838;padding:2px 6px;border-radius:5px;font:.89em var(--mono)}
-.story svg {width:100%;display:block;height:auto;margin:25px 0}
+.story svg:not(.link-icon) {width:100%;display:block;height:auto;margin:25px 0}
 .slim {display:none}
 a {color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
 .jump {font-size:15px;font-weight:600}
@@ -161,6 +160,7 @@ a.brand {color:var(--ink); text-decoration:none}
 a.brand:hover {text-decoration:underline; text-underline-offset:4px}
 a:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
 .links {display:flex; gap:12px 20px; flex-wrap:wrap; justify-content:space-between; align-items:center}
+.link-icon{width:1em;height:1em;vertical-align:-.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;margin-inline-start:.36em}
 </style>
 <noscript><style>.nav, .choices, #next {display:none} .lab {margin-top:22px}</style></noscript>
 </head>
@@ -168,7 +168,7 @@ a:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
 <main id="top">
 <header>
 <a class="brand" href="../"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a>
-<a class="jump" href="#try">Try the examples ↓</a>
+<a class="jump" href="#try">Try the examples<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16m-6-6 6 6 6-6"/></svg></a>
 </header>
 <article class="story"><h1>Keeping work and personal context separate in Claude Code and Codex</h1>
 <p class="intro">On my Mac, work agents could read my private notes, and personal sessions loaded work rules and memory. I separated the two setups and added checks on what Claude Code and Codex could read. In a seven-day replay, the new setup added no prompts for ordinary work and blocked two more commands than the old one.</p>
@@ -294,7 +294,7 @@ a:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
 <p class="reason">The wildcard includes the personal folder. I kept this block because the agent can list just the work folders instead.</p>
 </div>
 </section>
-<footer><p>These examples run offline. They never read your files or run commands.</p><button id="next">Next example <span aria-hidden="true">→</span></button></footer>
+<footer><p>These examples run offline. They never read your files or run commands.</p><button id="next">Next example<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></button></footer>
 </section><div class="story"><h2>What&#39;s in the kit</h2>
 <p>I keep the reusable tools in a private kit. Work and personal sessions share the tools. Each has its own rules, memory and search index.</p>
 <ul>
@@ -319,7 +319,7 @@ a:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
 <li><strong>Automated tests.</strong> On December 20, 2026 (UTC), all 115 tests for decision search, hooks and the guard passed on both Python 3.12 and 3.15.</li>
 <li><strong>Daily use.</strong> I switched my daily setup on December 20, 2026 (UTC). I don’t yet have a week of results from normal use.</li>
 </ul>
-<div class="back links"><a class="jump" href="../">All examples</a><a class="jump" href="#top">Back to the start ↑</a></div></div></main>
+<div class="back links"><a class="jump" href="../">All examples</a><a class="jump" href="#top">Back to the start<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V2m-6 6 6-6 6 6"/></svg></a></div></div></main>
 <script>
 'use strict';
 
@@ -470,7 +470,7 @@ function render() {
   select('.verdict').dataset.kind = state.kind;
   select('.badge').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="${signal.icon}"/></svg>${signal.label}`;
   select('.reason').textContent = state.reason;
-  select('#next').firstChild.textContent = active === 'trust' ? 'First example ' : 'Next example ';
+  select('#next').firstChild.textContent = active === 'trust' ? 'First example' : 'Next example';
 }
 
 for (const button of buttons) {

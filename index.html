@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>How I check my AI agents | How I work</title>
 <meta name="description" content="Check an export, review a reply, inspect a product claim or look up a dated rule. Use the same fictional cases to compare local and hosted AI.">
+<link rel="icon" type="image/svg+xml" href="images/how-i-work.svg">
 <link rel="canonical" href="https://gokselkacar.github.io/how-i-work/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GitHub Pages">
@@ -55,7 +56,6 @@ h2,h3 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em
 .tile:hover,.tile:focus-visible {text-decoration:none; border-color:var(--teal); background:linear-gradient(125deg,#16293e,#0d2029)}
 .tile p {font-size:16px; margin:9px 0 16px; color:var(--muted); text-wrap:pretty}
 .action {margin-top:auto; font-weight:600; color:var(--teal)}
-.action span {display:inline-block; margin-left:4px}
 .art {width:100%; max-width:406px; align-self:center; margin:5px 0 21px}
 .art text {font:500 15px var(--mono)}
 .slate {fill:#0b1421; stroke:#405672}
@@ -65,9 +65,9 @@ h2,h3 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em
 .gold {fill:var(--gold)}
 .red {fill:var(--red)}
 @media(prefers-reduced-motion:no-preference) {
-  .tile,.action span {transition:transform .24s ease, border-color .2s ease}
+  .tile,.action .link-icon {transition:transform .24s ease, border-color .2s ease}
   .tile:hover,.tile:focus-visible {transform:translateY(-2px)}
-  .tile:is(:hover,:focus-visible) .action span {transform:translateX(5px)}
+  .tile:is(:hover,:focus-visible) .action .link-icon {transform:translateX(5px)}
   .tile:is(:hover,:focus-visible) .trace {animation:ink .78s ease-out both}
   .tile:is(:hover,:focus-visible) .cell {animation:appear .5s ease-out both}
   @keyframes ink {from{stroke-dasharray:0 340}to{stroke-dasharray:340 0}}
@@ -110,37 +110,38 @@ header nav a:first-child {color:var(--muted)}
 @media(max-width:740px){.project .copy {padding:17px 18px 0}.project .actions{padding:12px 18px 17px}.project p{font-size:16px}.sub{font-size:27px} .preview{aspect-ratio:2.85}header nav{gap:14px}header nav a:first-child{font-size:14px}}
 @media(max-width:380px){.brand{gap:4px}.brand svg{width:23px} header{gap:4px}header nav {gap:10px}.brand,header nav a:first-child,header a{font-size:13px}}
 @media(prefers-reduced-motion:no-preference) {.preview img{transition:transform .28s ease}.project:has(.primary:is(:hover,:focus-visible)) .preview img {transform:scale(1.025)}}
+.link-icon{width:1em;height:1em;vertical-align:-.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;margin-inline-start:.36em}
 </style>
 </head>
 <body>
 <main>
-<header><span class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>How I work</span><nav aria-label="Links"><a href="#workflow">Workflows</a><a href="https://github.com/gokselkacar/how-i-work">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<header><span class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>How I work</span><nav aria-label="Links"><a href="#workflow">Workflows</a><a href="https://github.com/gokselkacar/how-i-work">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></nav></header>
 <h1>How I check my AI agents</h1>
 <p class="intro">Try four projects with fictional data. <a href="./comparison/">Compare local and hosted models</a></p>
 <section class="gallery" aria-label="Projects">
 <article class="project">
 <div class="preview c1" aria-hidden="true"><img class="screen" src="images/checks.webp" alt=""></div>
 <div class="copy"><h2>AI Product Guide Checker</h2><p>Two reports look identical. Check the downloaded files before you change the guide.</p></div>
-<div class="actions"><a class="primary" href="./guide-checker/">Check the export <span aria-hidden="true">→</span></a>
-<a class="source" href="https://github.com/gokselkacar/ai-product-guide-checker" aria-label="GitHub for AI Product Guide Checker">GitHub&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="actions"><a class="primary" href="./guide-checker/">Check the export<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+<a class="source" href="https://github.com/gokselkacar/ai-product-guide-checker" aria-label="GitHub for AI Product Guide Checker">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 </article>
 <article class="project">
 <div class="preview c2" aria-hidden="true"><span class="quote"><span class="who">EN</span><span>“This is ridiculous! THREE emails…”</span></span><span class="quote" lang="tr"><span class="who">TR</span><span>“…az daha dudağımı kesiyordu.”</span></span></div>
 <div class="copy"><h2>Bilingual AI Returns Desk</h2><p>An angry email or a polite note about a chipped cup? Decide which needs a person.</p></div>
-<div class="actions"><a class="primary" href="./returns-desk/">Review the tickets <span aria-hidden="true">→</span></a>
-<a class="source" href="https://github.com/gokselkacar/bilingual-ai-returns-desk" aria-label="GitHub for Bilingual AI Returns Desk">GitHub&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="actions"><a class="primary" href="./returns-desk/">Review the tickets<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+<a class="source" href="https://github.com/gokselkacar/bilingual-ai-returns-desk" aria-label="GitHub for Bilingual AI Returns Desk">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 </article>
 <article class="project">
 <div class="preview c3" aria-hidden="true"><img src="images/lamp.svg" alt=""><img src="images/pack.svg" alt=""></div>
 <div class="copy"><h2>Private vs. Hosted AI</h2><p>A model said the lamp listing promised an adapter. Read the listing and decide.</p></div>
-<div class="actions"><a class="primary" href="./private-vs-hosted/">Inspect the listing <span aria-hidden="true">→</span></a>
-<a class="source" href="https://github.com/gokselkacar/private-vs-hosted-ai" aria-label="GitHub for Private vs. Hosted AI">GitHub&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="actions"><a class="primary" href="./private-vs-hosted/">Inspect the listing<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+<a class="source" href="https://github.com/gokselkacar/private-vs-hosted-ai" aria-label="GitHub for Private vs. Hosted AI">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 </article>
 <article class="project">
 <div class="preview c4" aria-hidden="true"><img class="prints" src="images/prints.svg" alt=""></div>
 <div class="copy"><h2>Recall</h2><p>One order, two pickup rules. Move the date to see which one the agent should use.</p></div>
-<div class="actions"><a class="primary" href="./recall/">Try the timeline <span aria-hidden="true">→</span></a>
-<a class="source" href="https://github.com/gokselkacar/how-i-work/tree/main/tools/recall-evaluation" aria-label="GitHub for Recall">GitHub&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="actions"><a class="primary" href="./recall/">Try the timeline<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
+<a class="source" href="https://github.com/gokselkacar/how-i-work/tree/main/tools/recall-evaluation" aria-label="GitHub for Recall">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 </article>
 </section>
 <h2 class="sub" id="workflow">Inside my workflow</h2>
@@ -152,7 +153,7 @@ header nav a:first-child {color:var(--muted)}
 </svg>
 <h3>Where should an agent stop?</h3>
 <p>Try a search that reaches a personal folder. See why I kept two blocks.</p>
-<span class="action">Try the guard <span aria-hidden="true">→</span></span>
+<span class="action">Try the guard<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
 </a>
 <a href="./decision-rows/" class="tile">
 <svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -160,7 +161,7 @@ header nav a:first-child {color:var(--muted)}
 </svg>
 <h3>Where did the last row go?</h3>
 <p>Change how the index reads 151 decisions and see which rows it keeps.</p>
-<span class="action">Explore the rows <span aria-hidden="true">→</span></span>
+<span class="action">Explore the rows<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
 </a>
 <a href="./decision-check/" class="tile">
 <svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -171,7 +172,7 @@ header nav a:first-child {color:var(--muted)}
 </svg>
 <h3>Which decision still applies?</h3>
 <p>Compare the old and new shipping rules, then inspect nine search checks.</p>
-<span class="action">Compare the results <span aria-hidden="true">→</span></span>
+<span class="action">Compare the results<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
 </a>
 <a href="./review/" class="tile">
 <svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -181,10 +182,10 @@ header nav a:first-child {color:var(--muted)}
 </svg>
 <h3>Can this change merge?</h3>
 <p>Change the code after a review and see which checks need to run again.</p>
-<span class="action">Try the review <span aria-hidden="true">→</span></span>
+<span class="action">Try the review<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
 </a>
 </nav>
-<footer><span>How I work</span><a href="https://github.com/gokselkacar/how-i-work#templates">Read the guides and templates <span aria-hidden="true">↗</span></a></footer>
+<footer><span>How I work</span><a href="https://github.com/gokselkacar/how-i-work#templates">Read the guides and templates<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></footer>
 </main>
 </body>
 </html>

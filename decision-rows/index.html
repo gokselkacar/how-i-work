@@ -150,11 +150,12 @@ code,.mono {font-family:var(--mono); font-size:.9em}
   .bit {aspect-ratio:1; border-radius:2px}
   #matrix {gap:3px}
 }
+.link-icon{width:1em;height:1em;vertical-align:-.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;margin-inline-start:.36em}
 </style>
 </head>
 <body>
 <main>
-<header><a class="brand" href="../"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a><a href="https://github.com/gokselkacar/how-i-work">GitHub <span aria-hidden="true">↗</span></a></header>
+<header><a class="brand" href="../"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a><a href="https://github.com/gokselkacar/how-i-work">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></header>
 <h1>Where did the last row go?</h1>
 <p class="intro">The search missed “samovar rentals” on line 155. Try indexing the same file two ways.</p>
 <section class="panel" aria-label="Compare two recorded searches" id="demo" hidden>
@@ -196,7 +197,7 @@ code,.mono {font-family:var(--mono); font-size:.9em}
   <p class="bodycopy">The index cut the table off at 6,000 characters, partway through row 66. The new rule reads each dated row separately. In the public tool, changing that rule now refreshes the index even when the file stays the same.</p>
   <p class="bodycopy">These are two recorded runs of the <a href="https://github.com/gokselkacar/how-i-work/blob/main/tools/decision-search/demo.py">public Python example</a>. Both used the same invented tea shop log, database and word search. The file has four lines above the data, so row 151 is on line 155.</p>
 </aside>
-<footer><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/08-worked-example.md">Read the fix <span aria-hidden="true">↗</span></a><a href="../decision-check/">Compare the nine checks <span aria-hidden="true">→</span></a></footer>
+<footer><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/08-worked-example.md">Read the fix<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="../decision-check/">Compare the nine checks<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a></footer>
 </main>
 <script type="application/json" id="recorded">
 {"rows":[

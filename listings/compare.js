@@ -24,9 +24,11 @@ function element(tag, text, className) {
 }
 
 function modelName(key) {
-  const { name, location } = listings.models[key];
+  const { name, location, weights } = listings.models[key];
   const label = element("span", name);
-  label.append(element("small", location));
+  const details = element("small", location);
+  details.append(element("span", " · ", "separator"), element("span", weights, "weights"));
+  label.append(details);
   return label;
 }
 
@@ -91,7 +93,8 @@ function renderSummary() {
   byId("warning").hidden = !omitted;
   byId("resetShared").hidden = !subset;
   byId("jump").hidden = !subset || !split;
-  byId("jump").textContent = split === 1 ? "Inspect the difference ↓" : "Next difference →";
+  byId("jumpLabel").textContent = split === 1 ? "Inspect the difference" : "Next difference";
+  byId("jump").classList.toggle("down", split === 1);
   byId("outputNote").hidden = omitted || !choices.shared.includes("deepseek");
   if (subset) {
     byId("headline").replaceChildren(
@@ -377,7 +380,7 @@ function openPicker() {
     input.type = "checkbox";
     input.value = id;
     input.checked = choices[scope].includes(id);
-    label.append(input, listings.models[id].name, element("span", listings.models[id].location));
+    label.append(input, modelName(id));
     byId("options").append(label);
   }
   byId("onlyLocal").hidden = scope === "study";

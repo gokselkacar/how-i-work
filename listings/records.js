@@ -8,31 +8,38 @@ const listings = {
   "models": {
     "sonnet": {
       "name": "Claude Sonnet 5.5",
-      "location": "Hosted"
+      "location": "Hosted",
+      "weights": "Proprietary"
     },
     "sol": {
       "name": "GPT-6.2 Sol",
-      "location": "Hosted"
+      "location": "Hosted",
+      "weights": "Proprietary"
     },
     "q35": {
       "name": "Qwen3.5 4B",
-      "location": "Local"
+      "location": "Local",
+      "weights": "Open weights"
     },
     "q4": {
       "name": "Qwen4 35B A3B",
-      "location": "Local"
+      "location": "Local",
+      "weights": "Open weights"
     },
     "gemma": {
       "name": "Gemma 4 26B A4B",
-      "location": "Local"
+      "location": "Local",
+      "weights": "Open weights"
     },
     "deepseek": {
       "name": "DeepSeek V4.1 Flash 1214",
-      "location": "Hosted"
+      "location": "Hosted",
+      "weights": "Open weights"
     },
     "glm": {
       "name": "GLM 5.3 Flash",
-      "location": "Hosted"
+      "location": "Hosted",
+      "weights": "Open weights"
     }
   },
   "study": {
