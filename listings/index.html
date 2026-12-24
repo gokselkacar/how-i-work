@@ -9,26 +9,30 @@
     />
     <meta
       name="description"
-      content="Compare seven AI models on 20 pairs of fictional listings. See who accepted each original, who found the planted edit and where responses stopped early."
+      content="Compare Sol, DeepSeek and Qwen4 on 20 pairs of fictional listings. Show all seven models or explore the original 40-pair study."
     />
-    <title>Compare seven listing verifiers | Private vs. Hosted AI</title>
+    <title>Private vs. Hosted AI | Compare listing verifiers</title>
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="listings.css?v=fa941ec24a" />
+    <link rel="stylesheet" href="listings.css?v=ebb77200f9" />
     <script src="records.js?v=c1d2ff2983" defer></script>
-    <script src="compare.js?v=fc8a22df38" defer></script>
+    <script src="compare.js?v=d922c0f938" defer></script>
   </head>
   <body>
     <div class="wrap">
       <header>
-        <a class="brand" href="../private-vs-hosted/index.html"
+        <a class="brand" href="./index.html"
           ><svg viewBox="0 0 36 32" aria-hidden="true" fill="currentColor">
             <path d="M0 1h2v30H0zm4 0h3v30H4zm5 0h4v30H9zm6 0h4v30h-4zm6 0a15 15 0 0 1 0 30z" /></svg
           >Private vs. Hosted AI</a
         >
-        <nav aria-label="Study">
-          <button id="original" aria-pressed="false">3 models · 40 pairs</button
-          ><button id="seven" aria-pressed="true">7 models · 20 pairs</button>
-        </nav>
+        <div class="studies" role="tablist" aria-label="Study">
+          <button id="sharedTab" role="tab" aria-controls="shared" aria-selected="true">
+            20 shared pairs
+          </button>
+          <button id="original" role="tab" aria-controls="study" aria-selected="false" tabindex="-1">
+            Original study · 40 pairs
+          </button>
+        </div>
         <span class="date">Nov &amp; Dec 2026</span>
       </header>
       <noscript
@@ -39,12 +43,12 @@
         >.</noscript
       >
       <main>
-        <section id="shared">
+        <section id="shared" role="tabpanel" aria-labelledby="sharedTab">
           <div class="hero">
-            <h1 id="headline">Why did three models score <em>16/20?</em></h1>
+            <h1 id="headline">Why did two models score <em>16/20?</em></h1>
             <p id="sub">
-              A pass takes two decisions. Accept the original and name the changed fact. Sol and Qwen3.5
-              flagged different originals. DeepSeek left two pairs unfinished.
+              Sol flagged four originals. DeepSeek flagged two and left two pairs unfinished. All three
+              models passed the 16 undisputed pairs.
             </p>
           </div>
           <div class="layout">
@@ -52,8 +56,7 @@
               <div class="tools">
                 <h2 id="total">20 factual pairs</h2>
                 <div class="compareControl">
-                  <button id="resetShared" class="resetAll" hidden>Show all</button
-                  ><button class="choose" aria-haspopup="dialog">
+                  <button class="choose" aria-haspopup="dialog">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 20 20"
@@ -67,6 +70,7 @@
                       <circle cx="12.5" cy="14" r="2.3" /></svg
                     >Choose models
                   </button>
+                  <button id="resetShared" class="resetAll">Show all 7</button>
                 </div>
                 <div class="legend">
                   <span class="key"><i class="swatch pass"></i>Passed</span
@@ -83,8 +87,8 @@
                 </div>
               </template>
               <p class="hint" id="guidance">
-                <b>Select a column</b> to inspect one product across all seven models. The first three also
-                checked the full set of 40 pairs.
+                <b>Select a column</b> to inspect a pair. A pass requires accepting the original and naming
+                the changed fact.
               </p>
               <button id="jump" class="diffJump" hidden>
                 <span id="jumpLabel"></span
@@ -191,7 +195,7 @@
             </div>
           </details>
         </section>
-        <section id="study" hidden>
+        <section id="study" role="tabpanel" aria-labelledby="original" hidden>
           <div class="hero">
             <h1>What did the <em>rules</em> catch?</h1>
             <p>
@@ -204,8 +208,7 @@
               <div class="tools">
                 <h2>40 listing pairs</h2>
                 <div class="compareControl">
-                  <button id="resetStudy" class="resetAll" hidden>Show all</button
-                  ><button class="choose" aria-haspopup="dialog">
+                  <button class="choose" aria-haspopup="dialog">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 20 20"
@@ -219,6 +222,7 @@
                       <circle cx="12.5" cy="14" r="2.3" /></svg
                     >Choose models
                   </button>
+                  <button id="resetStudy" class="resetAll" hidden>Show all 3</button>
                 </div>
               </div>
               <div id="full"></div>
@@ -226,7 +230,7 @@
                 An alert on any detail counts here, even if the verifier missed the planted edit. Store
                 rules caught all 20 wording and field errors.
               </p>
-              <a class="evidence" href="../private-vs-hosted/index.html"
+              <a class="evidence" href="../private-vs-hosted/index.html#findings"
                 >Open the full original study<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M2 10h16m-6-6 6 6-6 6" /></svg
               ></a>

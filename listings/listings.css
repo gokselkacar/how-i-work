@@ -85,7 +85,7 @@ b {
   clip-path: inset(50%);
 }
 header,
-nav,
+.studies,
 .brand,
 .tools,
 .legend,
@@ -124,21 +124,21 @@ header {
   color: var(--sub);
   font-weight: 500;
 }
-nav {
+.studies {
   gap: 32px;
   align-self: stretch;
   align-items: stretch;
 }
-nav button {
+.studies button {
   position: relative;
   font-size: 16px;
   font-weight: 530;
 }
-nav button[aria-pressed="true"] {
+.studies button[aria-selected="true"] {
   color: var(--green);
   font-weight: 700;
 }
-nav button[aria-pressed="true"]::after {
+.studies button[aria-selected="true"]::after {
   content: "";
   height: 4px;
   background: var(--green);
@@ -784,7 +784,7 @@ body:has(dialog[open]) {
     right: 0;
     top: 49px;
     gap: 8px;
-    flex-direction: column-reverse;
+    flex-direction: column;
   }
   .choose {
     min-height: 46px;
@@ -823,10 +823,10 @@ body:has(dialog[open]) {
   .brand {
     font-size: 23px;
   }
-  nav {
+  .studies {
     gap: 22px;
   }
-  nav button {
+  .studies button {
     font-size: 15px;
   }
   aside {
@@ -900,16 +900,16 @@ body:has(dialog[open]) {
     width: 28px;
     height: 25px;
   }
-  nav {
+  .studies {
     gap: 0;
     justify-content: space-between;
     margin-top: 6px;
   }
-  nav button {
+  .studies button {
     min-height: 49px;
     line-height: 1.24;
   }
-  nav button[aria-pressed="true"]::after {
+  .studies button[aria-selected="true"]::after {
     height: 3px;
   }
   main {
@@ -1099,16 +1099,13 @@ body:has(dialog[open]) {
     min-height: 0;
     padding: 8px 0 11px;
   }
-  .subset .tools h2 {
+  #shared .tools h2 {
     font-size: 20px;
   }
-  .subset .compareControl {
-    flex-direction: row-reverse;
-  }
-  .subset .resetAll {
+  #shared .resetAll {
     font-size: 13px;
   }
-  .subset .choose svg {
+  #shared .choose svg {
     display: none;
   }
   dialog {
@@ -1138,7 +1135,7 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 380px) {
-  nav button {
+  .studies button {
     font-size: 14px;
   }
   .model {
@@ -1197,7 +1194,7 @@ body:has(dialog[open]) {
     gap: 9px;
     font-size: 12px;
   }
-  .subset .tools h2 {
+  #shared .tools h2 {
     font-size: 18px;
   }
   .hero p {

@@ -1,20 +1,24 @@
 "use strict";
 
 // Both studies use the same model identifiers, but have different eligible runs and scoring rules.
-const all = Object.keys(listings.models);
+const featured = ["sol", "deepseek", "q4"];
+// Expanding the comparison leaves the three featured rows in place.
+const all = [...new Set([...featured, ...Object.keys(listings.models)])];
 const original = Object.keys(listings.study);
 const byId = (id) => document.getElementById(id);
 const pictures = { BAG: "../images/pack.svg", DRK: "bottle.svg", LMP: "../images/lamp.svg" };
 const groups = { BAG: "Backpacks", DRK: "Drinkware", LMP: "Lamps" };
 const names = (ids) => ids.map((id) => listings.models[id].name).join(", ");
-const start = "BAG-013";
-const choices = { shared: all, study: original };
+const choices = { shared: featured, study: original };
+const isFeatured = () =>
+  choices.shared.length === featured.length && featured.every((id) => choices.shared.includes(id));
+const firstPair = () => (isFeatured() ? "BAG-001" : "BAG-013");
+const tabs = [byId("sharedTab"), byId("original")];
 let scope = "shared";
 let pairs = listings.cases;
-let active = start;
+let active = firstPair();
 const headline = byId("headline").innerHTML;
 const intro = byId("sub").textContent;
-const guidance = byId("guidance").innerHTML;
 
 function element(tag, text, className) {
   const el = document.createElement(tag);
@@ -91,12 +95,15 @@ function renderSummary() {
   byId("shared").classList.toggle("subset", subset);
   byId("total").textContent = omitted ? n + " undisputed pairs" : n + " factual pairs";
   byId("warning").hidden = !omitted;
-  byId("resetShared").hidden = !subset;
+  byId("resetShared").textContent = subset ? "Show all 7" : "Reset to 3";
   byId("jump").hidden = !subset || !split;
   byId("jumpLabel").textContent = split === 1 ? "Inspect the difference" : "Next difference";
   byId("jump").classList.toggle("down", split === 1);
   byId("outputNote").hidden = omitted || !choices.shared.includes("deepseek");
-  if (subset) {
+  if (isFeatured() && !omitted) {
+    byId("headline").innerHTML = headline;
+    byId("sub").textContent = intro;
+  } else if (subset) {
     byId("headline").replaceChildren(
       split ? "Different outcomes on " : "Same outcomes on ",
       element("em", split ? split + " of " + n + " pairs" : "all " + n + " pairs"),
@@ -104,14 +111,14 @@ function renderSummary() {
     byId("sub").textContent =
       "Comparing " +
       choices.shared.length +
-      " verifiers. A pass requires accepting the original and naming the changed fact. An unfinished pair earns no credit.";
-    byId("guidance").textContent = "Select a column to inspect one product across the selected models.";
+      " verifiers on the same originals and edits. An unfinished pair earns no credit.";
   } else {
-    byId("headline").innerHTML = omitted ? "What changes without <em>four pairs?</em>" : headline;
+    byId("headline").innerHTML = omitted
+      ? "What changes without <em>four pairs?</em>"
+      : "Why did three models score <em>16/20?</em>";
     byId("sub").textContent = omitted
       ? "Six models passed all 16 remaining pairs. Qwen3.5 still challenged four originals. This check removes every pair that Sol missed."
-      : intro;
-    byId("guidance").innerHTML = guidance;
+      : "Sol and Qwen3.5 flagged different originals. DeepSeek flagged two originals and left two pairs unfinished.";
   }
   table(
     "counts",
@@ -191,6 +198,13 @@ const findings = {
     "Qwen3.5 caught the walnut base but flagged an adapter in the original. Only the supplier notes mention it.",
 };
 function explain(pair) {
+  if (isFeatured() && pair.disputed) {
+    if (pair.id === "BAG-001")
+      return "Qwen4 caught the edit and accepted the original. Sol questioned the sleeve and coating claims. DeepSeek hit its output limit on both versions.";
+    if (pair.id === "BAG-013")
+      return "All three caught the volume change. Sol and DeepSeek questioned a different claim. Does no water resistance prove there is no coating?";
+    return findings[pair.id] + " Qwen4 passed both checks.";
+  }
   if (choices.shared.length === all.length)
     return (
       findings[pair.id] ||
@@ -282,8 +296,10 @@ function selectCase(id, interactive = true) {
   byId("after").textContent = pair.after;
   byId("explanation").textContent = explain(pair);
   renderEvidence(pair);
-  if (interactive) byId("status").textContent = pair.name + ". " + byId("explanation").textContent;
-  saveView(interactive);
+  if (interactive) {
+    byId("status").textContent = pair.name + ". " + byId("explanation").textContent;
+    saveView(true);
+  }
 }
 
 function move(delta, available = pairs) {
@@ -302,17 +318,20 @@ function renderComparison(preferDifference = false) {
   selectCase(active, false);
 }
 
-function switchStudy(next) {
+function switchStudy(next, restoring = false) {
   scope = next;
   const first = scope === "study";
   byId("study").hidden = !first;
   byId("shared").hidden = first;
-  byId("original").setAttribute("aria-pressed", first);
-  byId("seven").setAttribute("aria-pressed", !first);
+  for (const tab of tabs) {
+    const selected = tab.getAttribute("aria-controls") === scope;
+    tab.setAttribute("aria-selected", selected);
+    tab.tabIndex = selected ? 0 : -1;
+  }
   byId("status").textContent = first
     ? "Original study. " + choices.study.length + " models on 40 pairs."
     : choices.shared.length + " models on " + byId("total").textContent + ".";
-  saveView();
+  saveView(false, restoring);
 }
 
 function inspectOnPhone() {
@@ -344,10 +363,21 @@ byId("jump").onclick = () => {
 };
 byId("omit").onchange = () => {
   renderComparison();
+  saveView();
   byId("status").textContent = byId("total").textContent + ". " + byId("sub").textContent;
 };
-byId("original").onclick = () => switchStudy("study");
-byId("seven").onclick = () => switchStudy("shared");
+for (const tab of tabs) {
+  tab.onclick = () => switchStudy(tab.getAttribute("aria-controls"));
+  tab.onkeydown = (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const other = tabs.find((item) => item !== tab);
+    const next = { ArrowLeft: other, ArrowRight: other, Home: tabs[0], End: tabs[1] }[event.key];
+    if (!next) return;
+    event.preventDefault();
+    next.click();
+    next.focus();
+  };
+}
 byId("lamp").onclick = () => {
   byId("omit").checked = false;
   active = "LMP-017";
@@ -355,7 +385,7 @@ byId("lamp").onclick = () => {
   byId("parts").open = false;
   renderComparison();
   switchStudy("shared");
-  byId("seven").focus();
+  byId("sharedTab").focus();
   window.scrollTo(0, 0);
 };
 
@@ -391,15 +421,15 @@ function checkGroup(test) {
   for (const el of byId("options").querySelectorAll("input")) el.checked = test(el.value);
   updatePicker();
 }
-function applySelection(keys) {
+function applySelection(keys, preferDifference = true) {
   choices[scope] = keys;
   if (scope === "shared") {
     byId("parts").open = keys.length <= 3;
-    renderComparison(true);
+    renderComparison(preferDifference);
   } else {
     renderStudy();
-    saveView();
   }
+  saveView();
   byId("status").textContent = "Comparing " + names(keys);
 }
 byId("options").onchange = updatePicker;
@@ -415,18 +445,20 @@ byId("apply").onclick = () => {
   applySelection(keys);
 };
 for (const el of document.querySelectorAll(".choose")) el.onclick = openPicker;
-for (const el of document.querySelectorAll(".resetAll"))
-  el.onclick = () => {
-    applySelection(available());
-    byId(scope).querySelector(".choose").focus();
-  };
+byId("resetShared").onclick = () => {
+  applySelection(choices.shared.length === all.length ? featured : all, false);
+};
+byId("resetStudy").onclick = () => {
+  applySelection(original);
+  byId("study").querySelector(".choose").focus();
+};
 
 // Keep the current selection in the page address, so a comparison can be reopened or shared.
 // Only the visible study's controls are restored from a link. File previews work without a server.
 let savedSearch = location.search;
 let lastStep = -Infinity;
 let pendingSave;
-function saveView(stepping = false) {
+function saveView(stepping = false, restoring = false) {
   if (location.protocol === "file:") return;
   clearTimeout(pendingSave);
   // Held arrow keys can exceed WebKit's history limit. Keep rendering and save the last step.
@@ -442,13 +474,19 @@ function saveView(stepping = false) {
   const url = new URL(location.href);
   const params = url.searchParams;
   for (const key of ["study", "models", "pair", "subset"]) params.delete(key);
-  if (scope === "study") params.set("study", "40");
-  if (choices[scope].length !== available().length) params.set("models", choices[scope].join(","));
-  if (scope === "shared") {
-    if (active !== start) params.set("pair", active);
-    if (byId("omit").checked) params.set("subset", "undisputed");
+  if (scope === "study") {
+    params.set("study", "40");
+    if (choices.study.length !== original.length) params.set("models", choices.study.join(","));
+  } else {
+    const omitted = byId("omit").checked;
+    if (choices.shared.length === all.length) params.set("models", "all");
+    else if (!isFeatured() || active !== firstPair() || omitted)
+      params.set("models", choices.shared.join(","));
+    if (active !== firstPair()) params.set("pair", active);
+    if (omitted) params.set("subset", "undisputed");
   }
-  if (url.hash === "#evidence" && (scope === "study" || url.search !== location.search)) url.hash = "";
+  if (url.hash === "#evidence" && (scope === "study" || (!restoring && url.search !== location.search)))
+    url.hash = "";
   if (url.href !== location.href) history.replaceState(null, "", url);
   savedSearch = url.search;
 }
@@ -457,15 +495,18 @@ function initialize() {
   scope = query.get("study") === "40" ? "study" : "shared";
   const requested = (query.get("models") || "").split(",");
   const selected = available().filter((key) => requested.includes(key));
-  choices[scope] = selected.length >= 2 ? selected : available();
   if (scope === "shared") {
+    // Before the featured trio, links with only a pair or filter meant all seven.
+    const legacy = !query.has("models") && (query.has("pair") || query.has("subset"));
+    const fallback = legacy || query.get("models") === "all" ? all : featured;
+    choices.shared = selected.length >= 2 ? selected : fallback;
     byId("omit").checked = query.get("subset") === "undisputed";
-    active = listings.cases.find((pair) => pair.id === query.get("pair"))?.id || start;
-    byId("parts").open = choices.shared.length <= 3;
-  }
+    active = listings.cases.find((pair) => pair.id === query.get("pair"))?.id || firstPair();
+  } else choices.study = selected.length >= 2 ? selected : original;
+  byId("parts").open = choices.shared.length <= 3;
   renderStudy();
   renderComparison();
-  switchStudy(scope);
+  switchStudy(scope, true);
 }
 // Following the evidence link creates a history entry. Back can restore an earlier selection.
 byId("inspect")
