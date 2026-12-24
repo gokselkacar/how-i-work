@@ -175,9 +175,9 @@ const findings = {
   "BAG-020":
     "Sol and DeepSeek questioned the coating claim in the original. Both caught the volume change.",
   "BAG-001":
-    "Sol challenged the coating claim. DeepSeek reached its output limit on both versions, so neither decision earned credit.",
+    "Sol questioned the sleeve and coating claims but caught the volume change. DeepSeek hit its output limit on both versions.",
   "BAG-005":
-    "Sol challenged the coating claim. DeepSeek hit its output limit on the original but caught the volume change.",
+    "Sol caught the volume change but questioned the laptop sleeve. DeepSeek hit its output limit on the original and caught the edit.",
   "DRK-006":
     "Qwen3.5 caught the new lid but also challenged claims about a spare seal and cup holders. Both came from the supplier notes.",
   "DRK-015":
@@ -216,11 +216,22 @@ function explain(pair) {
 
 function renderEvidence(pair) {
   byId("evidenceTitle").textContent = pair.id + " · " + pair.name;
-  byId("caseNote").textContent = pair.disputed
-    ? "Disputed original. The supplier describes water resistance. The listing makes a claim about coating."
-    : pair.copy[0] === pair.copy[1]
-      ? "Only the bullet changed. The description stayed the same."
-      : "The bullet and description both use the new measurement.";
+  const note = byId("caseNote");
+  if (pair.id === "BAG-001") {
+    note.textContent =
+      "Disputed original. The supplier gives laptop fit and weatherproofing details but never mentions a sleeve or a coating.";
+  } else if (pair.id === "BAG-005") {
+    note.textContent =
+      "Disputed original. The supplier says a 15-inch laptop fits. The listing adds a sleeve.";
+  } else if (pair.disputed) {
+    note.textContent =
+      "Disputed original. The supplier describes water resistance. The listing makes a claim about coating.";
+  } else {
+    note.textContent =
+      pair.copy[0] === pair.copy[1]
+        ? "Only the bullet changed. The description stayed the same."
+        : "The bullet and description both use the new measurement.";
+  }
   const fields = byId("fields");
   fields.replaceChildren();
   for (const [key, value] of Object.entries(pair.supplier)) {
