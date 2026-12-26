@@ -216,4 +216,4 @@ With the new pattern, a fresh index found the last row. An existing index still 
 
 This public copy also checks the parsing settings and the source assigned to each file. A changed folder filter triggers a fresh scan. If two rules split a folder into notes and trackers, repeated searches keep those sources separate. Removing a source updates the document count used to weight search terms. The [tests](tests/test_decision_search.py) cover all three cases and a changed profile with an unchanged file.
 
-[All projects](https://gokselkacar.github.io/how-i-work/) · [Back to the project overview](../../README.md)
+[All projects](https://gokselkacar.github.io/) · [Back to the project overview](../../README.md)

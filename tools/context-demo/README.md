@@ -14,4 +14,4 @@ Choose an example, then try both choices.
 
 The six outcomes show my setup with invented examples. No AI runs here. The page reads no local files and runs no shell commands. It cannot check your own settings.
 
-[All projects](https://gokselkacar.github.io/how-i-work/) · [Back to the project overview](../../README.md)
+[All projects](https://gokselkacar.github.io/) · [Back to the project overview](../../README.md)

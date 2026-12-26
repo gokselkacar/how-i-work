@@ -1,13 +1,13 @@
 # AI projects by Goksel Kacaroglu
 
-<a href="https://gokselkacar.github.io/how-i-work/">
+<a href="https://gokselkacar.github.io/">
 <picture>
   <source media="(max-width: 720px)" srcset="./assets/readme/home-small.webp">
   <img src="./assets/readme/home.webp" width="100%" alt="Goksel Kacaroglu, AI Solution Developer. I build AI workflows and test where they fail. Beside it, one row in a downloaded file says East and should say West.">
 </picture>
 </a>
 
-**[All projects](https://gokselkacar.github.io/how-i-work/)** · [Read the guides](#pages) · [Read the templates](#templates)
+**[All projects](https://gokselkacar.github.io/)** · [Read the guides](#pages) · [Read the templates](#templates)
 
 You can try each project in your browser. All the demos use fictional data. Here you'll also find the code for Recall and the rules I set for my AI helpers, also called agents.
 
