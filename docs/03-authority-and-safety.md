@@ -1,6 +1,8 @@
 # Authority and safety
 
-Agents are fast, so the question that matters is what they may do without asking. I answer it per environment and write the answer down.
+**[What AI may do alone](https://gokselkacar.github.io/how-i-work/approvals/)**. Guess which jobs go ahead, wait for my yes or get blocked.
+
+I write down what agents may do on their own and what needs my approval. The rules change as work moves from my local copy to production.
 
 ## Who may do what
 
@@ -19,14 +21,14 @@ Approval has a scope. It covers a named action on a named repository, branch and
 
 A permission setting is not the same as my authorization. If a tool would allow an action I have not approved, the agent still does not take it. If a guard blocks an action, the agent does not try another route to the same result.
 
-## Guards that hold either way
+## Safeguards that apply even when I ask
 
 These apply to every agent in every repository, including when I am the one asking.
 
 - **Secret scan on push.** A machine-wide Git hook scans every push for credentials. Agents never skip it. A blocked push means removing the secret from the commits, and rotating it if it was real.
 - **Seven-day wait on new package versions.** No dependency moves to a version published less than seven days ago, unless a security advisory names that version as the fix.
 - **Snapshot before a migration.** A manual database snapshot comes first, then a read-only plan of what will change. The agent stops if the plan shows a replacement or deletion nobody expected.
-- **Releases come from tags.** One workflow moves the deploy pointers. Nobody deploys a branch by hand.
+- **Releases come from tags.** One workflow controls which tagged release gets deployed. Nobody deploys a branch by hand.
 - **No rewriting shared history,** and no discarding work to make a command pass.
 
 ## Evidence over instructions
@@ -37,4 +39,4 @@ Agents read a lot of text they did not write: logs, review comments, web pages, 
 
 When a task ends, the agent deletes the test environment it created: containers, volumes, simulators and worktrees whose work is merged or saved. A worktree is removed only after its work is safe somewhere else, because uncommitted changes in a deleted worktree are gone for good.
 
-[How I work](../README.md) · Next, [Memory and decisions](04-memory-and-decisions.md)
+[All pages](../README.md#pages) · Next, [Memory and decisions](04-memory-and-decisions.md)

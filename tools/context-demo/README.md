@@ -1,15 +1,17 @@
-# When should an agent stop?
+# Folder limits for AI
 
-**[Try the interactive examples](https://gokselkacar.github.io/how-i-work/context-separation/#try)** · [Read the full story](https://gokselkacar.github.io/how-i-work/context-separation/)
+Try three invented examples to see when my setup lets an AI agent continue, asks for my approval or blocks the action. The demo runs entirely in your browser.
 
-To run them offline, download [the HTML file](index.html) and open it in your browser. No installation or server is needed.
+**[Try it in your browser](https://gokselkacar.github.io/how-i-work/context-separation/#try)** · [Read the case study](../../docs/09-context-separation.md)
 
-Choose a request, then change one detail.
+To run it offline, download this repository and open `tools/context-demo/index.html` in your browser. It is the same page as the one on the website. You need no installation and no server. The links to the website and GitHub need a connection.
 
-- **Folder scope.** See which folders a wildcard selects.
-- **Personal notes.** Compare the same request in Claude Code and Codex.
-- **Hook trust.** See what happens when the hook settings change after approval.
+Choose an example, then try both choices.
 
-The six outcomes illustrate my setup with invented examples. The page uses no network requests, reads no local files and runs no shell commands. It cannot check your own settings.
+- **Listing folders.** The AI asks for every folder, or for the work folder only.
+- **Private notes.** Claude Code and Codex ask for the same private note.
+- **Changed settings.** Compare settings that still match the ones I approved with settings that have changed since then.
 
-[Read the case study](../../docs/09-context-separation.md)
+The six outcomes show my setup with invented examples. No AI runs here. The page reads no local files and runs no shell commands. It cannot check your own settings.
+
+[All projects](https://gokselkacar.github.io/how-i-work/) · [Back to the project overview](../../README.md)

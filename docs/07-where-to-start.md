@@ -6,17 +6,17 @@ If I started again, this is the order I would set things up in. Each step is use
 
 Before any automation, decide per environment what an agent may do alone and what needs a person. One table is enough. Much of the trouble I had came from a missing answer here.
 
-## 2. Add the guards that cost nothing to keep
+## 2. Add safeguards for the whole team
 
 - a secret scan on every push;
 - a waiting period before adopting new package versions;
-- a rule that nobody, human or agent, skips Git hooks.
+- a rule that nobody, human or agent, skips the automatic checks called Git hooks.
 
 These take an afternoon and they apply to the whole team.
 
 ## 3. Write one instruction file per repository
 
-Keep it short: how to run the checks, the branch rules, what never to touch. Put long procedures in separate skills that load only when needed. A long instruction file gets skimmed by agents the same way it gets skimmed by people.
+Keep it short: how to run the checks, the branch rules, what never to touch. Put longer procedures in separate sets of instructions called skills. Agents load them only when needed. A long instruction file gets skimmed by agents the same way it gets skimmed by people.
 
 ## 4. Separate the writer from the verifier
 
@@ -42,4 +42,4 @@ Some of my setup fits one person directing many agents, and a team would want to
 - My thresholds, such as the 30-minute away rule, come from my own working day.
 - Tool choices go stale quickly. The rules above have outlasted several changes of model and platform.
 
-[How I work](../README.md) · Next, [A worked example](08-worked-example.md)
+[All pages](../README.md#pages) · Next, [A worked example](08-worked-example.md)

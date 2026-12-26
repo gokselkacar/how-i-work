@@ -1,22 +1,22 @@
 # Cost and quality
 
-Agent work costs money in three places: model usage, CI minutes and my review time. These are the habits that keep all three down without lowering the bar.
+I track three costs when agents write code. I pay for model usage and the time automated checks (CI) spend running. I also spend my own time reviewing the work. Here's how I keep those costs down while keeping the same quality requirements.
 
 ## The right model for the task
 
-Each worker profile fixes a model and a reasoning level. The coordinator matches the profile to the job.
+Each worker profile specifies which model to use and how much reasoning effort it should spend. The coordinator picks the least expensive profile that can do the job.
 
 - Routine implementation and wide read-only searches go to a cheaper, faster profile.
-- Design-heavy work, gates and final judgments go to the strongest model.
+- The strongest model handles complex design work, checks that must pass before work can proceed and final judgments.
 - Reviews of risky changes use a different model from the one that wrote the code. Two models miss different things.
 
 I check usage against results and change the routing when a cheaper profile does a job just as well.
 
 ## Tests that earn their place
 
-Agents write tests easily, which is the problem. Left alone, a test suite fills with tests that restate the implementation and break on every refactor.
+Agents readily write tests that repeat how the code works. Those tests can break when I reorganise the code even if its behaviour stays the same.
 
-A new test is added only when it protects observable behaviour or a real contract, and when a believable regression would make it fail where existing tests would not. Agents extend an existing test file before creating a new one.
+I add a test only if it protects behaviour someone can observe or a guarantee the code must keep. It must also catch a plausible failure that existing tests would miss. Agents extend an existing test file before creating a new one.
 
 Tests that do not qualify:
 
@@ -36,6 +36,6 @@ Every merge to the main branch runs the full test suite, so the number of merges
 
 ## One branch model
 
-Every repository works the same way: the main branch is the only pull request base, branches are short-lived, merges are squashed, and a release is a tag. Agents make fewer mistakes when every repository follows the same rules.
+I use the same Git rules in every repository. All pull requests target the main branch. Working branches are short-lived. I use squash merges to combine each pull request's changes into a single commit, and a tag marks each release. Agents make fewer mistakes when every repository follows the same rules.
 
-[How I work](../README.md) · Next, [Where I would start again](07-where-to-start.md)
+[All pages](../README.md#pages) · Next, [Where I would start again](07-where-to-start.md)

@@ -1,6 +1,6 @@
-# Why the search still missed the last decision
+# A worked example, from brief to decision
 
-A new index found the last decision in a long table. An existing index still missed it. The difference came down to when the tool decides to read a file again.
+I changed how [Recall](../tools/decision-search/README.md), my search tool for past decisions, reads a long table. When I built its search index from scratch, it found the last decision. When I reused an existing index, it still missed that decision. Recall had skipped the unchanged file even though the rule for reading it had changed.
 
 The numbers come from a local run of the [public tool](../tools/decision-search/) on an invented tea shop log. The brief and review below show how I would share the work with agents.
 
@@ -22,7 +22,7 @@ The numbers come from a local run of the [public tool](../tools/decision-search/
 
 The first test starts with the correct date pattern. It passes. That leaves a question unanswered. What happens to a database that already holds the old result?
 
-The coordinator can check that concern without guessing. Index the log first. Then give the same profile a date pattern and search again. Before the refresh fix, the file timestamp matched and the indexer skipped the file. A full folder scan also left it unchanged.
+To check, the coordinator can index the log without a rule for recognising dated rows. Then it can add that rule to the same search profile and search again using the same database. Before the fix, Recall saw that the file's modification time had stayed the same and skipped it, even during a full folder scan.
 
 The fix makes the index depend on the settings used to read the file. The [test](../tools/decision-search/tests/test_decision_search.py#L67-L81) now starts with an existing index.
 
@@ -34,12 +34,12 @@ From the repository root, run the example.
 python3 -B tools/decision-search/demo.py
 ```
 
-| Same file and query | Complete rows | Search result |
+| Same file and query | Complete rows in the index | Search result |
 | --- | ---: | --- |
 | No dated-row pattern | 65 of 151 | No match |
 | Dated-row pattern added | 151 of 151 | Line 155 |
 
-The last row says “Samovar rentals stop for the winter.” The four lines above the data explain why decision 151 sits on line 155. The raw file is unchanged. The profile tells the indexer where each decision starts.
+The last row says "Samovar rentals stop for the winter." The file has four lines before the first decision, so decision 151 is on line 155. Only the search profile changed. It now tells Recall where each decision starts.
 
 A separate verifier would rerun the example and tests on the proposed commit, then check the result against the source line. The verdict should name what was tested, the version and any gap. These results cover this table shape and local word search. They tell us nothing about meaning search or other log formats.
 
@@ -47,6 +47,6 @@ A separate verifier would rerun the example and tests on the proposed commit, th
 
 ## The decision
 
-I’d keep the fix in the public example. Before changing an installed copy, I’d check that the right files are still in the index and that I can restore the previous setup.
+I'd keep the fix in the public example. Before changing an installed copy, I'd check that the right files are still in the index and that I can restore the previous setup.
 
-[Blank decision packet](../templates/decision-packet.md) · [Back to How I work](../README.md)
+[Blank decision packet](../templates/decision-packet.md) · [All pages](../README.md#pages)

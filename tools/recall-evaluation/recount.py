@@ -20,9 +20,9 @@ def recount(folder, page, verbose=True):
     if page.suffix=='.json':
         data=json.loads(raw)
     else:
-        marker='<script type="application/json" id="measurements">'
+        marker='<script type="application/json" id="data">'
         require(raw.count(marker)==1, 'Cannot identify the recorded data')
-        data=json.loads(raw.split(marker)[1].split('</script>',1)[0])
+        data=json.loads(raw.split(marker)[1].split('</script>',1)[0])['evaluation']
     docs=load_rows(folder/'fixtures/decisions.psv')
     require({r['project']+'.'+r['id']:r for r in docs}==data['docs'],'Source mismatch')
     trials=load_rows(folder/'fixtures/questions.psv')
