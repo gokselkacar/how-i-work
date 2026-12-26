@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hhcoTFj9VKIifP6xeqo9dsnJgj1++In6SKuPoUh0qIY='; script-src 'sha256-AaG85nrpUExITLTBjv5UgfaCBKR4/+Lmmt6vGp3+tdQ='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hhcoTFj9VKIifP6xeqo9dsnJgj1++In6SKuPoUh0qIY='; script-src 'sha256-iJqpPYuqjdxlMRU5sS38xEiXPu4FelBKHtXzGxB8yGk='; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Recall | Finding the right rule for an AI assistant</title>
 <meta name="description" content="Recall helps my AI assistants look up past decisions. See why it picked a May rule for an April order and how it did on 30 test questions.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1a33'/%3E%3Cpath d='M9 5h7v4h11v12H9z' fill='%23d9d3e2'/%3E%3Cpath d='M5 11h8v4h14v12H5z' fill='%23f58466'/%3E%3Cpath d='M9 20h14' stroke='%231b1a33' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -611,6 +611,12 @@ function search(){
   text('output','$ '+mode+' '+w+'\n'+run.text);
 }
 on('cmd',search);on('words',search);
+// Links such as #decisions open the search with that command already chosen.
+function preset(){
+  const box=document.querySelector('input[name=cmd][value="'+location.hash.replace(/[^a-z]/g,'')+'"]');
+  if(!box)return;
+  box.checked=true; search(); $('search').scrollIntoView();
+}
 
 // Timeline: a small simulation of the shops' written rules. It never ranks sources.
 const mmdd=i=>new Date(Date.UTC(2026,3,1+i)).toISOString().slice(5,10);
@@ -842,6 +848,7 @@ try{
   all('a[href^="#run-"]').forEach(a=>{a.onclick=()=>{if(location.hash===a.hash)fromHash(true);};});
 }catch(e){all('.ev').forEach(x=>{x.hidden=true;});$('error').hidden=false;console.error(e);}
 reveal(); addEventListener('hashchange',reveal);
+preset(); addEventListener('hashchange',preset);
 all('a[href^="#"]:not([href^="#run-"])').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)reveal();}));
 })();
 </script>
