@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Splitting a job between AI helpers | Who does the work and who checks it</title>
+<meta name="description" content="Pick a job at an invented tea shop. See how I divide the work between AI helpers, who checks it and what happens when they find a mistake. I give final approval.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="canonical" href="https://gokselkacar.github.io/how-i-work/job-split/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Splitting a job between AI helpers | Who does the work and who checks it">
+<meta property="og:description" content="Pick a job at an invented tea shop. See how I divide the work between AI helpers, who checks it and what happens when they find a mistake. I give final approval.">
+<meta property="og:url" content="https://gokselkacar.github.io/how-i-work/job-split/">
+<meta property="og:image" content="https://gokselkacar.github.io/how-i-work/context-separation/share-workflow.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inside my workflow. One drawing shows an AI that may open a work folder but not a personal one. The other shows version 2 of a page, with one check passed and two not done yet.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf8ef; --plate: #f1efdd; --sheet: #fffefa;
+  --ink: #102f2a; --soft: #405f57; --line: #bdcabe;
+  --green: #145941; --tan: #f3dfbd; --rust: #a33c16; --gold: #6f4c04;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, pre, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+svg { display: block; flex: none; }
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #156f9e; outline-offset: 4px; border-radius: 1px; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+button, label { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The same paper, margins and heading as the homepage */
+.page { max-width: 1354px; margin: auto; padding: 0 clamp(20px, 4.5vw, 42px) 56px; container: page / inline-size; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; padding: 14px 0 0; }
+.top a, .top [aria-current] { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+.home { gap: 12px; font-weight: 600; text-decoration: none; }
+.home span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.home:hover span { text-decoration-thickness: 2px; }
+.top nav { margin-left: auto; display: flex; gap: 26px; }
+.top [aria-current] { color: var(--soft); }
+.hello { padding: 34px 0 20px; }
+h1 { font-size: clamp(2.25rem, 5.05cqi, 4rem); line-height: 1.05; letter-spacing: -.036em; }
+.hello p { margin-top: 14px; font-size: 1.25rem; line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+
+/* The demo. Pick one of three, then look at the plate. */
+.tabs { display: flex; gap: 34px; border-bottom: 1px solid var(--line); }
+.tabs button, .tabs span { display: flex; align-items: center; min-height: 48px; padding: 4px 0; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 500; color: var(--soft); line-height: 1.25; }
+.tabs button:hover, .tabs label:hover span { color: var(--green); border-color: var(--line); }
+.tabs input:checked + span, .tabs label:hover input:checked + span { color: var(--green); border-color: currentColor; font-weight: 600; }
+.tabs label, .choices label { position: relative; }
+.tabs input, .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 50%; top: 50%; margin: 0; }
+input:focus-visible + span { outline: 3px solid #156f9e; outline-offset: 4px; }
+.room { display: grid; gap: 28px 56px; margin-top: 26px; }
+.plate { display: flex; flex-direction: column; min-width: 0; min-height: clamp(22rem, 100vh - 21.5rem, 31rem); padding: 28px; border-radius: 4px; background: var(--plate); }
+.strip { --signal: var(--rust); --wash: var(--tan); border-radius: 3px; background: var(--wash); box-shadow: 0 8px 18px -12px #102f2a55; padding: 18px 24px; }
+.word { font: 500 2.375rem/1.1 var(--serif); letter-spacing: -.03em; color: var(--signal); }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #7d998b; border-radius: 3px; background: var(--sheet); font-size: 1rem; font-weight: 600; line-height: 1.25; color: var(--green); }
+.pill:hover { border-color: var(--green); background: #fff; }
+.solid { background: #164c39; border-color: #164c39; color: #fff; }
+.solid:hover { background: #0d392b; border-color: #0d392b; }
+
+/* The explanation, lower on the page */
+.part { border-top: 1px solid var(--line); padding: 26px 0 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px 40px; }
+.part h2, .part h3 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.part p { max-width: 46em; text-wrap: pretty; }
+.part p + p { margin-top: 12px; }
+.part a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* The way to the other demo, drawn like its card on the homepage */
+.next { margin-top: 44px; }
+.next h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.card { --teal: #14694c; --red: #b0431c; --gold: #a86f10; --bg: var(--paper); display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; gap: 18px 48px; margin-top: 18px; padding: 24px; border: 1px solid var(--line); border-radius: 4px; background: #fdfcf6; color: var(--ink); text-decoration: none; }
+.card .art { width: 100%; height: auto; overflow: visible; }
+.card .art text { font: 500 15px var(--mono); stroke: none; }
+.card .slate { fill: var(--paper); stroke: #9db0a2; }
+.card .ink { fill: var(--ink); } .card .muted { fill: var(--soft); } .card .teal { fill: var(--teal); } .card .red { fill: var(--red); } .card .gold { fill: #875708; }
+.card strong { display: block; font: 500 1.25rem/1.25 var(--serif); letter-spacing: -.012em; color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.card strong + span { display: block; margin-top: 7px; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+footer { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 26px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+
+@container page (max-width: 60em) {
+  .room { column-gap: 32px; }
+  .part { column-gap: 32px; }
+}
+@container page (max-width: 51em) {
+  .plate { min-height: 21rem; }
+}
+@container page (max-width: 38em) {
+  .hello { padding: 10px 0 12px; }
+  h1 { font-size: clamp(1.875rem, 10cqi, 2.375rem); }
+  .hello p { margin-top: 10px; font-size: 1.0625rem; }
+  .top { padding-top: 6px; column-gap: 16px; }
+  .tabs { gap: 14px; justify-content: space-between; }
+  .tabs button, .tabs span { font-size: 1rem; }
+  .room { margin-top: 20px; gap: 20px; }
+  .plate { min-height: 0; padding: 20px 14px 14px; }
+  .strip { padding: 14px 16px 16px; }
+  .word { font-size: 1.875rem; }
+  .part { grid-template-columns: minmax(0, 1fr); padding: 22px 0 26px; }
+  .part h2, .part h3, .next h2 { font-size: 1.5rem; }
+  .card { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 16px; }
+  .card .art text { font-size: 17.8px; }
+  .card .art g text { transform: translateX(-6px); }
+  .card .art rect ~ text { transform: translateX(3px); }
+}
+/* 320 px, or large text on a narrow screen */
+@container page (max-width: 19.9em) {
+  .top { column-gap: 10px; }
+  .home { gap: 8px; }
+  .top a, .top [aria-current] { font-size: .9375rem; }
+  .tabs { gap: 10px; }
+  .tabs button, .tabs span { font-size: .9375rem; }
+  .card .art text { font: 500 22.4px var(--sans); }
+}
+
+/* Movement. The plate answers the pointer, as on the homepage. It does not lift, because it is not a link. */
+@media (hover: hover) {
+  .plate:hover { background: #ebe9d2; }
+  .card:hover { border-color: var(--green); background: #fff; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plate { transition: background-color .25s ease; }
+  .tabs button, .tabs span, .pill, .choices span { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+  .icon, .strip, .box { transition: transform .45s cubic-bezier(.2,.8,.3,1.2), background-color .25s ease; }
+  .card { transition: transform .24s ease, border-color .2s ease, background-color .2s ease; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home:hover .icon { transform: translateX(-4px); }
+  .card:hover { transform: translateY(-3px); }
+  .card:hover .trace { animation: draw .8s ease-out both; }
+}
+@keyframes draw { from { stroke-dasharray: 0 600; } to { stroke-dasharray: 600 0; } }
+@media (forced-colors: active) { .plate, .strip, .box, .node { outline: 1px solid CanvasText; } .choices input:checked + span { outline: 3px solid Highlight; } }
+
+/* Splitting a job. One thread dips from the coordinator to each worker and back. */
+.tabs span { gap: 11px; }
+.tabs small { display: flex; align-items: center; gap: 7px; font-size: .9375rem; font-weight: 500; color: var(--soft); white-space: nowrap; }
+.tabs small i { display: flex; gap: 2px; }
+.tabs .icon { width: 21px; height: 21px; stroke-width: 1.5; }
+.plate { justify-content: space-between; gap: 22px; min-height: clamp(25.5rem, 100vh - 21.5rem, 31rem); }
+.stage { position: relative; display: grid; grid-template-columns: 7.500rem minmax(0, 1fr) 4.75rem; flex: 1; align-items: start; }
+.stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; }
+.rail { stroke: #dcdcc2; stroke-width: 10; stroke-linecap: round; }
+.stage .thread { stroke: #9db0a2; stroke-width: 2; }
+.stage .trace { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.ask { stroke: var(--rust); stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; opacity: 0; }
+.asking .ask { opacity: 1; }
+.end { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; font-weight: 600; line-height: 1.3; text-align: center; }
+.disc { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 72px; height: 72px; border: 2px solid var(--tone, var(--green)); border-radius: 50%; background: var(--fill, #d9e8d6); color: var(--tone, var(--green)); }
+.disc .icon { width: 34px; height: 34px; stroke-width: 1.25; }
+.end .disc { width: 60px; height: 60px; border-color: #164c39; background: #164c39; color: #fff; }
+.me .disc { border-color: var(--green); background: var(--sheet); color: var(--green); }
+.team { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-top: 104px; }
+.team li { display: grid; justify-items: center; gap: 10px; padding: 0 6px; text-align: center; }
+.team h2 { font-size: 1.3125rem; line-height: 1.15; letter-spacing: -.012em; }
+.team p { margin-top: 5px; min-height: 1.35em; font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--soft); }
+.team li { align-content: start; }
+.team .good p { color: var(--green); }
+.team .bad p { color: var(--rust); }
+.team li.bad .disc { --tone: var(--rust); --fill: var(--tan); }
+.me.yes .disc { background: #164c39; border-color: #164c39; color: #fff; }
+.bang { opacity: 0; }
+.wrong .sheet path { fill: var(--rust); stroke: var(--rust); }
+.wrong .bang { opacity: 1; }
+.team .eye { --tone: var(--gold); --fill: #f5eab9; }
+.running li:not(.seen) .disc { background: var(--plate); border-color: #9db0a2; color: #7a8f84; }
+.token { position: absolute; z-index: 2; left: 0; top: 0; width: 34px; height: 42px; margin: -21px 0 0 -17px; filter: drop-shadow(0 4px 5px #102f2a40); }
+.token svg { width: 100%; height: 100%; }
+.query { display: grid; place-items: center; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--rust); color: #fff; font: 600 1.25rem/1 var(--sans); }
+.strip { --signal: var(--gold); --wash: #f5eab9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; min-height: 107px; }
+.strip > div:first-child { flex: 1 1 18rem; }
+.strip p { margin: 0; }
+.strip p + p { margin-top: 4px; text-wrap: pretty; }
+.strip[data-kind="ask"] { --signal: var(--rust); --wash: var(--tan); }
+.strip[data-kind="done"] { --signal: var(--green); --wash: #d9e8d6; }
+.strip .word { font-size: 2rem; }
+.answers { display: flex; flex-wrap: wrap; gap: 10px; }
+.answers .pill { flex-direction: column; min-height: 58px; }
+.answers small { font-size: .9375rem; font-weight: 500; color: var(--soft); }
+.solid { min-width: 9rem; }
+.note { margin-top: 58px; padding-bottom: 42px; font-size: 1rem; color: var(--soft); text-wrap: pretty; }
+.access b { font-weight: 600; }
+.roles { border-top: 1px solid var(--line); padding: 30px 0 40px; }
+.roles h2 { font-size: 2.125rem; line-height: 1.12; letter-spacing: -.025em; }
+.roles ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; margin-top: 22px; }
+.roles li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
+.roles .disc { width: 56px; height: 56px; }
+.roles .disc .icon { width: 28px; height: 28px; }
+.roles .r-boss .disc { background: #164c39; border-color: #164c39; color: #fff; }
+.roles .r-me .disc { background: var(--sheet); }
+.roles h3 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -.012em; }
+.roles p { margin-top: 6px; text-wrap: pretty; }
+details { margin-top: 14px; max-width: 46em; }
+summary { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 600; color: var(--green); }
+summary::-webkit-details-marker { display: none; }
+summary span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+summary:hover span { text-decoration-thickness: 2px; }
+[open] > summary .icon { transform: rotate(180deg); }
+details p { margin-top: 6px; }
+details .access { margin: 16px 0; }
+.read { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 8px; }
+.take { margin-top: 14px; padding: 26px 28px; border-radius: 4px; background: #d9e8d6; }
+.take p { font: 500 1.625rem/1.3 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.access { display: grid; gap: 12px; margin: 0; }
+.access div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2px 20px; }
+.access div + div { border-top: 1px solid var(--line); padding-top: 12px; }
+.access + p { margin-top: 14px; }
+.access dt { font-weight: 600; } .access dd { margin: 0; }
+@container page (max-width: 66em) {
+  .strip { min-height: 8.375rem; }
+}
+/* Narrower: the thread runs down the side */
+@container page (max-width: 54em) {
+  .tabs span { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px; padding: 6px 0; }
+  .team li { align-content: center; }
+  .plate { min-height: 0; justify-content: flex-start; }
+  .strip { order: -1; flex-wrap: nowrap; min-height: 9.25rem; }
+  .strip > div:first-child { flex: 1 1 0; }
+  .strip .word { font-size: 1.625rem; }
+  .answers { flex: none; flex-wrap: nowrap; }
+  .answers .pill { width: 10.5rem; padding-inline: 10px; }
+  .stage { --down: 1; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .end { grid-template-columns: 60px minmax(0, 1fr); justify-items: start; align-items: center; gap: 16px; text-align: left; }
+  .team { grid-auto-flow: row; padding: 0 0 0 92px; gap: 18px; }
+  .team li { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 16px; padding: 0; text-align: left; }
+  .team li > div { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; align-items: baseline; gap: 0 12px; width: 100%; }
+  .team p { margin: 0; }
+  .disc { width: 58px; height: 58px; }
+  .disc .icon { width: 28px; height: 28px; }
+}
+@container page (max-width: 38em) {
+  .tabs span { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px; height: 100%; padding: 6px 0; }
+  .tabs label:not(:last-child) { white-space: nowrap; }
+  .plate { gap: 16px; }
+  /* Tall enough for the question, so the diagram below never moves */
+  .strip { flex-direction: column; align-items: stretch; min-height: 13.5rem; padding: 12px 14px 14px; }
+  .strip > div:first-child { flex: none; }
+  .strip .word { font-size: 1.5rem; }
+  .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.25rem), 1fr)); gap: 8px; }
+  .answers .pill { width: auto; padding: 8px 6px; }
+  .answers small { line-height: 1.25; }
+  #go { width: 100%; }
+  .stage { gap: 8px; padding: 0 0 0 2px; }
+  .disc { width: 46px; height: 46px; }
+  .disc .icon { width: 24px; height: 24px; }
+  .end { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+  .end .disc { width: 44px; height: 44px; }
+  .team { padding-left: 56px; gap: 8px; }
+  .team li { gap: 10px; }
+  .team li > div { display: block; }
+  .team p { margin: 0; min-height: 1.3em; font-size: .9375rem; line-height: 1.3; }
+  .team p:empty { display: none; }
+  .tabs small i .icon + .icon { display: none; }
+  .tabs small { gap: 5px; }
+  .team h2 { font-size: 1.1875rem; }
+  .token { width: 28px; height: 35px; margin: -17px 0 0 -14px; }
+  .query { height: 28px; margin-top: -14px; }
+  .note { margin-top: 26px; padding-bottom: 26px; }
+  .access div { grid-template-columns: minmax(0, 1fr); }
+}
+@container page (max-width: 19.9em) {
+  .tabs label:not(:last-child) { white-space: normal; }
+  .tabs small i { display: none; }
+  .strip { min-height: 16.125rem; }
+  .word { font-size: 1.625rem; }
+  .answers .pill { padding-inline: 2px; }
+  .answers small { font-size: .875rem; }
+  .team { padding-left: 48px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .disc { transition: background-color .3s ease, border-color .3s ease, color .3s ease, transform .45s cubic-bezier(.2,.8,.3,1.2); }
+  .at .disc { transform: scale(1.1); }
+  .word { animation: rise .3s ease-out; }
+}
+@keyframes rise { from { opacity: .25; transform: translateY(4px); } }
+@media (forced-colors: active) { .disc, .query { outline: 1px solid CanvasText; } .tabs input:checked + span { border-color: Highlight; } }
+
+/* The way to the other three demos */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+.cards .card { grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; }
+.cards .art text { font-size: 16.6px; }
+@container page (max-width: 60em) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards .card { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; }
+  .cards .art text { font-size: 15px; }
+  .roles ul { grid-template-columns: minmax(0, 1fr); }
+}
+@container page (max-width: 38em) {
+  .top nav { width: 100%; margin: 0; }
+  .top nav a { display: none; }
+  .top nav [aria-current] { min-height: 0; }
+  .roles { padding: 24px 0 28px; }
+  .roles h2 { font-size: 1.75rem; }
+  .take { padding: 20px 16px; }
+  .take p { font-size: 1.375rem; }
+  .cards .card { grid-template-columns: minmax(0, 1fr); }
+  .cards .art text { font-size: 17.8px; }
+}
+@container page (max-width: 19.9em) { .cards .art text { font-size: 22.4px; } }
+/* 200 percent text on a phone */
+@container page (max-width: 14em) { .tabs { flex-wrap: wrap; justify-content: flex-start; gap: 0 18px; } }
+
+/* One line on what was measured, close to the demo */
+.note b, .under b { font-weight: 600; color: var(--ink); }
+.hello p + p { margin-top: 2px; color: var(--ink); }
+#sibling { scroll-margin-top: 24px; }
+
+.note { margin-top: 26px; }
+.heads { stroke: #4d6f62; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+#why:empty { display: none; }
+@container page (max-width: 38em) { .tabs small i { display: none; } .tabs label:not(:last-child) { white-space: normal; } }
+@container page (max-width: 14em) { .solid { min-width: 0; } .roles li { gap: 10px; } .roles h3 { font-size: 1.125rem; } }
+</style>
+<noscript><style>.js { display: none; }</style></noscript>
+</head>
+<body>
+<div class="page" id="top">
+<header class="top">
+  <a class="home" href="../"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 10H2m6-6-6 6 6 6"/></svg><span>All projects</span></a>
+  <nav aria-label="Inside my workflow"><span aria-current="page">Splitting a job between AI helpers</span><a href="#sibling">Other demos</a></nav>
+</header>
+<main>
+<div class="hello">
+  <h1>How I divide work between AI helpers</h1>
+  <p>I used to give the same approval in several chats. Now one AI coordinator collects the questions and keeps my answers in one place.</p>
+  <p><span class="js">Pick a job at an invented tea shop and press Start to see who does the work and who checks it.</span><noscript>The shop is invented.</noscript> No AI runs here.</p>
+</div>
+<section aria-label="Job simulation" id="demo" hidden>
+<div class="tabs" role="radiogroup" aria-label="Choose a job for the tea shop">
+  <label><input type="radio" name="job" value="typo"><span>Fix a menu typo<small data-eyes="1"></small></span></label>
+  <label><input type="radio" name="job" value="gift" checked><span>Offer gift wrap<small data-eyes="2"></small></span></label>
+  <label><input type="radio" name="job" value="pay"><span>Give refunds online<small data-eyes="3"></small></span></label>
+</div>
+<div class="room">
+  <div class="plate">
+    <div class="stage">
+      <svg aria-hidden="true"><path class="rail"/><path class="thread"/><path class="trace"/><path class="ask"/><path class="heads"/></svg>
+      <div class="end boss"><span class="disc" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 4-7 3-7 8M12 9c0 4 7 3 7 8M12 9v8"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></span><span>AI coordinator</span></div>
+      <ol class="team" aria-label="AI helpers, in order"></ol>
+      <div class="end me"><span class="disc" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.6-4 3.500-6 7.200-6s6.600 2 7.200 6"/></svg></span><span>My approval</span></div>
+      <span class="token slip" aria-hidden="true"><svg viewBox="0 0 34 42"><g class="sheet"><path d="M2 2h21l9 9v29H2z" fill="#fffefa" stroke="#145941" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 2v9h9M8 19h18M8 25.500h18M8 32h11" fill="none" stroke="#145941" stroke-width="1.8" stroke-linecap="round"/></g><path class="bang" d="M17 15v11M17 33v.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span>
+      <span class="token query" aria-hidden="true" hidden>?</span>
+    </div>
+    <div class="strip">
+      <div role="status" aria-atomic="true"><p class="word"></p><p id="why"></p></div>
+      <div class="answers" role="group" aria-label="My answer" hidden>
+        <button type="button" class="pill"></button>
+        <button type="button" class="pill"></button>
+      </div>
+      <button type="button" class="pill solid" id="go">Start</button>
+    </div>
+  </div>
+</div>
+<p class="note">The mistakes are invented too. I haven't measured whether this way of working saves time, costs less or catches more mistakes than one AI working alone.</p>
+</section>
+<noscript><p class="note">Turn on JavaScript to watch an invented job move through the team. The coordinator is an AI that gives each AI helper one part. One helper makes the change and a different one tries it out. Ordinary changes also get one read-through, and changes to payments get two. If a check finds a mistake, the change goes back to be fixed and the checks start again. I say yes before anything goes live.</p></noscript>
+<section class="roles" aria-labelledby="roles">
+  <h2 id="roles">Who does what?</h2>
+  <ul>
+    <li class="r-me"><span class="disc" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.6-4 3.500-6 7.200-6s6.600 2 7.200 6"/></svg></span><div><h3>Me, a person</h3><p>I set the goal and answer questions. Customers see a change only after I approve it. Before I approve a risky step, I get one page explaining what will change, what could go wrong and how to undo it.</p></div></li>
+    <li class="r-boss"><span class="disc" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 4-7 3-7 8M12 9c0 4 7 3 7 8M12 9v8"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></span><div><h3>One AI coordinator</h3><p>The coordinator splits the job into parts, assigns each part to a helper and checks what comes back. Only the coordinator talks to me.</p></div></li>
+    <li><span class="disc" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20l1.200-4.800L16 4.400l3.600 3.600L8.800 18.800zM13.500 7l3.600 3.600"/></svg></span><div><h3>Several AI helpers</h3><p>Each helper has one task. One makes the change. Others read it for mistakes or try it as a customer would. The helper that tries the change must never have made or fixed it.</p></div></li>
+  </ul>
+</section>
+<section class="part">
+  <h2>Why some jobs get more checks</h2>
+  <div>
+  <dl class="access">
+    <div><dt>Words, such as a menu typo</dt><dd><b>1 check.</b> One AI tries the change as a customer would.</dd></div>
+    <div><dt>Something customers use, such as gift wrap</dt><dd><b>2 checks.</b> One AI reads the change for mistakes and another tries it.</dd></div>
+    <div><dt>Payments, accounts, security or stored data</dt><dd><b>3 checks.</b> Two AIs read the change for mistakes and another tries it. A mistake here can cost customers money or expose their details.</dd></div>
+  </dl>
+  <p>I judge the risk by what the change affects. How confident the AI sounds makes no difference. A program also runs tests that every change must pass. Those tests are separate from the checks counted above.</p>
+  </div>
+</section>
+<section class="part">
+  <h2>Why I set these rules</h2>
+  <div>
+  <p>An AI that makes a change tends to say it works. That's why a different AI has to try it. If a check finds a mistake, the change goes back for a fix. The helpers then check the new version again.</p>
+  <p>I used to run a separate chat for each task. An approval in one chat didn't count in another, so I spent my day repeating myself.</p>
+  </div>
+</section>
+<section class="part">
+  <h2>What I haven't measured</h2>
+  <div>
+  <p>The invented tea shop illustrates how I organized the work in November 2026. I haven't measured whether this approach saved time, cost less or caught more mistakes than one AI working alone.</p>
+  <details>
+    <summary><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5l6 6 6-6"/></svg><span>Details for engineers</span></summary>
+    <p>I saved 12 worker profiles for AI helpers. That doesn't mean I had 12 employees. Each profile stored settings for which AI model to use, how much reasoning it could do and what it could open. The coordinator picked the least expensive profile that could handle the task.</p>
+    <dl class="access">
+      <div><dt>Routine changes and wide searches</dt><dd>A cheaper, faster model.</dd></div>
+      <div><dt>Work that involved a lot of design and final checks</dt><dd>The strongest model.</dd></div>
+      <div><dt>Reading a risky change</dt><dd>A different AI model from the one that made the change. Different models can miss different mistakes.</dd></div>
+    </dl>
+    <p>Each helper could open only what it needed for its task. A helper reading a change for mistakes could not edit it. A helper trying the change could also run commands that left everything unchanged. The helper making the change worked in its own copy of the project.</p>
+    <p>For small decisions that were easy to undo, the helper chose the usual option without asking me and said what it had chosen.</p>
+    <ul class="read"><li><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/01-operating-model.md">How the team is set up</a></li><li><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/02-review-and-merge.md">The review rules</a></li><li><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/05-how-agents-work-with-me.md">How agents ask me</a></li><li><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/06-cost-and-quality.md">Cost and quality</a></li></ul>
+  </details>
+  </div>
+</section>
+<div class="take"><p>No AI can approve its own work. Riskier jobs get more checks. Nothing reaches customers until I approve the change.</p></div>
+<section class="next" aria-labelledby="sibling">
+  <h2 id="sibling">More about how I work with AI</h2>
+  <div class="cards">
+  <a class="card" href="../context-separation/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke-width="2"><path d="M105 52H150Q170 52 170 36V34Q170 23 185 23H223" stroke="var(--teal)" class="trace"/><path d="M105 52H150Q170 52 170 68V70Q170 81 185 81H223" stroke="var(--red)" class="trace"/><circle cx="161" cy="52" r="4" fill="var(--ink)"/></g>
+<rect x="6" y="31" width="99" height="42" rx="8" class="slate"/><path d="M19 46l6 6-6 6M29 58h7" stroke="var(--teal)" stroke-width="2"/><text x="68" y="57" class="ink" text-anchor="middle">AI</text><g transform="translate(228 5)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--teal)" fill-opacity=".12" stroke="var(--teal)" stroke-width="1.6"/><text x="64" y="23" class="teal" text-anchor="start">Work</text><circle cx="171" cy="18" r="11" stroke="var(--teal)" fill="var(--teal)" fill-opacity=".12" stroke-width="1.5"/><path d="M166 18l4 4 7-8" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(228 63)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--red)" fill-opacity=".12" stroke="var(--red)" stroke-width="1.6"/><text x="64" y="23" class="red" text-anchor="start">Personal</text><circle cx="171" cy="18" r="11" stroke="var(--red)" fill="var(--red)" fill-opacity=".12" stroke-width="1.5"/><path d="M167 14l8 8M175 14l-8 8" stroke="var(--red)" stroke-width="2" stroke-linecap="round"/></g>
+</svg><span><strong>Folder limits for AI</strong><span>See what happens when a work search tries to open a personal folder.</span></span></a>
+  <a href="../approvals/" class="card"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke-width="2"><path d="M86 52H118Q138 52 138 36V34Q138 18 156 18H214" class="trace" stroke="var(--teal)"/><path d="M86 52H214" class="trace" stroke="var(--gold)"/><path d="M86 52H118Q138 52 138 68V70Q138 86 156 86H214" class="trace" stroke="var(--red)"/><circle cx="129" cy="52" r="4" fill="var(--ink)"/></g>
+<rect x="6" y="31" width="80" height="42" rx="8" class="slate"/><text x="46" y="57" class="ink" text-anchor="middle">Job</text>
+<path d="M233 19L249 1" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/><path d="M234 53H262" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path d="M234 87H262" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+<g stroke-width="2"><rect x="224" y="11" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--teal)"/><rect x="224" y="45" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--gold)"/><rect x="224" y="79" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--red)"/></g>
+<text x="284" y="24" class="teal" text-anchor="start">Go ahead</text><text x="284" y="58" class="gold" text-anchor="start">Ask me</text><text x="284" y="92" class="red" text-anchor="start">Blocked</text>
+</svg><span><strong>What AI may do alone</strong><span>Guess which jobs can go ahead, which need my approval and which get blocked.</span></span></a>
+  <a class="card" href="../review/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M24 52h158q20 0 30-19t30-19h161" class="trace" stroke="var(--teal)" stroke-width="2"/><path d="M103 52h79q20 0 30 19t30 19h161" class="trace" stroke="var(--gold)" stroke-width="2"/>
+<circle cx="24" cy="52" r="8" fill="var(--teal)"/><circle cx="123" cy="52" r="8" fill="var(--bg)" stroke="var(--teal)" stroke-width="3"/><circle cx="258" cy="14" r="8" fill="var(--bg)" stroke="var(--teal)" stroke-width="3"/><circle cx="258" cy="90" r="8" fill="var(--bg)" stroke="var(--gold)" stroke-width="3"/>
+<text x="5" y="29" class="ink" text-anchor="start">Version 2</text><text x="125" y="85" class="muted" text-anchor="middle">Tests</text><text x="339" y="41" class="teal" text-anchor="middle">1 passed</text><text x="339" y="69" class="gold" text-anchor="middle">2 unchecked</text>
+</svg><span><strong>Rechecking a change after review</strong><span>Break a shop page and see which check finds it.</span></span></a>
+  </div>
+</section>
+</main>
+<footer><a href="../">All projects</a><a href="https://github.com/gokselkacar/how-i-work">GitHub</a></footer>
+</div>
+<script>
+'use strict';
+// A fixed set of invented jobs and mistakes. Nothing here starts an AI or calls a service.
+const jobs = {
+  typo: {
+    team: [
+      ['pencil', 'fixes it', 'Fixing', 'Fixed it'],
+      ['cart', 'tries it', 'Trying it', 'Passed', 'like a customer']
+    ],
+    eyes: ['1 check', 'Wording is low risk.'],
+    ready: 'One AI fixed the typo and another tried it. There were no questions along the way.',
+    live: ['The menu is fixed', 'You saw a small job take one check. My part was the last yes.']
+  },
+  gift: {
+    team: [
+      ['pencil', 'adds gift wrap', 'Adding it', 'Added it'],
+      ['eye', 'reads it', 'Reading it', 'Passed', 'for mistakes'],
+      ['cart', 'tries it', 'Trying it', 'Passed', 'like a customer']
+    ],
+    eyes: ['2 checks', 'Customers use the gift wrap option, so it gets an extra check.'],
+    writer: 0, asker: 0,
+    ask: 'Should gift wrap cost extra?',
+    why: 'AI 1 asked the coordinator, which asks me. Answer for me.',
+    answers: [['Yes, add a fee', 'Recommended. It covers the paper.'], ['No, keep it free', 'Simpler, but the shop pays.']],
+    reply: 'The coordinator passes my answer to AI 1.',
+    finder: 1,
+    mistake: ['AI 2 found a mistake', ['On phones, the fee is missing from the total. AI 1 must fix it.', 'On phones, the gift wrap box is missing. AI 1 must fix it.']],
+    ready: 'AI 1 fixed the mistake, and the new version passed both checks.',
+    live: ['Gift wrap is live', 'You saw a check catch a mistake before customers did. My part was one answer and the last yes.']
+  },
+  pay: {
+    team: [
+      ['search', 'looks first', 'Looking', 'Listed risks', 'for what could go wrong'],
+      ['pencil', 'builds it', 'Building it', 'Built it'],
+      ['eye', 'reads it', 'Reading it', 'Passed', 'for mistakes'],
+      ['eye', 'reads it too', 'Reading it', 'Passed', 'for mistakes'],
+      ['cart', 'tries it', 'Trying it', 'Passed', 'like a customer']
+    ],
+    eyes: ['3 checks', 'Payment mistakes cost money.'],
+    writer: 1, asker: 3, finder: 3, found: true,
+    ask: 'A refund could go out twice',
+    why: 'AI 4 found this. Payment problems come to me. Answer for me.',
+    answers: [['Fix it first', 'Recommended. Then check again.'], ['Stop the job', 'The shop stays as it is.']],
+    mistake: ['Back to be fixed', ['AI 2 fixes the refund. Then all three checks start again.']],
+    ready: 'AI 2 fixed the refund, and the new version passed all three checks.',
+    live: ['Online refunds are live', 'You saw a second reader catch what the first one missed. My part was one decision and the last yes.']
+  }
+};
+const icons = {
+  pencil: '<path d="M4 20l1.200-4.800L16 4.400l3.600 3.600L8.800 18.800zM13.500 7l3.600 3.600"/>',
+  eye: '<path d="M2.500 12S6 5.800 12 5.800 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+  cart: '<path d="M3.500 10h17l-1.800 9.500H5.300zM7.500 10l3.200-6M16.500 10l-3.200-6M9.500 13.500v2.800M14.500 13.500v2.800"/>',
+  search: '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500"/>'
+};
+const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+const $ = selector => document.querySelector(selector);
+const stage = $('.stage'), team = $('.team'), strip = $('.strip'), go = $('#go'), answers = $('.answers');
+const slip = $('.slip'), query = $('.query'), thread = $('.thread'), trace = $('.trace'), asking = $('.ask');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let job, state, turn = 0, skip = false, choice = 0, fixed = false;
+let stops = [], askStops = [], spot = [0, 0], askSpot = [0, 0], rest = [30, 14];
+
+// The thread is drawn from where the circles really are, so it fits any width or text size.
+function draw() {
+  const box = stage.getBoundingClientRect();
+  const down = getComputedStyle(stage).getPropertyValue('--down').trim() === '1';
+  const place = node => {
+    const r = node.getBoundingClientRect();
+    const x = r.left - box.left + r.width / 2, y = r.top - box.top + r.height / 2, radius = node.offsetWidth / 2;
+    return down ? { along: y, side: x, edge: x - radius } : { along: x, side: y, edge: y - radius };
+  };
+  rest = down ? [18, 16] : [30, 14];
+  const at = (along, side) => down ? `${side.toFixed(1)} ${along.toFixed(1)}` : `${along.toFixed(1)} ${side.toFixed(1)}`;
+  const from = place($('.boss .disc')), to = place($('.me .disc'));
+  const line = from.side;
+  const dips = [...team.querySelectorAll('.disc')].map(place);
+  const gap = dips.length > 1 ? (dips[1].along - dips[0].along) / 2 : 110;
+  const w = Math.min(gap, 112);
+  let d = `M${at(from.along, line)}`;
+  const length = path => { thread.setAttribute('d', path); return thread.getTotalLength(); };
+  stops = [0];
+  for (const dip of dips) {
+    d += `L${at(dip.along - w, line)}C${at(dip.along - w * .4, line)} ${at(dip.along - w * .55, dip.edge)} ${at(dip.along, dip.edge)}`;
+    stops.push(length(d));
+    d += `C${at(dip.along + w * .55, dip.edge)} ${at(dip.along + w * .4, line)} ${at(dip.along + w, line)}`;
+  }
+  d += `L${at(to.along, line)}`;
+  stops.push(length(d));
+  trace.setAttribute('d', d);
+  $('.rail').setAttribute('d', `M${at(from.along, line)}L${at(to.along, line)}`);
+  // Arrowheads on the line show which way the work travels.
+  const tip = along => down ? `M${line - 6} ${along - 4}L${line} ${along + 3}L${line + 6} ${along - 4}` : `M${along - 4} ${line - 6}L${along + 3} ${line}L${along - 4} ${line + 6}`;
+  const last = dips.at(-1).along + w;
+  $('.heads').setAttribute('d', dips.slice(1).map((dip, i) => tip((dip.along + dips[i].along) / 2)).join('') + tip(down ? last - 6 : Math.max(last - 4, (last + to.along - 30) / 2)));
+  if (job.ask) {
+    const dip = dips[job.asker];
+    let q = `M${at(dip.along, dip.edge)}C${at(dip.along - w * .55, dip.edge)} ${at(dip.along - w * .4, line)} ${at(dip.along - w, line)}L${at(from.along, line)}`;
+    asking.setAttribute('d', q);
+    askStops = [0, asking.getTotalLength()];
+    asking.setAttribute('d', q += `L${at(to.along, line)}`);
+    askStops.push(asking.getTotalLength());
+  }
+  put(...spot);
+  putAsk(...askSpot);
+}
+const mark = (i, text, kind = '') => { const li = team.children[i]; li.querySelector('.said').textContent = text; li.classList.toggle('bad', kind === 'bad'); li.classList.toggle('good', kind === 'good'); };
+// Before a helper starts, the line under it says what its part means.
+const plain = i => mark(i, job.team[i][4] ?? '');
+const between = (list, i, t) => list[i] + ((list[i + 1] ?? list[i]) - list[i]) * t;
+function put(i, t) {
+  spot = [i, t];
+  const far = between(stops, i, t), p = trace.getPointAtLength(far);
+  // At either end the slip rests beside the circle, so the icon stays visible.
+  const aside = Math.max(0, 1 - Math.min(far, stops.at(-1) - far) / 70);
+  slip.style.transform = `translate(${p.x + aside * rest[0]}px, ${p.y + aside * rest[1]}px)`;
+  trace.style.strokeDasharray = `${far} 99999`;
+  trace.style.visibility = far > 1 ? 'visible' : 'hidden';
+}
+function putAsk(i, t) {
+  askSpot = [i, t];
+  if (!job.ask) return;
+  const p = asking.getPointAtLength(between(askStops, i, t));
+  query.style.transform = `translate(${p.x}px, ${p.y}px)`;
+}
+// Each step ends early if the visitor skips it, and stops if another job starts.
+// With reduced motion nothing slides, but the short stops stay so each part can be read.
+function step(ms, paint, run, hold) {
+  return new Promise(done => {
+    const start = performance.now();
+    const tick = now => {
+      if (run !== turn) return;
+      const t = skip || (calm.matches && !hold) ? 1 : Math.min(1, Math.max(0, now - start) / ms);
+      paint(t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
+      if (t < 1) requestAnimationFrame(tick); else done();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+function say(kind, word, why) {
+  strip.dataset.kind = kind;
+  const old = $('.word'), fresh = old.cloneNode();
+  fresh.textContent = word;
+  old.replaceWith(fresh);
+  $('#why').textContent = why;
+}
+function setState(next) {
+  state = next;
+  stage.classList.toggle('running', next === 'running' || next === 'asking');
+  stage.classList.toggle('asking', next === 'asking');
+  go.textContent = { ready: 'Start', running: 'Skip ahead', asking: 'Skip ahead', back: 'Send it back', approve: 'Say yes', done: 'Run it again', stopped: 'Run it again' }[next];
+}
+function load(name) {
+  turn++;
+  job = jobs[name];
+  team.innerHTML = job.team.map(([kind, part], i) =>
+    `<li class="${kind === 'cart' ? 'eye' : kind}"><span class="disc">${icon(kind)}</span><div><h2>AI ${i + 1} ${part}</h2><p class="said"></p></div></li>`).join('');
+  ready();
+  draw();
+}
+function ready() {
+  spot = [0, 0]; askSpot = [0, 0];
+  skip = false;
+  query.hidden = answers.hidden = true;
+  go.hidden = false;
+  [...team.children].forEach((li, i) => { li.classList.remove('seen', 'at'); plain(i); });
+  $('.me').classList.remove('yes');
+  slip.classList.remove('wrong');
+  asking.style.opacity = '';
+  say('eyes', ...job.eyes);
+  setState('ready');
+}
+// On a small screen, bring the whole journey into view without hiding the control in use.
+function reveal() {
+  const below = $('.plate').getBoundingClientRect().bottom + 8 - innerHeight;
+  const control = document.querySelector('.tabs :focus-visible') ?? strip;
+  const room = control.getBoundingClientRect().top - 8;
+  const by = Math.min(below, room);
+  if (by > 0) scrollBy({ top: by, behavior: calm.matches ? 'auto' : 'smooth' });
+}
+async function start() {
+  const run = ++turn;
+  ready();
+  fixed = false;
+  reveal();
+  setState('running');
+  put(0, 0);
+  await visit(0, run);
+}
+async function visit(first, run) {
+  for (let i = first; i < job.team.length; i++) {
+    const li = team.children[i], [kind, part, doing, did] = job.team[i];
+    await step(850, t => put(i, t), run);
+    li.classList.add('seen', 'at');
+    mark(i, doing + '...');
+    say('eyes', `AI ${i + 1} ${part}`, fixed && i > job.writer ? 'This is the fixed version, checked from the start.' : note(i));
+    await step(1250, () => {}, run, true);
+    if (job.asker === i && !job.found) return question(run);
+    if (job.finder === i && !fixed) {
+      mark(i, 'Found a mistake', 'bad');
+      slip.classList.add('wrong');
+      return job.found ? question(run) : mistake();
+    }
+    mark(i, fixed && i === job.writer ? 'Fixed it' : did, 'good');
+    li.classList.remove('at');
+  }
+  await step(800, t => put(job.team.length, t), run);
+  approve();
+}
+const note = i => ({ search: 'It lists what the change could break.', pencil: 'It works in a private copy, not the live shop.' })[job.team[i][0]]
+  ?? (i === job.team.length - 1 ? 'It uses the shop the way a customer would.' : 'It looks for mistakes and cannot edit.');
+// A question goes to the coordinator first. Only the coordinator asks me.
+async function question(run) {
+  setState('asking');
+  query.hidden = false;
+  if (job.found) say('ask', `AI ${job.finder + 1} found a mistake`, 'It tells the coordinator, which asks me.');
+  else {
+    mark(job.asker, 'Has a question');
+    say('ask', `AI ${job.asker + 1} has a question`, 'It tells the coordinator, which asks me.');
+  }
+  await step(1100, t => putAsk(0, t), run);
+  await step(700, () => {}, run, true);
+  await step(1300, t => putAsk(1, t), run);
+  skip = false;
+  const held = document.activeElement === go;
+  say('ask', job.ask, job.why);
+  [...answers.children].forEach((button, i) => { button.innerHTML = `<span>${job.answers[i][0]}</span><small>${job.answers[i][1]}</small>`; });
+  answers.hidden = false;
+  go.hidden = true;
+  if (held) answers.firstElementChild.focus({ preventScroll: true });
+}
+async function answer(i) {
+  const run = ++turn;
+  choice = i;
+  go.hidden = false;
+  go.focus({ preventScroll: true });
+  answers.hidden = true;
+  if (job.found && i === 1) {
+    query.hidden = true;
+    asking.style.opacity = 0;
+    setState('stopped');
+    return say('ask', 'Stopped. Nothing went live', 'You saw a check stop a risky change. The live shop never changed.');
+  }
+  if (job.found) {
+    query.hidden = true;
+    return sendBack(run);
+  }
+  say('eyes', 'My answer goes back', job.reply);
+  setState('asking');
+  await step(900, t => putAsk(1, 1 - t), run);
+  await step(700, t => putAsk(0, 1 - t), run);
+  query.hidden = true;
+  setState('running');
+  const li = team.children[job.writer];
+  mark(job.writer, job.team[job.writer][3], 'good');
+  li.classList.remove('at');
+  await visit(job.writer + 1, run);
+}
+function mistake() {
+  skip = false;
+  setState('back');
+  say('ask', job.mistake[0], job.mistake[1][choice]);
+}
+// The change returns to the helper that wrote it. After the fix, every check runs again.
+async function sendBack(run) {
+  setState('running');
+  say('ask', 'Back to be fixed', job.found ? job.mistake[1][0] : 'AI 1 fixes it. Then both checks start again.');
+  await step(900, () => {}, run, true);
+  team.children[job.finder].classList.remove('at');
+  await step(500 * (job.finder - job.writer) + 500, t => {
+    const far = job.finder + 1 - t * (job.finder - job.writer);
+    put(Math.min(Math.floor(far), job.finder), far >= job.finder + 1 ? 1 : far % 1);
+  }, run);
+  for (let i = job.writer + 1; i <= job.finder; i++) { team.children[i].classList.remove('seen'); plain(i); }
+  team.children[job.writer].classList.add('at');
+  mark(job.writer, 'Fixing it...');
+  await step(1250, () => {}, run, true);
+  slip.classList.remove('wrong');
+  fixed = true;
+  mark(job.writer, 'Fixed it', 'good');
+  team.children[job.writer].classList.remove('at');
+  await visit(job.writer + 1, run);
+}
+function approve() {
+  skip = false;
+  setState('approve');
+  say('eyes', 'Ready, but not live yet', job.ready + ' It waits for my yes.');
+}
+function finish() {
+  $('.me').classList.add('yes');
+  setState('done');
+  say('done', ...job.live);
+}
+go.addEventListener('click', () => {
+  if (state === 'running' || state === 'asking') skip = true;
+  else if (state === 'back') sendBack(++turn);
+  else if (state === 'approve') finish();
+  else start();
+});
+// Holding Enter must not run through several steps.
+$('#demo').addEventListener('keydown', event => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
+[...answers.children].forEach((button, i) => button.addEventListener('click', () => answer(i)));
+for (const input of document.querySelectorAll('input[name=job]')) input.addEventListener('change', () => { load(input.value); start(); });
+for (const small of document.querySelectorAll('[data-eyes]')) {
+  const n = Number(small.dataset.eyes);
+  small.innerHTML = `<i>${icon('eye').repeat(n - 1)}${icon('cart')}</i>${n} ${n === 1 ? 'check' : 'checks'}`;
+}
+$('#demo').hidden = false;
+load($('input[name=job]:checked').value);
+new ResizeObserver(draw).observe(stage);
+document.fonts?.ready.then(draw);
+</script>
+</body>
+</html>

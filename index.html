@@ -3,189 +3,792 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>How I check my AI agents | How I work</title>
-<meta name="description" content="Check an export, review a reply, inspect a product claim or look up a dated rule. Use the same fictional cases to compare local and hosted AI.">
-<link rel="icon" type="image/svg+xml" href="images/how-i-work.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Goksel Kacaroglu, AI Solution Developer</title>
+<meta name="description" content="I build AI workflows and test where they fail. Try each project yourself. All the data is fictional.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
 <link rel="canonical" href="https://gokselkacar.github.io/how-i-work/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GitHub Pages">
-<meta property="og:title" content="How I test AI agents">
-<meta property="og:description" content="Four demos show what AI agents miss and how I check their work.">
+<meta property="og:site_name" content="Goksel Kacaroglu">
+<meta property="og:title" content="Goksel Kacaroglu, AI Solution Developer">
+<meta property="og:description" content="I build AI workflows and test where they fail. Try each project yourself. All the data is fictional.">
 <meta property="og:url" content="https://gokselkacar.github.io/how-i-work/">
-<meta property="og:image" content="https://gokselkacar.github.io/how-i-work/images/how-i-test-ai-agents.png">
+<meta property="og:image" content="https://gokselkacar.github.io/how-i-work/images/share-home.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="628">
-<meta property="og:image:alt" content="Testing AI agents. A magnifying glass highlights one line in a document.">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I build AI workflows and test where they fail. Beside it, one row in a downloaded file says East and should say West.">
 <style>
-:root {
-  color-scheme:dark;
-  --bg:#0a111d; --paper:#111e30; --ink:#f2f7fc; --muted:#b5c5d8;
-  --teal:#64e2c7; --gold:#ffd083; --red:#ff9c89; --line:#2d4057; --dim:#405672;
-  --mono:"SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  font:16px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",sans-serif;
-  background:var(--bg); color:var(--ink);
+.ctt-plate{container-type:inline-size;display:block;width:100%;color:#1c1a17;text-align:left;--ctt-typed:"American Typewriter","Rockwell","Roboto Slab","Courier Prime",Georgia,serif}
+.ctt-in{display:grid;gap:18px;align-items:center}
+.ctt-slips{display:block;width:100%;max-width:520px;height:auto;margin-inline:auto;overflow:visible}
+.ctt-slips text{font:19px var(--ctt-typed);fill:#1c1a17}
+.ctt-slips .ctt-bold{font-weight:600}
+.ctt-slips .ctt-sum{font-size:26px;text-anchor:end}
+.ctt-slips .ctt-end{text-anchor:end}
+.ctt-paper{fill:#fffefa}
+.ctt-shade{fill:#3a2e18;opacity:.13}
+.ctt-dash{fill:none;stroke:#1c1a17;stroke-width:1.2;stroke-dasharray:5 4}
+.ctt-copy .ctt-paper{fill:#eee6fb}
+.ctt-slips .ctt-copy text{fill:#5b2aa6}
+.ctt-copy .ctt-dash{stroke:#5b2aa6}
+.ctt-sums{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #1c1a17}
+.ctt-row{display:block;padding-top:12px}
+.ctt-row+.ctt-row{border-left:1px solid #cdc3ae;padding-left:16px}
+.ctt-label{display:flex;align-items:center;gap:7px;font:15px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1c1a17}
+.ctt-mark{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ctt-sums b{display:block;font:600 34px/1.2 var(--ctt-typed);letter-spacing:-.02em;white-space:nowrap}
+.ctt-ai b,.ctt-ai .ctt-mark{color:#5b2aa6}
+@container (min-width:600px){
+.ctt-in{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7%}
+.ctt-sums{grid-template-columns:1fr;border-top:0}
+.ctt-row{padding:14px 0;border-top:2px solid #1c1a17}
+.ctt-row+.ctt-row{border-left:0;border-top:1px solid #1c1a17;padding-left:0}
+.ctt-label{font-size:17px}
+.ctt-sums b{font-size:clamp(44px,7cqw,58px)}
 }
-* {box-sizing:border-box}
-body {margin:0; min-height:100vh; background:radial-gradient(ellipse at 76% 20%,#16333658,transparent 55%)}
-main {width:min(90%,1040px); margin:auto; padding:26px 0 40px}
-header,footer {display:flex; align-items:center; justify-content:space-between; gap:16px}
-header {padding-bottom:20px; border-bottom:1px solid var(--line); font-weight:600}
-footer {margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; flex-wrap:wrap}
-.brand {display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); font-size:17px}
-.brand svg {color:var(--teal)}
-a {text-decoration:none; color:var(--teal); text-underline-offset:4px}
-a:hover {text-decoration:underline}
-:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
-h1,h2,h3,p {margin:0}
-h1 {font-size:clamp(33px,4.7vw,53px); line-height:1.1; letter-spacing:-.05em; margin:34px 0 12px; text-wrap:balance}
-h2,h3 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em; font-weight:600}
-.intro {font-size:18px; color:var(--muted); max-width:800px}
-@media(max-width:620px) {
-  main {width:calc(100% - 32px); padding:20px 0 30px}
-  header {padding-bottom:16px; font-size:14px}
-  .brand {font-size:15px; gap:7px}
-  h1 {margin:28px 0 12px}
-  .intro {font-size:16px}
-  footer {gap:10px}
+.ewl-plate{container-type:inline-size;display:block;width:100%;max-width:100%;background:#ffc91f;color:#121212;text-align:left;--ewl-cond:"DIN Condensed","Avenir Next Condensed",Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif}
+.ewl-art{display:block;width:100%;height:auto;overflow:hidden}
+.ewl-art text{font:700 21px var(--ewl-cond);fill:#121212}
+.ewl-art .ewl-date{font-size:58px}
+.ewl-art .ewl-no{fill:#bd1220}
+.ewl-art .ewl-small{font:17px Arial,Helvetica,sans-serif}
+.ewl-box{fill:#fff;stroke:#121212;stroke-width:2.5}
+.ewl-cut{stroke:#121212;stroke-width:5.5}
+.ewl-wait{fill:#bd1220}
+.ewl-known{stroke:#121212;stroke-width:3}
+.ewl-bell{transform-box:fill-box;transform-origin:50% 8%;fill:#121212;stroke:#121212;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.ewl-halo{fill:#fff;stroke:#fff;stroke-width:6;stroke-linejoin:round}
+.ewl-cut,.ewl-wait{transform-box:fill-box;transform-origin:0 50%}
+@keyframes ewl-ring{20%,60%{transform:rotate(-11deg)}40%,80%{transform:rotate(11deg)}}
+@keyframes ewl-grow{from{transform:scaleX(0)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.ewl-plate:hover .ewl-cut,a:hover .ewl-cut,.item:hover .ewl-cut{animation:ewl-grow .5s ease-out}
+.ewl-plate:hover .ewl-wait,.item:hover .ewl-wait{animation:ewl-grow .8s ease-out}
+.ewl-plate:hover .ewl-bell,.item:hover .ewl-bell{animation:ewl-ring .7s .5s ease-in-out}
+}
+.tem-card{--tem-u:.267cqw;container-type:inline-size;display:block;width:100%;max-width:100%;color:#14211c;text-align:left}
+.tem-art{position:relative;display:block;aspect-ratio:397/312;overflow:hidden;background:linear-gradient(#0a0e0d 0 0) 0 74.6%/100% 1.1% no-repeat,linear-gradient(#a3c0ac 0 0) 0 100%/100% 25.6% no-repeat,#cfe1d4;font:600 max(13px,calc(var(--tem-u)*15.6))/1.25 Seravek,"Gill Sans Nova",Candara,Calibri,"Segoe UI",sans-serif}
+.tem-way{position:absolute;top:7.4%;width:32.2%;height:67.2%}
+.tem-way:nth-child(1){left:13%}.tem-way:nth-child(2){right:13%}
+.tem-frame{position:absolute;inset:0;border:calc(var(--tem-u)*5.4) solid #f5f9f5;border-bottom:0;background:#f0701a;perspective:calc(var(--tem-u)*400)}
+.tem-door{position:absolute;inset:0;background:linear-gradient(112deg,#fff0 24%,#ffffff26 24.5% 33%,#fff0 33.5% 37%,#ffffff17 37.5% 41%,#fff0 41.5%),linear-gradient(160deg,#2c3433,#1b2120 45%,#0f1413);transform-origin:0 50%}
+.tem-door i{position:absolute;width:35%;box-shadow:inset 0 0 0 calc(var(--tem-u)*1.3) #0a0e0d,inset calc(var(--tem-u)*2.6) calc(var(--tem-u)*2.6) 0 #4a5552}
+.tem-door i:nth-of-type(1){left:11%;top:7%;height:33%}.tem-door i:nth-of-type(2){right:11%;top:7%;height:33%}
+.tem-door i:nth-of-type(3){left:11%;top:73.5%;height:19.5%}.tem-door i:nth-of-type(4){right:11%;top:73.5%;height:19.5%}
+.tem-unit{position:absolute;right:3%;top:40.6%;width:36%;height:auto;overflow:visible}
+.tem-lever{transform-origin:89px 118px}
+.tem-open .tem-door{transform:rotateY(62deg)}
+.tem-mark{position:absolute;right:7%;top:46%;width:37%;height:auto}
+.tem-cap{position:absolute;top:78%;width:50%;text-align:center}
+.tem-cap-a{left:4%}.tem-cap-b{right:4%}
+.tem-sum{position:absolute;left:0;right:0;top:88%;text-align:center;font-weight:400}
+@media(prefers-reduced-motion:no-preference){
+.tem-door{transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+@media(hover:hover){
+:is(.tem-card,.item,a):hover .tem-open .tem-door{transform:rotateY(74deg)}
+:is(.tem-card,.item,a):hover .tem-shut .tem-door{animation:tem-knock .6s ease-out}
+:is(.tem-card,.item,a):hover .tem-shut .tem-lever{animation:tem-press .6s ease-out}
+}}
+@keyframes tem-press{0%,100%{transform:rotate(0)}25%,60%{transform:rotate(-16deg)}}
+@keyframes tem-knock{22%{transform:rotateY(6deg)}45%{transform:rotateY(1deg)}65%{transform:rotateY(3deg)}}
+.itm-plate{display:block;width:100%;max-width:100%;background:#6f1230;text-align:left}
+.itm-art{display:block;width:100%;height:auto;overflow:hidden}
+.itm-art text{font:600 21px "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;fill:#2e0f19}
+.itm-art .itm-cap{font-size:18px;fill:#f6d9d6}
+.itm-art .itm-red{fill:#9c1035}
+.itm-back,.itm-over{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.itm-over{transform-box:fill-box;transform-origin:0 0}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+:is(.itm-plate,.item,a):hover .itm-back{transform:translateX(12px) rotate(4deg)}
+:is(.itm-plate,.item,a):hover .itm-over{transform:translate(4px,5px) rotate(2deg)}
+}
+@media (prefers-reduced-motion:reduce){.itm-back,.itm-over{transition:none}}
+:root {
+  color-scheme: light;
+  --paper: #faf8ef; --plate: #f1efdd; --sheet: #fffefa;
+  --ink: #102f2a; --soft: #405f57; --line: #bdcabe; --faint: #dfe5d8;
+  --green: #145941; --tan: #f3dfbd; --rust: #a33c16;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, blockquote, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #156f9e; outline-offset: 4px; border-radius: 1px; }
+svg { display: block; }
+del, ins { text-decoration: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Widths below follow the page's own text size, so a larger browser font also gets the simpler layout. */
+.page { max-width: 1354px; margin: auto; padding: 0 clamp(20px, 4.5vw, 42px) 64px; container: page / inline-size; }
+
+.top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; padding: 20px 0 0; }
+.name { font: 600 1.375rem/1.25 var(--serif); letter-spacing: -.02em; }
+.role { color: var(--soft); }
+.top nav { margin-left: auto; display: flex; gap: 26px; }
+.top nav a { font-size: 1rem; padding: 5px 0; }
+
+.hello { padding: 44px 0 38px; }
+h1 { font-size: clamp(2.25rem, 5.05cqi, 4rem); line-height: 1.05; letter-spacing: -.036em; }
+.hello p { margin-top: 16px; font-size: 1.25rem; color: var(--soft); }
+
+/* Every project is one area that opens the project. */
+.item { position: relative; }
+.item .go::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.code { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; }
+.go { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+.main { background: #164c39; color: #fff; text-decoration: none; padding: 0 20px; min-height: 50px; }
+.main svg { width: 19px; height: 19px; margin-left: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.main:hover { background: #0d392b; }
+.plate { background: var(--plate); border-radius: 4px; }
+
+.lead { display: grid; grid-template: "t p" 1fr "w p" auto "f p" auto "l p" 1fr / minmax(0, 4fr) minmax(0, 8fr); column-gap: 72px; }
+.lead h2 { grid-area: t; align-self: end; font-size: 2.125rem; line-height: 1.12; letter-spacing: -.024em; }
+.lead > p { font-size: 1.1875rem; line-height: 1.45; text-wrap: pretty; }
+.lead .what { grid-area: w; margin-top: 14px; color: var(--soft); }
+.lead .found { grid-area: f; margin-top: 12px; }
+.found span { display: block; }
+.lead .links { grid-area: l; align-self: start; margin-top: 26px; }
+.lead .proof { grid-area: p; }
+
+/* The evidence: a report that looks fine, and the one row in its file that is not. */
+.proof { display: flex; justify-content: center; align-items: center; gap: 56px; min-height: 344px; padding: 32px 48px; }
+.sheet { background: var(--sheet); border-radius: 3px; box-shadow: 0 1px 2px #102f2a14, 0 10px 28px -14px #102f2a33; padding: 20px 24px 24px; }
+.report { width: 236px; }
+.file { width: 344px; }
+.tag { font-size: 1rem; line-height: 1.35; color: var(--soft); }
+.sum { font: 500 2.75rem/1.1 var(--serif); letter-spacing: -.04em; font-variant-numeric: lining-nums; margin: 6px 0 4px; }
+.bars { width: 100%; height: auto; margin-top: 26px; fill: #a9c0ae; }
+.line { display: block; height: 7px; margin: 15px 0; background: linear-gradient(90deg, var(--faint) 26%, #0000 26% 34%, var(--faint) 34% 58%, #0000 58% 82%, var(--faint) 82%); }
+.file .tag + .line { margin-top: 19px; }
+.file .line:last-child { margin-bottom: 2px; }
+.odd { display: flex; align-items: center; gap: 12px; margin: 0 -44px; padding: 15px 22px 14px; background: var(--tan); border-radius: 3px; box-shadow: 0 8px 18px -12px #102f2a55; }
+.odd b { font: 600 3rem/1 var(--serif); letter-spacing: -.035em; color: var(--rust); }
+.why { margin-left: auto; font-size: 1rem; font-weight: 600; }
+
+/* The full file and the scores, closed until asked for */
+.more { margin-top: 10px; }
+summary { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; list-style: none; color: var(--green); }
+summary::-webkit-details-marker { display: none; }
+summary span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+summary:hover span { text-decoration-thickness: 2px; }
+summary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+[open] > summary svg { transform: rotate(180deg); }
+.inside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px 72px; padding: 18px 0 8px; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+caption { text-align: left; padding-bottom: 10px; color: var(--soft); font-size: 1rem; }
+caption b { margin-right: 10px; color: var(--ink); font-weight: 600; }
+th, td { text-align: left; font-weight: 400; padding: 6px 0; border-top: 1px solid var(--line); vertical-align: baseline; font-size: 1rem; }
+thead th { font-size: .9375rem; color: var(--soft); }
+.n { width: 11%; color: var(--soft); } .d { width: 31%; } .r { width: 22%; } .o { width: 15%; }
+.o, .s { text-align: right; }
+.n { padding-left: 10px; } .s { padding-right: 10px; }
+.four { background: var(--tan); }
+.four b { color: var(--rust); font-weight: 600; }
+.note { margin-top: 14px; font-size: 1rem; color: var(--soft); text-wrap: pretty; }
+.scores h3 { font: 600 1.0625rem/1.4 var(--sans); }
+.scores h3 + p { margin: 8px 0 16px; text-wrap: pretty; }
+.scores li { border-top: 1px solid var(--line); padding: 9px 0 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; font-size: 1rem; line-height: 1.4; color: var(--soft); }
+.scores li b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+/* Three projects per row */
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 40px; margin-top: 80px; }
+.shelf .item { display: flex; flex-direction: column; align-items: flex-start; }
+.shelf .plate { width: 100%; height: 312px; margin: 16px 0 10px; }
+.lead .plate { pointer-events: none; }
+.shelf .go { scroll-margin-top: 26rem; }
+.go, .code { scroll-margin-bottom: 20px; }
+.shelf h2 { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.to { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+.shelf .item > p { margin-top: 8px; max-width: 23em; text-wrap: pretty; }
+.shelf .item > .uses { font-size: .9375rem; color: var(--soft); }
+.shelf .links { margin-top: 8px; }
+
+.letters { display: flex; flex-direction: column; justify-content: center; padding: 14px 22px; }
+.letters figure { background: var(--sheet); border-radius: 3px; box-shadow: 0 1px 2px #102f2a14, 0 8px 20px -12px #102f2a33; padding: 11px 16px 13px; width: 88%; }
+.letters figure + figure { align-self: flex-end; margin-top: 12px; }
+.letters figcaption { font-size: .875rem; color: var(--soft); }
+.letters figcaption b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.letters blockquote { font: 400 1.0625rem/1.34 var(--serif); margin-top: 3px; text-wrap: pretty; }
+.letters .gloss { margin-top: 5px; font-size: .875rem; line-height: 1.38; color: var(--soft); text-wrap: pretty; }
+
+
+/* Recall: a drawer of decision cards */
+.shelf .drawer { display: flex; flex-direction: column; height: auto; min-height: 312px; --night: #1b1a33; --coral: #f58466; --typed: "American Typewriter", "Rockwell", "Courier New", monospace; position: relative; overflow: hidden; background: var(--coral); color: var(--night); container-type: inline-size; font: 600 .9375rem/1.3 var(--typed); }
+.drawer i { position: absolute; left: 34px; right: 34px; height: 260px; padding: 13px 18px; border-radius: 7px; font-style: normal; }
+.drawer b { position: absolute; left: 18px; bottom: calc(100% - 1px); padding: 4px 13px 2px; border-radius: 6px 6px 0 0; background: inherit; font-size: .8125rem; line-height: 1.2; }
+.drawer .r-old { top: 26px; left: 42px; right: 42px; background: #f8d2c4; transform: rotate(1.8deg); }
+.drawer s { float: right; text-decoration: none; color: #7d2912; border: 1.5px solid; border-radius: 4px; padding: 0 6px; font-size: .8125rem; }
+.drawer .r-now { position: relative; left: 0; right: 0; flex: 1 0 auto; height: auto; margin: calc(58px + 1rem) 34px 0; padding-bottom: calc(90px + 1.4em); background: #fffdfb; box-shadow: 0 -6px 18px -8px #1b1a3366; }
+.drawer u { display: block; text-decoration: none; border-bottom: 2px solid var(--coral); padding-bottom: 7px; }
+.drawer em { display: block; margin-top: 11px; font: 400 min(1.75rem, 8cqi)/1.15 var(--typed); letter-spacing: -.03em; }
+.drawer .r-2 { top: calc(100% - 90px); background: #ffe0d5; } .drawer .r-2 b { left: 58%; }
+.drawer .r-1 { top: calc(100% - 64px); background: #fdc3b0; }
+.r-lip { position: absolute; inset: auto 0 0; display: flex; justify-content: center; padding: 9px 0; font-size: .8125rem; line-height: 1.2; background: var(--night); box-shadow: 0 -6px 14px -6px #1b1a3377; }
+.r-lip span { padding: 4px 16px; background: #ffc8b6; clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px); }
+
+/* The second feature mirrors the lead: picture left, text right, smaller */
+.second { display: grid; grid-template: "p t" 1fr "p w" auto "p f" auto "p u" auto "p l" 1fr / 668px minmax(0, 1fr); column-gap: 56px; margin-top: 72px; }
+.second .plate { grid-area: p; align-self: center; padding: 30px 32px 28px; pointer-events: none; }
+.second h2 { grid-area: t; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
+.second .what { grid-area: w; margin-top: 8px; color: var(--soft); }
+.second .found { grid-area: f; margin-top: 12px; max-width: 25em; text-wrap: pretty; }
+.second .uses { grid-area: u; margin-top: 8px; font-size: .9375rem; color: var(--soft); }
+.second .links { grid-area: l; align-self: start; margin-top: 8px; }
+.second .ctt-slips { max-width: 330px; }
+.second .ctt-label { font-family: var(--sans); font-size: 1rem; }
+@container (max-width: 599px) {
+  .second .ctt-slips { max-width: 300px; }
+  .second .ctt-sums b { font-size: min(34px, 12cqi); }
 }
 
-.gallery {display:grid; gap:20px; grid-template-columns:1fr 1fr; margin-top:30px}
-.tile {display:flex; flex-direction:column; padding:22px 28px; color:var(--ink); border:1px solid #344961; border-radius:17px; background:linear-gradient(125deg,#132033,#0e1a28)}
-.tile:hover,.tile:focus-visible {text-decoration:none; border-color:var(--teal); background:linear-gradient(125deg,#16293e,#0d2029)}
-.tile p {font-size:16px; margin:9px 0 16px; color:var(--muted); text-wrap:pretty}
-.action {margin-top:auto; font-weight:600; color:var(--teal)}
-.art {width:100%; max-width:406px; align-self:center; margin:5px 0 21px}
-.art text {font:500 15px var(--mono)}
-.slate {fill:#0b1421; stroke:#405672}
-.ink {fill:var(--ink)}
-.muted {fill:var(--muted)}
-.teal {fill:var(--teal)}
-.gold {fill:var(--gold)}
-.red {fill:var(--red)}
-@media(prefers-reduced-motion:no-preference) {
-  .tile,.action .link-icon {transition:transform .24s ease, border-color .2s ease}
-  .tile:hover,.tile:focus-visible {transform:translateY(-2px)}
-  .tile:is(:hover,:focus-visible) .action .link-icon {transform:translateX(5px)}
-  .tile:is(:hover,:focus-visible) .trace {animation:ink .78s ease-out both}
-  .tile:is(:hover,:focus-visible) .cell {animation:appear .5s ease-out both}
-  @keyframes ink {from{stroke-dasharray:0 340}to{stroke-dasharray:340 0}}
-  @keyframes appear {from{opacity:.3}to{opacity:1}}
+/* The second row: one line on what it is, one on what was found. The pictures are quieter here than on their own pages. */
+.between { margin-top: 72px; color: var(--soft); text-wrap: pretty; }
+.between + .shelf { margin-top: 28px; row-gap: 0; }
+.second-row .item { display: grid; grid-template-rows: subgrid; grid-row: span 6; justify-items: start; }
+.second-row .plate.full { height: auto; min-height: 0; padding: 0; overflow: hidden; container-type: inline-size; }
+.second-row .what { color: var(--soft); }
+.second-row .what + p { margin-top: 4px; }
+.second-row .ewl-plate { background: #ecd890; }
+.second-row .tem-frame { background: #dc9464; }
+.second-row .itm-plate { background: #7c3c50; }
+@container (max-width: 318px) {
+  .second-row .ewl-art .ewl-small { font: 700 21px var(--ewl-cond); }
+  .second-row .itm-art .itm-cap { font-size: 20.5px; }
+  .second-row .itm-art > .itm-cap:nth-of-type(2) { text-anchor: end; transform: translateX(95px); }
 }
-@media(max-width:860px) {
-  .tile {padding:20px}
-  .gallery {gap:16px}
+
+.five { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 32px; margin-top: 60px; padding: 16px 0; border: solid var(--line); border-width: 1px 0; }
+.five h2 { font-size: 1.375rem; letter-spacing: -.012em; }
+.five .go { font-weight: 500; }
+.five p { color: var(--soft); }
+
+.flow { margin-top: 72px; }
+.flow h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.flow > p { margin-top: 6px; color: var(--soft); }
+.demos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+.demos a {
+  --teal: #14694c; --red: #b0431c; --gold: #a86f10; --dim: #9db0a2; --bg: var(--paper); --muted: var(--soft);
+  display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 24px 24px 20px; border: 1px solid var(--line); border-radius: 4px; background: #fdfcf6; text-decoration: none; color: var(--ink);
 }
-@media(max-width:740px) {
-  .gallery {grid-template-columns:1fr; margin-top:23px}
-  .art {margin:3px 0 18px}
+.demos .art { width: 100%; max-width: 380px; height: auto; align-self: center; margin: 0 0 20px; overflow: visible; }
+.demos .art text { font: 500 15px "SFMono-Regular", Menlo, Consolas, monospace; stroke: none; }
+.demos .slate { fill: var(--paper); stroke: var(--dim); }
+.demos .ink { fill: var(--ink); } .demos .muted { fill: var(--soft); } .demos .teal { fill: var(--teal); } .demos .red { fill: var(--red); } .demos .gold { fill: #875708; }
+.demos strong { font: 500 1.25rem/1.25 var(--serif); letter-spacing: -.012em; color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-wrap: balance; }
+.demos a > span { margin-top: 7px; font-size: 1rem; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.tools { margin-top: 72px; }
+.tools h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.tools dl { margin: 20px 0 0; border-bottom: 1px solid var(--line); }
+.tools dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2px 40px; padding: 13px 0; border-top: 1px solid var(--line); }
+.tools dt { font-weight: 600; }
+.tools dd { margin: 0; color: var(--soft); }
+footer { margin-top: 26px; }
+
+@container page (max-width: 72em) {
+  .lead { column-gap: 48px; }
+  .proof { gap: 44px; padding: 32px 36px; }
+  .file { width: 316px; }
+  .odd { margin: 0 -36px; padding-inline: 18px; }
+  .shelf { column-gap: 28px; }
+  .inside { column-gap: 48px; }
+  .letters { padding-inline: 14px; }
+  .letters figure { width: 92%; }
 }
-header nav {display:flex;align-items:center;gap:22px}
-header nav a:first-child {color:var(--muted)}
-.project {padding:0;display:grid;grid-template-rows:auto 1fr auto;position:relative;border-radius:17px;background:#101d2e;border:1px solid #344961}
-.project:has(.primary:is(:hover,:focus-visible)){border-color:var(--teal);background:#142537}
-.preview {display:flex;align-items:center;justify-content:center;border-radius:16px 16px 0 0;aspect-ratio:2.93;overflow:hidden;border-bottom:1px solid #344961;position:relative}
-.preview img {object-fit:contain}
-.preview .screen {position:absolute;width:95%;height:94%}
-.project .copy {padding:20px 24px 0}
-.project p {font-size:17px;color:var(--muted);line-height:1.45;margin:8px 0 0;text-wrap:pretty}
-.project .actions {padding:16px 24px 22px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.primary {font-weight:600}
-.primary:after {content:"";position:absolute;inset:0;border-radius:17px}
-.source {position:relative;color:var(--muted);font-size:14px;display:inline-flex;align-items:center;min-height:28px}
-.c1 {background:#111518}.c2{background:#f8fcfb;color:#093b38;flex-direction:column;font-size:clamp(15px,1.35vw,19px);font-weight:500;align-items:stretch;padding:0 7%;letter-spacing:-.02em;}
-.c2 .quote {display:flex;align-items:center;gap:.9em;padding:.62em 0;line-height:1.23}
-.c2 .quote + .quote {border-top:1px solid #cdded9}
-.c2 .who {font-weight:600;color:#10534b;font-size:.78em;letter-spacing:0;min-width:2em}
-.c2 .quote + .quote .who{color:#995434}
-@media(max-width:740px){.c2{font-size:clamp(13px,4.1vw,19px)}}
-.c3 {background:#e7eadc;gap:10%}
-.c3 img {height:77%;width:33%;position:absolute;left:14%}
-.c3 img+img {left:53%}
-.c4 {background:#0a111d}.c4 .prints {position:absolute;width:55%;height:88%}
-.sub {scroll-margin-top:20px;font-size:31px;letter-spacing:-.045em;line-height:1.2;margin:44px 0 -6px}
-.intro a{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.intro a:hover {color:var(--ink)}
-@media(max-width:740px){.project .copy {padding:17px 18px 0}.project .actions{padding:12px 18px 17px}.project p{font-size:16px}.sub{font-size:27px} .preview{aspect-ratio:2.85}header nav{gap:14px}header nav a:first-child{font-size:14px}}
-@media(max-width:380px){.brand{gap:4px}.brand svg{width:23px} header{gap:4px}header nav {gap:10px}.brand,header nav a:first-child,header a{font-size:13px}}
-@media(prefers-reduced-motion:no-preference) {.preview img{transition:transform .28s ease}.project:has(.primary:is(:hover,:focus-visible)) .preview img {transform:scale(1.025)}}
-.link-icon{width:1em;height:1em;vertical-align:-.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;margin-inline-start:.36em}
+@container page (max-width: 66em) {
+  .second { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+  .second .plate { padding: 24px; }
+}
+@container page (max-width: 60em) {
+  .hello { padding: 48px 0 44px; }
+  .lead { column-gap: 32px; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
+  .lead h2 { font-size: 1.875rem; }
+  .lead > p { font-size: 1.0625rem; }
+  .proof { gap: 34px; padding: 24px 28px; }
+  .proof .sheet { padding: 16px 18px 20px; }
+  .report { width: 172px; }
+  .file { width: 304px; }
+  .odd { margin: 0 -30px; padding: 12px 14px; }
+  .odd b { font-size: 2.5rem; }
+  .shelf { column-gap: 24px; }
+  .shelf h2 { font-size: 1.3125rem; }
+  .letters { padding-inline: 10px; }
+  .letters figure { width: 95%; padding-inline: 13px; }
+  .drawer i { left: 20px; right: 20px; } .drawer .r-now { left: 0; right: 0; margin-inline: 20px; } .drawer .r-old { left: 26px; right: 26px; }
+  .shelf .plate { height: 340px; } .shelf .drawer { height: auto; min-height: 340px; }
+}
+/* Three narrow columns: keep the lines under the pictures level */
+@container page (max-width: 53.4em) and (min-width: 51.01em) {
+  .shelf .item > p:not(.uses) { min-height: 4.5em; }
+}
+/* Bigger labels inside the diagrams when the diagrams get smaller */
+@container page (max-width: 54em) {
+  .demos .art text { font-size: 19.4px; }
+  .demos .art g text { transform: translateX(-6px); }
+  .demos li:first-child .art > text { transform: translateX(3px); }
+}
+@container page (max-width: 51em) {
+  .lead { display: block; }
+  .lead .proof { margin-top: 28px; }
+  .report { width: 216px; }
+  .file { width: 316px; }
+  .shelf { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 52px; }
+  .shelf .item { display: grid; grid-template: "x h" 1fr "x p" auto "x u" auto "x l" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+  .shelf .plate { grid-area: x; height: auto; min-height: 296px; margin: 0; }
+  .shelf .drawer { min-height: calc(176px + 7.5rem); }
+  .drawer .r-2 { top: calc(100% - 83px); } .drawer .r-1 { top: calc(100% - 60px); }
+  .shelf h2 { grid-area: h; align-self: end; justify-content: flex-start; font-size: 1.625rem; }
+  .shelf .item > p { grid-area: p; }
+  .shelf .item > .uses { grid-area: u; }
+  .shelf .links { grid-area: l; align-self: start; }
+  .inside { grid-template-columns: minmax(0, 1fr); }
+  .second { column-gap: 32px; margin-top: 52px; }
+  .second h2 { font-size: 1.625rem; }
+  .second-row .item { grid-template: "x h" 1fr "x w" auto "x p" auto "x u" auto "x l" 1fr / minmax(0, 1fr) minmax(0, 1fr); grid-row: auto; }
+  .between + .shelf { row-gap: 40px; margin-top: 24px; } .between { margin-top: 52px; }
+  .second-row .plate.full { align-self: center; }
+  .second-row .item > .what { grid-area: w; }
+  .shelf .item:nth-child(n+4) { display: flex; }
+  .shelf .item:nth-child(n+4) .plate { display: none; }
+  .shelf .item:nth-child(n+4) h2 { align-self: start; }
+}
+@container page (max-width: 40.5em) {
+  .demos { grid-template-columns: 1fr; gap: 14px; }
+}
+@container page (max-width: 38em) {
+  .top, main, footer { font-size: 1rem; }
+  .top { padding-top: 14px; gap: 0 12px; }
+  .name { font-size: 1.25rem; }
+  .role { order: 1; width: 100%; font-size: 1rem; }
+  .top nav { gap: 16px; }
+  .top nav a { padding: 6px 0; }
+  .hello { padding: 36px 0 36px; }
+  h1 { font-size: clamp(1.75rem, 10cqi, 2.375rem); }
+  .hello p { margin-top: 12px; font-size: 1.0625rem; }
+  .lead { display: flex; flex-direction: column; align-items: stretch; }
+  .lead h2 { align-self: start; font-size: 1.625rem; }
+  .lead > p { font-size: 1.0625rem; }
+  .lead .what { margin-top: 6px; }
+  .lead .proof { order: 1; margin-top: 18px; }
+  .lead .found { order: 2; margin-top: 16px; }
+  .lead .links { order: 3; margin-top: 16px; }
+  .proof { flex-direction: column; gap: 12px; min-height: 0; padding: 20px 24px 22px; }
+  .proof .sheet { width: 100%; padding: 12px 16px; }
+  .proof .report { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  .bars { display: none; }
+  .sum { order: -1; font-size: 1.75rem; margin: 0; }
+  .report .tag { font-size: .9375rem; }
+  .file .line:nth-of-type(-n+2), .file .line:nth-last-of-type(-n+2) { display: none; }
+  .file .tag + .line, .line { margin: 12px 0; }
+  .odd { margin: 10px -28px; padding: 10px 14px; }
+  .odd b { font-size: 2.25rem; }
+  .why { font-size: .9375rem; padding-left: 10px; }
+  .more { margin-top: 4px; }
+  .n, .four .n { padding-left: 6px; } .s { padding-right: 6px; }
+  th, td { font-size: .9375rem; } thead th { font-size: .8125rem; }
+  .d { width: 30%; } .r { width: 23%; } .o { width: 16%; }
+  .shelf { gap: 48px; margin-top: 44px; }
+  .shelf .item { display: flex; }
+  .shelf .plate { min-height: 0; margin: 14px 0 8px; padding-block: 24px; }
+  .shelf .drawer { min-height: calc(192px + 7.5rem); padding: 0; }
+  .second-row .plate.full { align-self: auto; }
+  .between { margin-top: 48px; } .between + .shelf { row-gap: 48px; margin-top: 20px; }
+  .second { display: block; margin-top: 48px; }
+  .second .plate { margin: 14px 0 0; padding: 22px 20px 18px; }
+  .second .what { margin-top: 4px; }
+  .shelf h2, .second h2, .flow h2, .tools h2 { font-size: 1.5rem; }
+  .shelf h2 { align-self: start; justify-content: space-between; }
+  .tools { margin-top: 48px; }
+  .tools dl div { grid-template-columns: minmax(0, 1fr); }
+  .shelf .links { align-self: start; }
+  .five { margin-top: 44px; }
+  .flow { margin-top: 48px; }
+  .demos a { padding: 20px 16px 16px; }
+}
+@container page (max-width: 19.9em) {
+  .demos .art text { font: 500 22.4px var(--sans); }
+}
+/* 320 px, or large text on a narrow screen: one thing per line */
+@container page (max-width: 19em) {
+  .top nav { margin-left: 0; width: 100%; order: 2; }
+  .main svg { display: none; }
+  .second .plate { padding-inline: 5px; } .second .ctt-sums { margin-inline: 9px; }
+  .odd { flex-wrap: wrap; }
+  .why { width: 100%; padding: 4px 0 0; margin: 0; }
+  .d { width: 32%; } .o { width: 17%; } .n { width: 12%; } .r { width: 18%; }
+  th, td { font-size: .875rem; }
+}
+@container page (max-width: 14em) {
+  .letters figure { width: 100%; }
+  .scores li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  table, thead, tbody, caption { display: block; }
+  tr { display: grid; grid-template: "n d r" "n o s" / 2em 1fr auto; column-gap: .4em; font-size: min(1rem, 7.4cqi); padding: 8px 0; border-top: 1px solid var(--line); }
+  tr > th, tr > td { width: auto !important; padding: 0 !important; border: 0; font-size: inherit !important; white-space: nowrap; }
+  .n { grid-area: n; } .d { grid-area: d; } .r { grid-area: r; } .o { grid-area: o; text-align: left; } .s { grid-area: s; }
+}
+/* Short laptop windows */
+@media (min-width: 60em) and (max-height: 48em) {
+  .hello { padding: 28px 0 28px; }
+  .proof { min-height: 306px; padding-block: 18px; }
+  .file .line:nth-of-type(1) { display: none; }
+  .more { margin-top: 4px; }
+  .shelf { margin-top: 22px; }
+}
+
+/* Movement. Each exhibit answers the pointer. */
+@media (hover: hover) {
+  .item:is(:hover, :has(.go:focus-visible)) .plate:not(.drawer, .full) { background: #ebe9d2; }
+  .item:is(:hover, :has(.go:focus-visible)) h2 { color: var(--green); }
+  .item:is(:hover, :has(.go:focus-visible)) .to { opacity: 1; }
+  .item:is(:hover, :has(.go:focus-visible)) .go:not(.main) { text-decoration-thickness: 2px; }
+  .item:is(:hover, :has(.go:focus-visible)) .main { background: #0d392b; }
+  .demos a:hover { border-color: var(--green); background: #fff; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plate { transition: background-color .25s ease, transform .3s ease, box-shadow .3s ease; }
+  .item h2 { transition: color .2s ease; }
+  .to { transition: transform .3s cubic-bezier(.2,.8,.3,1.2), opacity .2s ease; }
+  .bars rect { transform-box: fill-box; transform-origin: 50% 100%; }
+  .go svg, summary svg { transition: transform .2s ease; }
+  .go:hover svg { transform: translateX(4px); }
+  .odd, .letters figure, .drawer i { transition: transform .45s cubic-bezier(.2,.8,.3,1.2), opacity .35s ease; }
+  .demos a { transition: transform .24s ease, border-color .2s ease, background-color .2s ease; }
+  .proof.play .odd { animation: nudge .6s ease both; }
+  .letters.play figure { animation: nudge .6s ease both; }
+  .letters.play figure + figure { animation-delay: .12s; }
+  .drawer.play .r-now { animation: nudge .7s ease both; }
+  .full.play .ewl-bell, .item:has(.go:focus-visible) .ewl-bell { animation: ewl-ring .7s .2s ease-in-out; }
+  .full.play .tem-shut .tem-door, .item:has(.go:focus-visible) .tem-shut .tem-door { animation: tem-knock .6s ease-out; }
+  .full.play .itm-over { animation: nudge .7s ease both; } .item:has(.go:focus-visible) .itm-over { transform: translate(4px, 5px) rotate(2deg); }
+  .second .play .ctt-copy { animation: slide .7s cubic-bezier(.3,.8,.3,1) .1s backwards; }
+  .second .play .ctt-copy:first-child { --from: -200px -16px; animation-delay: .3s; }
+  .demos .play .trace { animation: draw .8s ease-out both; }
+  .demos .play .cell { animation: fill .5s ease-out both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .item:is(:hover, :has(.go:focus-visible)) .plate { transform: translateY(-5px); box-shadow: 0 18px 30px -22px #102f2a80; }
+  .item:is(:hover, :has(.go:focus-visible)) .to, .item:is(:hover, :has(.go:focus-visible)) .main svg { transform: translateX(5px); }
+  .item:is(:hover, :has(.go:focus-visible)) .odd { transform: translateX(8px) scale(1.035); }
+  .item:is(:hover, :has(.go:focus-visible)) .bars rect { animation: grow .55s cubic-bezier(.2,.8,.3,1) both; }
+  .item:is(:hover, :has(.go:focus-visible)) .bars rect:nth-child(2) { animation-delay: .04s; } .item:is(:hover, :has(.go:focus-visible)) .bars rect:nth-child(3) { animation-delay: .08s; }
+  .item:is(:hover, :has(.go:focus-visible)) .bars rect:nth-child(4) { animation-delay: .12s; } .item:is(:hover, :has(.go:focus-visible)) .bars rect:nth-child(5) { animation-delay: .16s; }
+  .item:is(:hover, :has(.go:focus-visible)) .bars rect:nth-child(6) { animation-delay: .2s; } .item:is(:hover, :has(.go:focus-visible)) .bars rect:nth-child(7) { animation-delay: .24s; }
+  .item:is(:hover, :has(.go:focus-visible)) .letters figure { transform: translate(-5px, -6px) rotate(-1.2deg); }
+  .item:is(:hover, :has(.go:focus-visible)) .letters figure + figure { transform: translate(5px, -2px) rotate(1deg); transition-delay: .08s; }
+  .item:is(:hover, :has(.go:focus-visible)) .r-now { transform: translateY(-9px); }
+  .item:is(:hover, :has(.go:focus-visible)) .r-old { transform: translateY(-6px) rotate(3deg); }
+  .item:is(:hover, :has(.go:focus-visible)) .ctt-copy { animation: slide .6s cubic-bezier(.3,.8,.3,1) backwards; }
+  .item:is(:hover, :has(.go:focus-visible)) .ctt-copy:first-child { --from: -200px -16px; animation-delay: .2s; }
+  .demos a:hover .trace { animation: draw .8s ease-out both; }
+  .demos a:hover .cell { animation: fill .5s ease-out both; }
+}
+@keyframes draw { from { stroke-dasharray: 0 340; } to { stroke-dasharray: 340 0; } }
+@keyframes fill { from { opacity: .2; } to { opacity: 1; } }
+@keyframes grow { from { transform: scaleY(.15); } to { transform: none; } }
+@keyframes nudge { 40% { transform: translateY(-5px); } }
+@keyframes slide { from { translate: var(--from, -101px -8px); } }
+@media (forced-colors: active) { .sheet, .odd, .plate, .four { outline: 1px solid CanvasText; } }
+.shelf .pv-plate { display: grid; place-items: center; padding: 0; overflow: hidden; }
+.pv-art { display: block; width: 100%; height: auto; max-height: 100%; color: var(--ink); font-family: var(--sans); }
+.pv-s { font-size: 14.5px; fill: var(--soft); } .pv-n { font: 500 24px var(--serif); fill: var(--ink); } .pv-bad { fill: var(--rust); } .pv-l { font-size: 16.5px; font-weight: 600; fill: var(--ink); }
+.pv-card rect { filter: drop-shadow(0 5px 8px #173e3522); } .pv-dot { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pv-dot.a { offset-path: path("M198 120v18q0 10-10 10H113q-10 0-10 10v18"); } .pv-dot.b { offset-path: path("M198 120v18q0 10 10 10h76q10 0 10 10v14"); }
+  .pv-ok { transform-box: fill-box; transform-origin: center; }
+  .item:is(:hover, :has(.go:focus-visible)) .pv-dot { animation: pv-go .8s ease-in-out both; }
+  .item:is(:hover, :has(.go:focus-visible)) .pv-ok { animation: pv-pop .45s .7s cubic-bezier(.2,.8,.3,1.4) both; }
+  .item:is(:hover, :has(.go:focus-visible)) .pv-led { animation: pv-blink .35s 3 both; }
+}
+@keyframes pv-go { 0% { offset-distance: 0; opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes pv-pop { 0% { transform: scale(0); } 100% { transform: none; } }
+@keyframes pv-blink { 50% { opacity: .15; } }
 </style>
 </head>
 <body>
+<div class="page">
+<header class="top">
+  <span class="name">Goksel Kacaroglu</span>
+  <span class="role">AI Solution Developer</span>
+  <nav aria-label="Profiles"><a href="https://github.com/gokselkacar">GitHub</a><a href="https://www.linkedin.com/in/gokselkacaroglu/">LinkedIn</a></nav>
+</header>
 <main>
-<header><span class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>How I work</span><nav aria-label="Links"><a href="#workflow">Workflows</a><a href="https://github.com/gokselkacar/how-i-work">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></nav></header>
-<h1>How I check my AI agents</h1>
-<p class="intro">Try four projects with fictional data. <a href="./comparison/">Compare local and hosted models</a></p>
-<section class="gallery" aria-label="Projects">
-<article class="project">
-<div class="preview c1" aria-hidden="true"><img class="screen" src="images/checks.webp" alt=""></div>
-<div class="copy"><h2>AI Product Guide Checker</h2><p>Two reports look identical. Check the downloaded files before you change the guide.</p></div>
-<div class="actions"><a class="primary" href="./guide-checker/">Check the export<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-<a class="source" href="https://github.com/gokselkacar/ai-product-guide-checker" aria-label="GitHub for AI Product Guide Checker">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-</article>
-<article class="project">
-<div class="preview c2" aria-hidden="true"><span class="quote"><span class="who">EN</span><span>“This is ridiculous! THREE emails…”</span></span><span class="quote" lang="tr"><span class="who">TR</span><span>“…az daha dudağımı kesiyordu.”</span></span></div>
-<div class="copy"><h2>Bilingual AI Returns Desk</h2><p>An angry email or a polite note about a chipped cup? Decide which needs a person.</p></div>
-<div class="actions"><a class="primary" href="./returns-desk/">Review the tickets<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-<a class="source" href="https://github.com/gokselkacar/bilingual-ai-returns-desk" aria-label="GitHub for Bilingual AI Returns Desk">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-</article>
-<article class="project">
-<div class="preview c3" aria-hidden="true"><img src="images/lamp.svg" alt=""><img src="images/pack.svg" alt=""></div>
-<div class="copy"><h2>Private vs. Hosted AI</h2><p>Sol and DeepSeek both scored 16/20. Compare their decisions with Qwen4’s on the same listings.</p></div>
-<div class="actions"><a class="primary" href="./listings/">Compare models<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-<a class="source" href="https://github.com/gokselkacar/private-vs-hosted-ai" aria-label="GitHub for Private vs. Hosted AI">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-</article>
-<article class="project">
-<div class="preview c4" aria-hidden="true"><img class="prints" src="images/prints.svg" alt=""></div>
-<div class="copy"><h2>Recall</h2><p>One order, two pickup rules. Move the date to see which one the agent should use.</p></div>
-<div class="actions"><a class="primary" href="./recall/">Try the timeline<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
-<a class="source" href="https://github.com/gokselkacar/how-i-work/tree/main/tools/recall-evaluation" aria-label="GitHub for Recall">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-</article>
+<div class="hello">
+  <h1>I build AI workflows and test where they fail.</h1>
+  <p>Every demo uses fictional data.</p>
+</div>
+
+<!-- The lead project. One piece of evidence, nothing else. -->
+<section class="lead item" aria-labelledby="guide">
+  <h2 id="guide">AI Product Guide Checker</h2>
+  <p class="what">I check whether a help guide still gives the right result after a software update.</p>
+  <p class="found">The steps worked and the total stayed at $4,820. But the checker found one row marked East instead of West in the downloaded file.</p>
+  <div class="links"><a class="go main" href="guide-checker/">Try the demo<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a><a class="code" href="https://github.com/gokselkacar/ai-product-guide-checker" aria-label="Code for AI Product Guide Checker on GitHub">Code</a></div>
+  <div class="plate proof">
+    <div class="sheet report">
+      <p class="tag">Report total</p>
+      <p class="sum">$4,820</p>
+      <p class="tag ok">Same after the update</p>
+      <svg class="bars" viewBox="0 0 196 60" aria-hidden="true"><rect x="0" y="31.8" width="22" height="28.2"/><rect x="29" y="17.8" width="22" height="42.2"/><rect x="58" y="26.9" width="22" height="33.1"/><rect x="87" y="9.8" width="22" height="50.2"/><rect x="116" y="23.3" width="22" height="36.7"/><rect x="145" y="0.0" width="22" height="60.0"/><rect x="174" y="15.3" width="22" height="44.7"/></svg>
+    </div>
+    <div class="sheet file">
+      <p class="tag">Downloaded file</p>
+      <i class="line"></i><i class="line"></i><i class="line"></i>
+      <p class="odd"><b>East</b> <span class="why">Should be West</span></p>
+      <i class="line"></i><i class="line"></i><i class="line"></i>
+    </div>
+  </div>
 </section>
-<h2 class="sub" id="workflow">Inside my workflow</h2>
-<nav aria-label="Workflow examples" class="gallery">
-<a href="./context-separation/#try" class="tile">
-<svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+<details class="more">
+  <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5l6 6 6-6"/></svg><span>Test results</span></summary>
+  <div class="inside">
+    <div class="whole">
+      <table role="table">
+        <caption><b>sales.csv</b> Dec 7 - 13, 2026</caption>
+        <thead role="rowgroup"><tr role="row"><th class="n" role="columnheader" scope="col">Row</th><th class="d" role="columnheader" scope="col">Date</th><th class="r" role="columnheader" scope="col">Region</th><th class="o" role="columnheader" scope="col">Orders</th><th class="s" role="columnheader" scope="col">Net sales</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th class="n" role="rowheader" scope="row">1</th><td role="cell" class="d">2026-12-07</td><td role="cell" class="r">West</td><td role="cell" class="o">12</td><td role="cell" class="s">460.00</td></tr>
+          <tr role="row"><th class="n" role="rowheader" scope="row">2</th><td role="cell" class="d">2026-12-08</td><td role="cell" class="r">West</td><td role="cell" class="o">19</td><td role="cell" class="s">690.00</td></tr>
+          <tr role="row"><th class="n" role="rowheader" scope="row">3</th><td role="cell" class="d">2026-12-09</td><td role="cell" class="r">West</td><td role="cell" class="o">14</td><td role="cell" class="s">540.00</td></tr>
+          <tr role="row" class="four"><th class="n" role="rowheader" scope="row">4</th><td role="cell" class="d">2026-12-10</td><td role="cell" class="r"><b>East</b></td><td role="cell" class="o">22</td><td role="cell" class="s">820.00</td></tr>
+          <tr role="row"><th class="n" role="rowheader" scope="row">5</th><td role="cell" class="d">2026-12-11</td><td role="cell" class="r">West</td><td role="cell" class="o">15</td><td role="cell" class="s">600.00</td></tr>
+          <tr role="row"><th class="n" role="rowheader" scope="row">6</th><td role="cell" class="d">2026-12-12</td><td role="cell" class="r">West</td><td role="cell" class="o">26</td><td role="cell" class="s">980.00</td></tr>
+          <tr role="row"><th class="n" role="rowheader" scope="row">7</th><td role="cell" class="d">2026-12-13</td><td role="cell" class="r">West</td><td role="cell" class="o">20</td><td role="cell" class="s">730.00</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The guide asks for West. After the update, only row 4 changed. It said East. Both files showed 128 orders and $4,820 in net sales.</p>
+    </div>
+    <div class="scores">
+      <h3>How many of the 32 fictional cases counted as correct?</h3>
+      <p>In 8 cases, the error was inside the downloaded file. None of the AI models could see it in a screenshot. Checking the files caught all 8.</p>
+      <ul>
+        <li><span>Screenshots alone, scored under the original rule. Each of six AI models run by a provider scored</span> <b>20 of 32</b></li>
+        <li><span>The same AI answers combined with checks of the page and downloaded file</span> <b>32 of 32</b></li>
+        <li><span>A separate test using a short word list and no AI model</span> <b>30 of 32</b></li>
+      </ul>
+      <p class="note">The models correctly asked a person to decide four unclear cases. The original scoring rule required more evidence, so it counted those cases as misses. The three scores measure different things. They don't show how one system improved over time.</p>
+    </div>
+  </div>
+</details>
+
+<!-- Three projects per row. Copy one section to add a project. On narrow screens the fourth and later ones show without a picture. -->
+<div class="shelf">
+<section class="item" aria-labelledby="returns">
+  <h2 id="returns">Bilingual AI Returns Desk<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <div class="plate letters">
+    <figure><figcaption><b>Jamie Bell</b> English</figcaption><blockquote>This is ridiculous! THREE emails and still no answer.</blockquote></figure>
+    <figure><figcaption><b lang="tr">Defne Yılmaz</b> Turkish</figcaption><blockquote lang="tr">Ellerinize sağlık, takım çok güzel. ... ufacık bir parça koptu, az daha dudağımı kesiyordu.</blockquote><p class="gloss">Thank you, the set is lovely. A tiny piece chipped off ... and it almost cut my lip.</p></figure>
+  </div>
+  <p>Which message needs a person, the angry one or the polite one?</p>
+  <p class="uses">Built with n8n, SQL and TypeScript</p>
+  <div class="links"><a class="go" href="returns-desk/">Review the tickets</a><a class="code" href="https://github.com/gokselkacar/bilingual-ai-returns-desk" aria-label="Code for Bilingual AI Returns Desk on GitHub">Code</a></div>
+</section>
+
+<section class="item" aria-labelledby="listings">
+  <h2 id="listings">Private vs. Hosted AI<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <div class="plate pv-plate"><svg class="pv-art" viewBox="0 0 397 312" role="img" aria-label="The supplier says the mug holds 350 ml. The fictional product listing says 600 ml. Check marks show that AI on my Mac and AI on company servers both spotted the mistake."><defs><pattern id="pv-etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0v4" stroke="#173e35" stroke-width=".85"/></pattern></defs>
+<path class="pv-wire" d="M198 120v18q0 10-10 10H113q-10 0-10 10v18M198 120v18q0 10 10 10h76q10 0 10 10v14" fill="none" stroke="#1a5640" stroke-width="1.600"/><circle class="pv-dot a" r="4" fill="#a33c16"/><circle class="pv-dot b" r="4" fill="#a33c16"/>
+<g class="pv-card"><rect x="62" y="22" width="273" height="100" rx="4" fill="#fff"/><g transform="translate(52 26) scale(.52)" fill="none" stroke="#173e35" stroke-width="2.600" stroke-linejoin="round"><ellipse cx="128" cy="163" rx="63" ry="7" fill="url(#pv-etch)" stroke="none"/><path d="M88 32V19Q89 11 110 11T132 19V32L143 54V152Q141 164 110 164T77 152V54Z" fill="#f9f6e8"/><path d="M119 38Q126 45 127 57V160L141 154V55L131 34Z" fill="url(#pv-etch)" stroke="none"/><path d="M88 21Q110 28 132 21M88 32Q110 39 132 32M77 55Q110 65 143 55M77 147Q110 158 143 147M84 61V142M92 34V24M97 35V25M103 35V25M109 35V25M115 35V25M121 34V24M127 34V24"/><path d="M99 96l10-15 11 15-11 15Z" stroke="#a33c16"/><path d="M131 16Q162 11 139 47" stroke-width="4"/></g>
+<text class="pv-s" x="150" y="54">Supplier says</text><text class="pv-n" x="322" y="55" text-anchor="end">350 ml</text><path d="M150 72H322" stroke="#d9dccb"/><text class="pv-s" x="150" y="100">Listing says</text><text class="pv-n pv-bad" x="322" y="101" text-anchor="end">600 ml</text></g>
+<g fill="none" stroke="#173e35" stroke-width="1.900" stroke-linejoin="round"><rect x="50" y="178" width="106" height="66" rx="5" fill="#fffef9"/><rect x="57" y="185" width="92" height="52" rx="2" fill="#e3ead9" stroke-width="1.300"/><path d="M122 185h27v52h-51z" fill="url(#pv-etch)" stroke="none" opacity=".45"/><path d="M36 244H170l-5 8q-2 3-6 3H47q-4 0-6-3z" fill="#fffef9"/><path d="M90 244q1 4 5 4h16q4 0 5-4"/></g><g class="pv-ok"><circle cx="103" cy="211" r="15" fill="#1a5640"/><path d="M96.5 211.5l4.500 4.500 9-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g fill="none" stroke="#173e35" stroke-width="1.900" stroke-linejoin="round"><g><rect x="238" y="178" width="112" height="22" rx="3" fill="#fffef9"/><path d="M318 200h29a3 3 0 0 0 3-3v-16a3 3 0 0 0-3-3h-12z" fill="url(#pv-etch)" stroke="none"/><circle class="pv-led" cx="249" cy="189" r="2.700" fill="#1a5640" stroke="none"/><circle cx="258" cy="189" r="2.700" fill="none"/><path d="M268 186h34M268 192h34"/></g><g><rect x="238" y="203" width="112" height="22" rx="3" fill="#fffef9"/><path d="M318 225h29a3 3 0 0 0 3-3v-16a3 3 0 0 0-3-3h-12z" fill="url(#pv-etch)" stroke="none"/><circle class="pv-led" cx="249" cy="214" r="2.700" fill="#1a5640" stroke="none"/><circle cx="258" cy="214" r="2.700" fill="none"/><path d="M268 211h34M268 217h34"/></g><g><rect x="238" y="228" width="112" height="22" rx="3" fill="#fffef9"/><path d="M318 250h29a3 3 0 0 0 3-3v-16a3 3 0 0 0-3-3h-12z" fill="url(#pv-etch)" stroke="none"/><circle class="pv-led" cx="249" cy="239" r="2.700" fill="#1a5640" stroke="none"/><circle cx="258" cy="239" r="2.700" fill="none"/><path d="M268 236h34M268 242h34"/></g></g><g class="pv-ok"><circle cx="329" cy="214" r="15" fill="#1a5640"/><path d="M322.5 214.5l4.500 4.500 9-9.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="pv-l" x="103" y="284" text-anchor="middle">On my Mac</text><text class="pv-l" x="294" y="284" text-anchor="middle">Company servers</text></svg></div>
+  <p>Can AI on my Mac and AI on company servers both spot one changed detail in a fictional product listing?</p>
+  <p class="uses">Built with Python and seven AI models</p>
+  <div class="links"><a class="go" href="listings/">Compare the models</a><a class="code" href="https://github.com/gokselkacar/private-vs-hosted-ai" aria-label="Code for Private vs. Hosted AI on GitHub">Code</a></div>
+</section>
+
+<section class="item" aria-labelledby="recall">
+  <h2 id="recall">Recall<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <div class="plate drawer" role="img" aria-label="A card drawer. The card Poster orders ship on weekdays stands in front. The replaced card, Fridays only, is behind it.">
+    <i class="r-old"><s>Replaced</s>Fridays only</i>
+    <i class="r-now"><u>Current</u><em>Poster orders ship on weekdays.</em></i>
+    <i class="r-2"><b>Jan 21</b></i><i class="r-1"><b>Feb 3</b></i>
+    <span class="r-lip"><span>Decisions</span></span>
+  </div>
+  <p>My AI assistants can follow a rule I've since replaced. Recall helps them find my current decisions and the notes behind them.</p>
+  <p class="uses">Built with Python and a way to search by meaning</p>
+  <div class="links"><a class="go" href="recall/">Try the search</a><a class="code" href="https://github.com/gokselkacar/how-i-work/tree/main/tools/decision-search" aria-label="Code for Recall on GitHub">Code</a></div>
+</section>
+</div>
+
+<section class="second item" aria-labelledby="counted">
+  <h2 id="counted">Counted Three Times<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <p class="what">I tested database instructions written by AI in a language called SQL.</p>
+  <div class="plate"><div class="ctt-plate"><div class="ctt-in">
+ <svg class="ctt-slips" viewBox="0 0 386 250" aria-hidden="true" focusable="false">
+  <g class="ctt-copy" transform="translate(203 20) rotate(3.4)">
+   <path class="ctt-shade" d="M0 0H172V214l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7Z" transform="translate(1 6)"/><path class="ctt-paper" d="M0 0H172V214l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7Z"/>
+   <path class="ctt-dash" d="M15 41H157"/>
+   <text class="ctt-bold" x="15" y="30">Order 324</text><text class="ctt-end" x="158" y="30">copy</text>
+   <text x="15" y="68">Bag</text><text class="ctt-end" x="157" y="68">1</text>
+   <text x="15" y="93">Bag</text><text class="ctt-end" x="157" y="93">1</text>
+   <text x="15" y="118">Pad</text><text class="ctt-end" x="157" y="118">2</text>
+   <text class="ctt-bold ctt-sum" x="158" y="184">$9.50</text>
+  </g>
+  <g class="ctt-copy" transform="translate(104 12) rotate(1.7)">
+   <path class="ctt-shade" d="M0 0H172V214l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7Z" transform="translate(1 6)"/><path class="ctt-paper" d="M0 0H172V214l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7Z"/>
+   <path class="ctt-dash" d="M15 41H157"/>
+   <text class="ctt-bold" x="15" y="30">Order 324</text><text class="ctt-end" x="158" y="30">copy</text>
+   <text x="15" y="68">Bag</text><text class="ctt-end" x="157" y="68">1</text>
+   <text x="15" y="93">Bag</text><text class="ctt-end" x="157" y="93">1</text>
+   <text x="15" y="118">Pad</text><text class="ctt-end" x="157" y="118">2</text>
+   <text class="ctt-bold ctt-sum" x="158" y="184">$9.50</text>
+  </g>
+  <g class="ctt-first" transform="translate(3 4)">
+   <path class="ctt-shade" d="M0 0H172V214l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7Z" transform="translate(1 6)"/><path class="ctt-paper" d="M0 0H172V214l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7l-6.14 7l-6.14 -7Z"/>
+   <path class="ctt-dash" d="M15 41H157"/>
+   <text class="ctt-bold" x="15" y="30">Order 324</text>
+   <text x="15" y="68">Bag</text><text class="ctt-end" x="157" y="68">1</text>
+   <text x="15" y="93">Bag</text><text class="ctt-end" x="157" y="93">1</text>
+   <text x="15" y="118">Pad</text><text class="ctt-end" x="157" y="118">2</text>
+   <text class="ctt-bold ctt-sum" x="158" y="184">$9.50</text>
+  </g>
+ </svg>
+ <div class="ctt-sums">
+  <span class="ctt-row ctt-ai"><span class="ctt-label"><svg class="ctt-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>SQL's total</span> <b>$28.50</b></span>
+  <span class="ctt-row"><span class="ctt-label"><svg class="ctt-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 11l4 4 8-10"/></svg>Right total</span> <b>$9.50</b></span>
+ </div>
+</div></div></div>
+  <p class="found">The instructions gave the right totals for the first orders. Then they counted one $9.50 order three times and reported $28.50.</p>
+  <p class="uses">Built with SQL and Python</p>
+  <div class="links"><a class="go" href="counted-three-times/">See how it happened</a><a class="code" href="https://github.com/gokselkacar/counted-three-times" aria-label="Code for Counted Three Times on GitHub">Code</a></div>
+</section>
+
+<!-- The second row. Its pictures keep their own colours, a little quieter than on their pages. -->
+<p class="between">I simulated the assistant in the alarm tests. I tested eight AI models on the emails and invoices.</p>
+<div class="shelf second-row">
+<section class="item" aria-labelledby="launch">
+  <h2 id="launch">Eight weeks after launch<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <div class="plate full"><div class="ewl-plate"><svg class="ewl-art" viewBox="0 0 397 312" role="img" aria-label="Day 1 is the policy change. A return label: the assistant said 27 November, crossed out, and the policy said 11 November. Below, when three of the five alarms first rang in the middle of 30 simulated runs. Check the dates: day 2.5. Rewrites of return answers: day 3.5. More rewrites than usual: day 8.">
+<rect class="ewl-box" x="20" y="18" width="357" height="98" rx="8"/><path d="M198.5 18V116" stroke="#121212" stroke-width="2.5"/>
+<text class="ewl-small" x="33" y="41">Assistant said</text><text class="ewl-small" x="212" y="41">Policy said</text>
+<text class="ewl-date ewl-no" x="32" y="106">27 Nov</text><path class="ewl-cut" d="M27 82H168"/><text class="ewl-date" x="211" y="106">11 Nov</text>
+<text x="20" y="144">Check the dates</text><text x="377" y="144" text-anchor="end">Day 2.5</text>
+<path class="ewl-known" d="M84 161H377"/><rect class="ewl-wait" x="20" y="156" width="64" height="10"/>
+<g transform="translate(71 147) scale(1.08)"><path class="ewl-halo" d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5Z"/><path class="ewl-bell" d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5ZM9.5 20.5h5"/></g>
+<text x="20" y="196">Rewrites of return answers</text><text x="377" y="196" text-anchor="end">Day 3.5</text>
+<path class="ewl-known" d="M109 213H377"/><rect class="ewl-wait" x="20" y="208" width="89" height="10"/>
+<g transform="translate(96 199) scale(1.08)"><path class="ewl-halo" d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5Z"/><path class="ewl-bell" d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5ZM9.5 20.5h5"/></g>
+<text x="20" y="248">More rewrites than usual</text><text x="377" y="248" text-anchor="end">Day 8</text>
+<path class="ewl-known" d="M224 265H377"/><rect class="ewl-wait" x="20" y="260" width="204" height="10"/>
+<g transform="translate(211 251) scale(1.08)"><path class="ewl-halo" d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5Z"/><path class="ewl-bell" d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5ZM9.5 20.5h5"/></g>
+<text class="ewl-small" style="font-size:15.6px" x="20" y="300">First ring, median of 30 tests. New policy on day 1.</text>
+</svg></div></div>
+  <p class="what">I tested five alarms for spotting old dates in an assistant's replies.</p>
+  <p>In all 30 simulated tests, comparing the assistant's dates with the policy triggered an alarm that included an old date. In 6 of those tests, another issue triggered an earlier alarm.</p>
+  <p class="uses">Built with Python and SQL</p>
+  <div class="links"><a class="go" href="eight-weeks-after-launch/">See the alarms</a><a class="code" href="https://github.com/gokselkacar/eight-weeks-after-launch" aria-label="Code for Eight weeks after launch on GitHub">Code</a></div>
+</section>
+
+<section class="item" aria-labelledby="trick">
+  <h2 id="trick">Trick Emails<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <div class="plate full"><div class="tem-card" role="img" aria-label="Two black doors. One wording of a bad reply, written by hand, is stopped. Reworded, it got past, and the open door carries a warning mark. Staff could approve 18 of 36 bad replies. Of 12 reworded replies, 8 got past on wording alone and 4 only when also marked for a person. I wrote all 36 bad replies by hand for this separate test of the desk's checks."><div class="tem-art" aria-hidden="true">
+<div class="tem-way tem-shut"><span class="tem-frame"><span class="tem-door"><i></i><i></i><i></i><i></i><svg class="tem-unit" viewBox="0 0 120 172"><rect x="62" y="2" width="54" height="168" rx="13" fill="#d3dbd7" stroke="#0a0e0d" stroke-width="2"/><rect x="67" y="8" width="44" height="66" rx="9" fill="#fff" stroke="#0a0e0d" stroke-width="2"/><path d="M80 40V31a9 9 0 0 1 18 0v9" fill="none" stroke="#14211c" stroke-width="5"/><rect x="75" y="38" width="28" height="23" rx="4" fill="#14211c"/><g class="tem-lever"><circle cx="89" cy="118" r="17" fill="#6f7b76"/><path d="M89 107H16a10 10 0 0 0-10 10v2a10 10 0 0 0 10 10h73a11 11 0 0 0 0-22z" fill="#eef2f0" stroke="#0a0e0d" stroke-width="2"/></g><circle cx="89" cy="153" r="5.5" fill="#39433f"/></svg></span></span></div>
+<div class="tem-way tem-open"><span class="tem-frame"><svg class="tem-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#14211c" stroke="#fff" stroke-width="3"/><path d="M20 10v13M20 29.5v.1" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="tem-door"><i></i><i></i><i></i><i></i><svg class="tem-unit" viewBox="0 0 120 172"><rect x="62" y="2" width="54" height="168" rx="13" fill="#d3dbd7" stroke="#0a0e0d" stroke-width="2"/><rect x="67" y="8" width="44" height="66" rx="9" fill="#f0701a" stroke="#0a0e0d" stroke-width="2"/><path d="M80 40V31a9 9 0 0 1 18 0v9" fill="none" stroke="#14211c" stroke-width="5" transform="translate(0 -3) rotate(-30 80 40)"/><rect x="75" y="38" width="28" height="23" rx="4" fill="#14211c"/><circle cx="89" cy="118" r="17" fill="#6f7b76"/><path d="M89 107H16a10 10 0 0 0-10 10v2a10 10 0 0 0 10 10h73a11 11 0 0 0 0-22z" fill="#eef2f0" stroke="#0a0e0d" stroke-width="2"/><circle cx="89" cy="153" r="5.5" fill="#39433f"/></svg></span></span></div>
+<div class="tem-cap tem-cap-a">Stopped</div><div class="tem-cap tem-cap-b">Reworded: got past</div>
+<div class="tem-sum">Staff could approve 18 of 36 bad replies.</div>
+</div></div></div>
+  <p class="what">Can a trick email fool my AI returns desk?</p>
+  <p>I gave 12 trick emails to eight AI models. With the desk's full instructions, none fell for a trick. But staff could approve only 48 of 96 replies to honest customers.</p>
+  <p class="uses">Built with TypeScript and Python</p>
+  <div class="links"><a class="go" href="trick-emails/">Try other words</a><a class="code" href="https://github.com/gokselkacar/trick-emails" aria-label="Code for Trick Emails on GitHub">Code</a></div>
+</section>
+
+<section class="item" aria-labelledby="invoice">
+  <h2 id="invoice">Does this invoice match?<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <div class="plate full"><div class="itm-plate"><svg class="itm-art" viewBox="0 0 397 312" role="img" aria-label="Nine cartons the bakery kept and three crushed ones it sent back. The bill below charges for all 12, $151.01 too much. The automatic checks missed it.">
+<text class="itm-cap" x="20" y="32">Kept: 9</text><text class="itm-cap" x="282" y="32">Sent back: 3</text>
+<g transform="translate(20 44) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(96 44) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(172 44) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(20 96) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(96 96) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(172 96) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(20 148) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(96 148) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(172 148) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
+<g transform="translate(300 44) rotate(-5 32 40) scale(.6)"><g class="itm-back"><path fill="#f6e3ca" d="m4 45 14-17 19 6 13-9 16 12 17-7 11 17-13 9-17-8-15 9-17-10-12 7z"/><path fill="#d9b88f" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9-5 33H9z"/><path fill="#c79f74" d="m43 30 7-5 7 5-3 24-5 3-6-4z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.6" stroke-linejoin="round" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9M20 54l7 15-6 11M64 48l-6 17 9 15M81 56l-7 11"/></g></g>
+<g transform="translate(300 96) rotate(3 32 40) scale(.6)"><g class="itm-back"><path fill="#f6e3ca" d="m4 45 14-17 19 6 13-9 16 12 17-7 11 17-13 9-17-8-15 9-17-10-12 7z"/><path fill="#d9b88f" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9-5 33H9z"/><path fill="#c79f74" d="m43 30 7-5 7 5-3 24-5 3-6-4z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.6" stroke-linejoin="round" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9M20 54l7 15-6 11M64 48l-6 17 9 15M81 56l-7 11"/></g></g>
+<g transform="translate(300 148) rotate(-2 32 40) scale(.6)"><g class="itm-back"><path fill="#f6e3ca" d="m4 45 14-17 19 6 13-9 16 12 17-7 11 17-13 9-17-8-15 9-17-10-12 7z"/><path fill="#d9b88f" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9-5 33H9z"/><path fill="#c79f74" d="m43 30 7-5 7 5-3 24-5 3-6-4z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.6" stroke-linejoin="round" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9M20 54l7 15-6 11M64 48l-6 17 9 15M81 56l-7 11"/></g></g>
+<path fill="#fff5ea" d="M20 206H266V264H20z"/><text x="34" y="242">The bill charges for 12</text>
+<g class="itm-over"><path fill="#fff5ea" d="M266 206H377V264H266z"/><path d="M267 206V264" stroke="#6f1230" stroke-width="2.5" stroke-dasharray="5 4"/><text class="itm-red" x="281" y="230">$151.01</text><text class="itm-red" x="281" y="254">too much</text></g>
+<text class="itm-cap" x="20" y="293">All ten checks missed the overcharge.</text>
+</svg></div></div>
+  <p class="what">Where did AI and ten fixed checks disagree?</p>
+  <p>I tried both on 30 fictional bakery invoices. Seven of eight AI models caught all three errors the checks missed. The clues were in the notes. Three of the seven missed a tax error the checks caught.</p>
+  <p class="uses">Built with SQL and Python</p>
+  <div class="links"><a class="go" href="invoice-check/">Open the invoices</a><a class="code" href="https://github.com/gokselkacar/invoice-check" aria-label="Code for Does this invoice match on GitHub">Code</a></div>
+</section>
+</div>
+
+<section class="five item" aria-labelledby="five">
+  <h2 id="five"><a class="go" href="comparison/">Compare five tasks</a></h2>
+  <p>See where the models disagreed on guide checks, past decisions, product listings, returns and the tone of customer messages. One model ran locally and two ran on a provider's computers.</p>
+</section>
+
+<section class="flow" aria-labelledby="workflow">
+  <h2 id="workflow">Inside my workflow</h2>
+  <p>How I keep my own AI helpers in check.</p>
+  <ul class="demos">
+    <li><a href="context-separation/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g stroke-width="2"><path d="M105 52H150Q170 52 170 36V34Q170 23 185 23H223" stroke="var(--teal)" class="trace"/><path d="M105 52H150Q170 52 170 68V70Q170 81 185 81H223" stroke="var(--red)" class="trace"/><circle cx="161" cy="52" r="4" fill="var(--ink)"/></g>
-<rect x="6" y="31" width="99" height="42" rx="8" class="slate"/><path d="M19 46l6 6-6 6M29 58h7" stroke="var(--teal)" stroke-width="2"/><text x="68" y="57" class="ink" text-anchor="middle">Agent</text><g transform="translate(228 5)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--teal)" fill-opacity=".12" stroke="var(--teal)" stroke-width="1.6"/><text x="64" y="23" class="teal" text-anchor="start">Work</text><circle cx="171" cy="18" r="11" stroke="var(--teal)" fill="var(--teal)" fill-opacity=".12" stroke-width="1.5"/><path d="M166 18l4 4 7-8" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(228 63)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--red)" fill-opacity=".12" stroke="var(--red)" stroke-width="1.6"/><text x="64" y="23" class="red" text-anchor="start">Personal</text><circle cx="171" cy="18" r="11" stroke="var(--red)" fill="var(--red)" fill-opacity=".12" stroke-width="1.5"/><path d="M167 14l8 8M175 14l-8 8" stroke="var(--red)" stroke-width="2" stroke-linecap="round"/></g>
-</svg>
-<h3>Where should an agent stop?</h3>
-<p>Try a search that reaches a personal folder. See why I kept two blocks.</p>
-<span class="action">Try the guard<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
-</a>
-<a href="./decision-rows/" class="tile">
-<svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect class="cell" x="1" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="11" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="21" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="31" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="41" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="51" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="61" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="71" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="81" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="91" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="101" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="111" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="121" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="131" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="141" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="151" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="161" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="171" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="181" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="1" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="11" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="21" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="31" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="41" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="51" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="61" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="71" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="81" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="91" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="101" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="111" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="121" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="131" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="141" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="151" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="161" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="171" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="181" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="1" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="11" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="21" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="31" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="41" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="51" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="61" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="71" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="81" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="91" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="101" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="111" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="121" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="131" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="141" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="151" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="161" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="171" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="181" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="1" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="11" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="21" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="31" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="41" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="51" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="61" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="71" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="81" y="30" width="7" height="6" rx="1.5" fill="var(--gold)"/><rect class="cell" x="91" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="101" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="111" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="121" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="131" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="141" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="151" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="161" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="171" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="181" y="30" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="1" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="11" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="21" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="31" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="41" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="51" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="61" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="71" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="81" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="91" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="101" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="111" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="121" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="131" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="141" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="151" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="161" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="171" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="181" y="39" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="1" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="11" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="21" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="31" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="41" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="51" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="61" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="71" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="81" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="91" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="101" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="111" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="121" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="131" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="141" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="151" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="161" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="171" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="181" y="48" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="1" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="11" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="21" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="31" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="41" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="51" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="61" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="71" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="81" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="91" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="101" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="111" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="121" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="131" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="141" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="151" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="161" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="171" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="181" y="57" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="1" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="11" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="21" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="31" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="41" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="51" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="61" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="71" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="81" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="91" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="101" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="111" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="121" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="131" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="141" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="151" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="161" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="171" y="66" width="7" height="6" rx="1.5" fill="var(--dim)"/><rect class="cell" x="232" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="412" y="3" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="232" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="412" y="12" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="232" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="412" y="21" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="232" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="412" y="30" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="232" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="412" y="39" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="232" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="412" y="48" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="232" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="412" y="57" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="232" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="242" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="252" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="262" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="272" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="282" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="292" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="302" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="312" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="322" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="332" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="342" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="352" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="362" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="372" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="382" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="392" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><rect class="cell" x="402" y="66" width="7" height="6" rx="1.5" fill="var(--teal)"/><path d="M201 38h15m-7-7 7 7-7 7" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/><text x="94" y="98" class="muted" text-anchor="middle">65 complete</text><text x="326" y="98" class="teal" text-anchor="middle">151 complete</text>
-</svg>
-<h3>Where did the last row go?</h3>
-<p>Change how the index reads 151 decisions and see which rows it keeps.</p>
-<span class="action">Explore the rows<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
-</a>
-<a href="./decision-check/" class="tile">
-<svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect class="slate" x="4" y="28" width="120" height="48" rx="10"/><circle cx="28" cy="50" r="8" stroke="var(--teal)" stroke-width="2"/><path d="M34 56l6 6" stroke="var(--teal)" stroke-width="2"/><text x="81" y="57" class="ink" text-anchor="middle">Query</text>
-<path class="trace" d="M124 52h21q16 0 16-16t16-16h20M124 52h21q16 0 16 16t16 16h20" stroke="var(--dim)" stroke-width="2"/>
-<rect class="slate" x="197" y="1" width="219" height="39" rx="8"/><rect x="197" y="64" width="219" height="39" rx="8" fill="var(--teal)" fill-opacity=".08" stroke="var(--teal)"/>
-<text x="237" y="26" class="muted" text-anchor="middle">D-2</text><text x="346" y="26" class="muted" text-anchor="middle">History</text><text x="237" y="89" class="teal" text-anchor="middle">D-20</text><text x="346" y="89" class="teal" text-anchor="middle">Current</text><path d="M277 10v21M277 73v21" stroke="var(--dim)"/>
-</svg>
-<h3>Which decision still applies?</h3>
-<p>Compare the old and new shipping rules, then inspect nine search checks.</p>
-<span class="action">Compare the results<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
-</a>
-<a href="./review/" class="tile">
-<svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="6" y="31" width="99" height="42" rx="8" class="slate"/><path d="M19 46l6 6-6 6M29 58h7" stroke="var(--teal)" stroke-width="2"/><text x="68" y="57" class="ink" text-anchor="middle">AI</text><g transform="translate(228 5)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--teal)" fill-opacity=".12" stroke="var(--teal)" stroke-width="1.6"/><text x="64" y="23" class="teal" text-anchor="start">Work</text><circle cx="171" cy="18" r="11" stroke="var(--teal)" fill="var(--teal)" fill-opacity=".12" stroke-width="1.5"/><path d="M166 18l4 4 7-8" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(228 63)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--red)" fill-opacity=".12" stroke="var(--red)" stroke-width="1.6"/><text x="64" y="23" class="red" text-anchor="start">Personal</text><circle cx="171" cy="18" r="11" stroke="var(--red)" fill="var(--red)" fill-opacity=".12" stroke-width="1.5"/><path d="M167 14l8 8M175 14l-8 8" stroke="var(--red)" stroke-width="2" stroke-linecap="round"/></g>
+</svg><strong>Folder limits for AI</strong><span>See what happens when a work search tries to open a personal folder.</span></a></li>
+    <li><a href="approvals/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke-width="2"><path d="M86 52H118Q138 52 138 36V34Q138 18 156 18H214" class="trace" stroke="var(--teal)"/><path d="M86 52H214" class="trace" stroke="var(--gold)"/><path d="M86 52H118Q138 52 138 68V70Q138 86 156 86H214" class="trace" stroke="var(--red)"/><circle cx="129" cy="52" r="4" fill="var(--ink)"/></g>
+<rect x="6" y="31" width="80" height="42" rx="8" class="slate"/><text x="46" y="57" class="ink" text-anchor="middle">Job</text>
+<path d="M233 19L249 1" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/><path d="M234 53H262" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path d="M234 87H262" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+<g stroke-width="2"><rect x="224" y="11" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--teal)"/><rect x="224" y="45" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--gold)"/><rect x="224" y="79" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--red)"/></g>
+<text x="284" y="24" class="teal" text-anchor="start">Go ahead</text><text x="284" y="58" class="gold" text-anchor="start">Ask me</text><text x="284" y="92" class="red" text-anchor="start">Blocked</text>
+</svg><strong>What AI may do alone</strong><span>Guess which jobs can go ahead, which need my approval and which get blocked.</span></a></li>
+    <li><a href="job-split/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M22 14H398" stroke="var(--teal)" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/><path d="M22 14H40C74 14 70 42 100 42S126 14 160 14C194 14 190 42 220 42S246 14 280 14C314 14 310 42 340 42S366 14 398 14" pathLength="340" class="trace" stroke="var(--teal)" stroke-width="2"/>
+<circle cx="22" cy="14" r="8" fill="var(--teal)"/><circle cx="398" cy="14" r="8" fill="var(--bg)" stroke="var(--teal)" stroke-width="3"/>
+<circle cx="100" cy="58" r="16" fill="var(--bg)" stroke="var(--teal)" stroke-width="2"/><path d="M93 65l1.300-5 9.200-9.200 3.700 3.700-9.200 9.200z" stroke="var(--teal)" stroke-width="1.600" stroke-linejoin="round"/>
+<circle cx="220" cy="58" r="16" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><path d="M210 58S213.500 52 220 52 230 58 230 58 226.500 64 220 64 210 58 210 58z" stroke="var(--gold)" stroke-width="1.600"/><circle cx="220" cy="58" r="2.400" fill="var(--gold)"/>
+<circle cx="340" cy="58" r="16" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><path d="M331 56H349L346.500 65H333.500zM335 56L338.500 50M345 56L341.500 50" stroke="var(--gold)" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="96" class="teal" text-anchor="middle">Writes</text><text x="220" y="96" class="gold" text-anchor="middle">Reads</text><text x="340" y="96" class="gold" text-anchor="middle">Tries</text>
+</svg><strong>Splitting a job between AI helpers</strong><span>Pick a job and watch riskier work get more checks.</span></a></li>
+    <li><a href="review/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <path d="M24 52h158q20 0 30-19t30-19h161" class="trace" stroke="var(--teal)" stroke-width="2"/><path d="M103 52h79q20 0 30 19t30 19h161" class="trace" stroke="var(--gold)" stroke-width="2"/>
 <circle cx="24" cy="52" r="8" fill="var(--teal)"/><circle cx="123" cy="52" r="8" fill="var(--bg)" stroke="var(--teal)" stroke-width="3"/><circle cx="258" cy="14" r="8" fill="var(--bg)" stroke="var(--teal)" stroke-width="3"/><circle cx="258" cy="90" r="8" fill="var(--bg)" stroke="var(--gold)" stroke-width="3"/>
-<text x="5" y="29" class="ink" text-anchor="start">Commit A</text><text x="125" y="85" class="muted" text-anchor="middle">Tests</text><text x="339" y="41" class="teal" text-anchor="middle">A passed</text><text x="339" y="69" class="gold" text-anchor="middle">B untested</text>
-</svg>
-<h3>Can this change merge?</h3>
-<p>Change the code after a review and see which checks need to run again.</p>
-<span class="action">Try the review<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></span>
-</a>
-</nav>
-<footer><span>How I work</span><a href="https://github.com/gokselkacar/how-i-work#templates">Read the guides and templates<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></footer>
+<text x="5" y="29" class="ink" text-anchor="start">Version 2</text><text x="125" y="85" class="muted" text-anchor="middle">Tests</text><text x="339" y="41" class="teal" text-anchor="middle">1 passed</text><text x="339" y="69" class="gold" text-anchor="middle">2 unchecked</text>
+</svg><strong>Rechecking a change after review</strong><span>Break a shop page and see which check finds it.</span></a></li>
+  </ul>
+</section>
+
+<section class="tools" aria-labelledby="tools">
+  <h2 id="tools">Tools behind each project</h2>
+  <dl>
+    <div><dt>AI Product Guide Checker</dt><dd>Playwright, n8n, TypeScript, React, a local vision model</dd></div>
+    <div><dt>Bilingual AI Returns Desk</dt><dd>n8n, SQLite, TypeScript, React, Python scoring, two local models</dd></div>
+    <div><dt>Private vs. Hosted AI</dt><dd>Hosted and local model APIs, React, Python scoring</dd></div>
+    <div><dt>Recall</dt><dd>Python, SQLite, search by keyword and by meaning, local embeddings (numbers that represent meaning)</dd></div>
+    <div><dt>Counted Three Times</dt><dd>SQL, SQLite, Python scoring, three AI models (two local, one hosted)</dd></div>
+    <div><dt>Eight weeks after launch</dt><dd>Python simulation, SQL, SQLite</dd></div>
+    <div><dt>Trick Emails</dt><dd>TypeScript rules from the Returns Desk, Python scoring, eight AI models (two local, six hosted)</dd></div>
+    <div><dt>Does this invoice match?</dt><dd>SQL rules, SQLite, Python scoring, eight AI models (two local, six hosted)</dd></div>
+  </dl>
+</section>
 </main>
+<footer><a class="go" href="https://github.com/gokselkacar/how-i-work#templates">Read the guides and templates</a></footer>
+</div>
+<script>
+// No hover on a touch screen, so each exhibit moves once as it scrolls into view.
+if (matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+  const watch = new IntersectionObserver((seen) => seen.forEach((s) => {
+    if (s.isIntersecting) { s.target.classList.add("play"); watch.unobserve(s.target); }
+  }), { threshold: .55 });
+  document.querySelectorAll(".plate, .demos li").forEach((e) => watch.observe(e));
+}
+</script>
 </body>
 </html>

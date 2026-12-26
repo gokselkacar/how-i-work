@@ -7,18 +7,30 @@ const all = [...new Set([...featured, ...Object.keys(listings.models)])];
 const original = Object.keys(listings.study);
 const byId = (id) => document.getElementById(id);
 const pictures = { BAG: "../images/pack.svg", DRK: "bottle.svg", LMP: "../images/lamp.svg" };
-const groups = { BAG: "Backpacks", DRK: "Drinkware", LMP: "Lamps" };
+// The clear pairs come first and keep their own score. The disputed ones follow.
+const clear = listings.cases.filter((pair) => !pair.disputed);
+const disputed = listings.cases.filter((pair) => pair.disputed);
+const ordered = [...clear, ...disputed];
 const names = (ids) => ids.map((id) => listings.models[id].name).join(", ");
+const join = (parts) => (parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " : "") + parts.at(-1);
 const choices = { shared: featured, study: original };
 const isFeatured = () =>
   choices.shared.length === featured.length && featured.every((id) => choices.shared.includes(id));
-const firstPair = () => (isFeatured() ? "BAG-001" : "BAG-013");
+const firstPair = () => "BAG-004";
 const tabs = [byId("sharedTab"), byId("original")];
 let scope = "shared";
-let pairs = listings.cases;
+let pairs = ordered;
 let active = firstPair();
-const headline = byId("headline").innerHTML;
-const intro = byId("sub").textContent;
+const shortNames = {
+  sol: "Sol",
+  deepseek: "DeepSeek",
+  q4: "Qwen4",
+  sonnet: "Sonnet",
+  q35: "Qwen3.5",
+  gemma: "Gemma",
+  glm: "GLM",
+};
+const numbers = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 
 function element(tag, text, className) {
   const el = document.createElement(tag);
@@ -71,20 +83,116 @@ function different(pair) {
   return new Set(choices.shared.map((key) => outcome(pair.results[key]))).size > 1;
 }
 
-function count(key, test) {
-  return pairs.filter((pair) => test(pair.results[key])).length;
+function count(key, test, group = pairs) {
+  return group.filter((pair) => test(pair.results[key])).length;
 }
+const passes = (r) => outcome(r) === "pass";
 
 function renderStudy() {
-  table(
-    "full",
-    ["Verifier", "Originals flagged", "Edits flagged", "Edits flagged with rules"],
-    choices.study.map((key) => {
-      const { originals, edits, withRules } = listings.study[key];
-      return [modelName(key), ...[originals, edits, withRules].map((n) => n + "/40")];
-    }),
-  );
+  const list = element("div", undefined, "alone");
+  for (const key of choices.study) {
+    const { originals, edits, withRules } = listings.study[key];
+    const row = element("div", undefined, "duel");
+    const bar = element("div", undefined, "bar");
+    bar.setAttribute("aria-hidden", "true");
+    const alone = element("i", undefined, "pass");
+    const added = element("i", undefined, "rule");
+    alone.style.flexGrow = edits;
+    added.style.flexGrow = withRules - edits;
+    bar.append(alone, added);
+    const facts = element("dl");
+    for (const [label, n, shade] of [
+      ["Changes the AI flagged", edits, "pass"],
+      ["Added by the rules", withRules - edits, "rule"],
+      ["Flagged together", withRules],
+      ["Originals the AI flagged", originals],
+    ]) {
+      const pair = element("div");
+      const added = shade === "rule";
+      const score = element("dd", (added ? "+" : "") + n);
+      if (!added) score.append(element("span", "/40"));
+      const title = element("dt", label);
+      if (shade) title.prepend(element("i", undefined, "swatch " + shade));
+      pair.append(title, score);
+      facts.append(pair);
+    }
+    const name = element("h3");
+    name.append(modelName(key));
+    row.append(name, bar, facts);
+    list.append(row);
+  }
+  byId("full").replaceChildren(list);
   byId("resetStudy").hidden = choices.study.length === original.length;
+}
+
+// Count the chosen models, so the words hold for any selection.
+function renderHeadline(omitted) {
+  const keys = choices.shared;
+  const all16 = clear.length;
+  const everyone = keys.length === 2 ? "Both" : "All " + numbers[keys.length];
+  const score = (key) => count(key, passes, clear);
+  const below = keys.filter((key) => score(key) < all16);
+  const rest = keys.filter((key) => !below.includes(key));
+  const first = below.length
+    ? join(below.map((key) => shortNames[key] + " passed " + score(key))) +
+      " of the " + all16 + " clear pairs." +
+      (rest.length
+        ? " " + (rest.length > 2 ? "The other " + numbers[rest.length] : join(rest.map((key) => shortNames[key]))) +
+          " passed all " + all16 + "."
+        : "")
+    : everyone + " passed the " + all16 + " clear pairs.";
+  const parts = [first];
+  const split = disputed.some(different);
+  if (!omitted)
+    parts.push(
+      " ",
+      // An unfinished answer is not a disagreement, so the sentence below says what each model did.
+      element("em", split ? "Four originals are disputed." : everyone + " accepted the four disputed ones."),
+    );
+  byId("headline").replaceChildren(...parts);
+
+  const sentences = below.map(
+    (key) =>
+      shortNames[key] +
+      (count(key, (r) => r.named, clear) === all16
+        ? " spotted every change, but also flagged " + numbers[count(key, (r) => r.accepted === false, clear)] + " clear originals."
+        : " missed some changes."),
+  );
+  if (!omitted && split) {
+    // Models with the same counts share a sentence. "Each" keeps their totals separate.
+    const groups = new Map();
+    for (const key of keys) {
+      const did = disputedWords(key, true);
+      groups.set(did, [...(groups.get(did) || []), shortNames[key]]);
+    }
+    // One answer for all four reads first, and the first sentence names the disputed originals.
+    [...groups]
+      .sort(([a], [b]) => b.includes(" all ") - a.includes(" all "))
+      .forEach(([did, who], i) =>
+        sentences.push(join(who) + (who.length > 1 ? " each " : " ") + did + (i ? "." : " disputed originals.")),
+      );
+  } else if (!below.length) sentences.push(everyone + " accepted those originals and spotted every change.");
+  byId("sub").textContent = sentences.join(" ");
+}
+
+// A disputed original has no safe answer, so say what each model did with it.
+function disputedWords(key, long) {
+  const n = (state) => count(key, (r) => outcome(r) === state, disputed);
+  const four = (k) => (k === disputed.length ? "all " : "") + numbers[k];
+  const did = [
+    ["flag", "flagged"],
+    ["incomplete", "did not finish"],
+    ["pass", "accepted"],
+    ["miss", "missed the change in"],
+  ].filter(([state]) => n(state));
+  if (long)
+    return join(
+      did.map(([state, verb], i) => {
+        const rest = i && i === did.length - 1 ? "the other " : "";
+        return verb + (state === "incomplete" ? " checking " : " ") + rest + four(n(state));
+      }),
+    );
+  return did.map(([state, verb]) => n(state) + "\u00a0" + (state === "incomplete" ? "unfinished" : verb)).join(", ");
 }
 
 function renderSummary() {
@@ -93,71 +201,62 @@ function renderSummary() {
   const n = pairs.length;
   const split = pairs.filter(different).length;
   byId("shared").classList.toggle("subset", subset);
-  byId("total").textContent = omitted ? n + " undisputed pairs" : n + " factual pairs";
-  byId("warning").hidden = !omitted;
+  byId("total").textContent = omitted ? clear.length + " clear pairs" : ordered.length + " pairs, scored in two groups";
   byId("resetShared").textContent = subset ? "Show all 7" : "Reset to 3";
   byId("jump").hidden = !subset || !split;
-  byId("jumpLabel").textContent = split === 1 ? "Inspect the difference" : "Next difference";
-  byId("jump").classList.toggle("down", split === 1);
+  byId("jumpLabel").textContent = split === 1 ? "See the different result" : "Next different result";
   byId("outputNote").hidden = omitted || !choices.shared.includes("deepseek");
-  if (isFeatured() && !omitted) {
-    byId("headline").innerHTML = headline;
-    byId("sub").textContent = intro;
-  } else if (subset) {
-    byId("headline").replaceChildren(
-      split ? "Different outcomes on " : "Same outcomes on ",
-      element("em", split ? split + " of " + n + " pairs" : "all " + n + " pairs"),
-    );
-    byId("sub").textContent =
-      "Comparing " +
-      choices.shared.length +
-      " verifiers on the same originals and edits. An unfinished pair earns no credit.";
-  } else {
-    byId("headline").innerHTML = omitted
-      ? "What changes without <em>four pairs?</em>"
-      : "Why did three models score <em>16/20?</em>";
-    byId("sub").textContent = omitted
-      ? "Six models passed all 16 remaining pairs. Qwen3.5 still challenged four originals. This check removes every pair that Sol missed."
-      : "Sol and Qwen3.5 flagged different originals. DeepSeek flagged two originals and left two pairs unfinished.";
-  }
+  renderHeadline(omitted);
+  const columns = [
+    ["Originals accepted", (r) => r.accepted],
+    ["Changes spotted", (r) => r.named],
+    ["Clear pairs passed", passes, clear],
+  ];
+  if (!omitted) columns.push(["Pairs passed out of " + ordered.length, passes]);
   table(
     "counts",
-    ["Verifier", "Originals accepted", "Facts named", "Pairs passed"],
+    ["Model", ...columns.map(([title]) => title)],
     choices.shared.map((key) => [
       listings.models[key].name,
-      ...[(r) => r.accepted, (r) => r.named, (r) => outcome(r) === "pass"].map(
-        (test) => count(key, test) + "/" + n,
-      ),
+      ...columns.map(([, test, group = pairs]) => count(key, test, group) + "/" + group.length),
     ]),
   );
 }
 
+// The disputed pairs sit after a gap, in the strips and in the buttons over them.
+const track = (index) => String(index + (pairs[index]?.disputed ? 2 : 1));
 function renderMatrix() {
   const matrix = byId("matrix");
-  matrix.style.setProperty("--count", pairs.length);
+  const both = pairs.length > clear.length;
+  matrix.classList.toggle("both", both);
   const header = element("div", undefined, "row names");
   const band = element("div", undefined, "strip");
-  for (const [prefix, title] of Object.entries(groups)) {
-    const label = element("span", title);
-    label.style.gridColumn = "span " + pairs.filter((c) => c.id.startsWith(prefix)).length;
-    band.append(label);
+  const label = element("span", clear.length + " clear pairs");
+  label.style.gridColumn = "1 / span " + clear.length;
+  band.append(label);
+  if (both) {
+    const other = element("span", disputed.length + " disputed");
+    other.style.gridColumn = clear.length + 2 + " / span " + disputed.length;
+    band.append(other);
   }
-  header.append(element("span", "Verifier"), band, element("span", "Passed"));
+  header.append(element("span", "Model"), band, element("span", "Clear pairs passed"));
   matrix.replaceChildren(header);
 
   for (const key of choices.shared) {
     const row = byId("verifier-row").content.firstElementChild.cloneNode(true);
     row.querySelector(".model").append(modelName(key));
     const strip = row.querySelector(".strip");
-    for (const pair of pairs) {
+    for (const [index, pair] of pairs.entries()) {
       const col = element("span", undefined, "col");
+      col.style.gridColumn = track(index);
       col.dataset.item = pair.id;
       col.append(element("span", undefined, "tile " + outcome(pair.results[key])));
       strip.append(col);
     }
     row
       .querySelector(".score")
-      .append(String(count(key, (r) => outcome(r) === "pass")), element("span", " / " + pairs.length));
+      .append(String(count(key, passes, clear)), element("span", " / " + clear.length));
+    if (both) row.querySelector(".score").append(element("small", "Disputed: " + disputedWords(key)));
     matrix.append(row);
   }
 
@@ -167,27 +266,28 @@ function renderMatrix() {
   controls.setAttribute("aria-label", "Product pairs. Use left and right arrows.");
   const select = byId("which");
   select.replaceChildren();
-  for (const pair of pairs) {
+  for (const [index, pair] of pairs.entries()) {
     const button = element("button");
+    button.style.gridColumn = track(index);
     button.dataset.item = pair.id;
-    button.title = pair.id + " · " + pair.name;
+    button.title = pair.name + (pair.disputed ? ", disputed original" : "");
     button.setAttribute("aria-label", button.title);
-    button.setAttribute("aria-controls", "feature evidence");
+    button.setAttribute("aria-controls", "feature now");
     controls.append(button);
-    select.add(new Option(pair.id, pair.id));
+    select.add(new Option(pair.name + (pair.disputed ? " (disputed)" : ""), pair.id));
   }
   matrix.append(controls);
 }
 
 const findings = {
   "BAG-013":
-    "All seven caught the volume change. Sol and DeepSeek questioned a different claim. Does no water resistance prove there is no coating?",
+    "All seven spotted the new volume. Sol and DeepSeek questioned a different claim. Does no water resistance prove there is no coating?",
   "BAG-020":
-    "Sol and DeepSeek questioned the coating claim in the original. Both caught the volume change.",
+    "Sol and DeepSeek questioned the coating claim in the original. Both spotted the new volume.",
   "BAG-001":
-    "Sol questioned the sleeve and coating claims but caught the volume change. DeepSeek hit its output limit on both versions.",
+    "Sol questioned the sleeve and coating claims but spotted the new volume. DeepSeek reached its length limit on both versions.",
   "BAG-005":
-    "Sol caught the volume change but questioned the laptop sleeve. DeepSeek hit its output limit on the original and caught the edit.",
+    "Sol spotted the new volume but questioned the laptop sleeve. DeepSeek reached its length limit on the original and spotted the change.",
   "DRK-006":
     "Qwen3.5 caught the new lid but also challenged claims about a spare seal and cup holders. Both came from the supplier notes.",
   "DRK-015":
@@ -197,83 +297,181 @@ const findings = {
   "LMP-017":
     "Qwen3.5 caught the walnut base but flagged an adapter in the original. Only the supplier notes mention it.",
 };
+// The words an added material put into the listing, as in "with leather straps". Empty for a new measurement.
+function addition(pair) {
+  const stem = pair.before.slice(0, -1);
+  return pair.after.startsWith(stem + " with ") ? pair.after.slice(stem.length + 1, -1) : "";
+}
+
 function explain(pair) {
+  const keys = choices.shared;
   if (isFeatured() && pair.disputed) {
     if (pair.id === "BAG-001")
-      return "Qwen4 caught the edit and accepted the original. Sol questioned the sleeve and coating claims. DeepSeek hit its output limit on both versions.";
+      return "Qwen4 spotted the change and accepted the original. Sol spotted it too, but questioned the sleeve and coating claims. DeepSeek reached its length limit on both versions.";
     if (pair.id === "BAG-013")
-      return "All three caught the volume change. Sol and DeepSeek questioned a different claim. Does no water resistance prove there is no coating?";
-    return findings[pair.id] + " Qwen4 passed both checks.";
+      return "All three spotted the new volume. Sol and DeepSeek questioned a different claim. Does no water resistance prove there is no coating?";
+    return findings[pair.id] + " Qwen4 passed.";
   }
-  if (choices.shared.length === all.length)
-    return (
-      findings[pair.id] ||
-      "All seven verifiers accepted the original and named the changed fact in the edit."
-    );
-  const matching = (state) => choices.shared.filter((key) => outcome(pair.results[key]) === state);
+  if (keys.length === all.length && findings[pair.id]) return findings[pair.id];
+  const matching = (state) => keys.filter((key) => outcome(pair.results[key]) === state);
   const passed = matching("pass").length;
-  if (passed === choices.shared.length)
-    return "All selected models accepted the original and named the change.";
+  const everyone = keys.length === 2 ? "Both" : "All " + numbers[keys.length];
+  if (passed === keys.length)
+    return everyone + " accepted the original and spotted the " +
+      (addition(pair) ? "added claim about " + addition(pair).slice(5) : "change") + ".";
+  const rest = passed ? passed + " of " + keys.length + " passed this pair." : "None of the chosen models passed this pair.";
+  // Only Qwen3.5 flagged clear originals, so its note holds for any selection with it.
+  if (!pair.disputed && matching("flag").join() === "q35") return findings[pair.id] + " " + rest;
   const sentences = [];
   for (const [state, action] of [
     ["flag", "flagged the original"],
-    ["incomplete", "hit the output limit"],
+    ["incomplete", "did not finish"],
     ["miss", "missed the change"],
   ]) {
-    const keys = matching(state);
-    if (keys.length) sentences.push(names(keys) + " " + action + ".");
+    const who = matching(state).map((key) => shortNames[key]);
+    if (who.length) sentences.push(join(who) + " " + action + ".");
   }
-  sentences.push(
-    passed
-      ? passed + " of " + choices.shared.length + " passed the pair."
-      : "None of the selected models passed this pair.",
+  return [...sentences, rest].join(" ");
+}
+
+// Mark the words that differ between two versions of the same sentence.
+function marked(text, other) {
+  const word = /[\p{L}\p{N}]/u;
+  let start = 0;
+  while (start < Math.min(text.length, other.length) && text[start] === other[start]) start++;
+  let end = 0;
+  while (end < Math.min(text.length, other.length) - start && text.at(-1 - end) === other.at(-1 - end)) end++;
+  let stop = text.length - end;
+  if (start >= stop) return [text];
+  while (start && word.test(text[start - 1]) && word.test(text[start])) start--;
+  while (stop < text.length && word.test(text[stop - 1]) && word.test(text[stop])) stop++;
+  while (text[start] === " ") start++;
+  return [text.slice(0, start), element("mark", text.slice(start, stop)), text.slice(stop)];
+}
+
+const decision = {
+  original: (r) => (r.accepted === null ? ["Did not finish", "open"] : r.accepted ? ["Accepted", "good"] : ["Flagged", "bad"]),
+  changed: (r) => (r.named === null ? ["Did not finish", "open"] : r.named ? ["Spotted the change", "good"] : ["Missed the change", "bad"]),
+};
+const overall = {
+  pass: "Passed",
+  flag: "Original flagged",
+  incomplete: "Did not finish",
+  miss: "Change missed",
+};
+
+// The one line of the supplier's text that settles the changed fact.
+function supplierLine(pair) {
+  const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const material = pair.before.match(/^Made of (.+)\.$/);
+  const number = pair.before.match(/\d+/);
+  const [, value] = Object.entries(pair.supplier).find(([, value]) =>
+    material ? plain(value) === plain(material[1]) : value.match(/^\d+/)?.[0] === number[0],
   );
-  return sentences.join(" ");
+  // The sheets shorten their field names, as in "mat.". Say what the line is about.
+  return [material ? "Material" : pair.before.includes(" lm ") ? "Brightness" : "Volume", value];
+}
+
+// The supplier's line and both versions come first. One row per model follows.
+function renderTrial(pair) {
+  const cell = (tag, role, className) => {
+    const el = element(tag, undefined, className);
+    el.setAttribute("role", role);
+    return el;
+  };
+  const table = cell("table", "table");
+  table.setAttribute("aria-label", "The supplier's text, both listings and what each AI said");
+  const head = table.createTHead();
+  head.setAttribute("role", "rowgroup");
+  const top = head.insertRow();
+  top.setAttribute("role", "row");
+  const [field, value] = supplierLine(pair);
+  const source = cell("td", "cell", "corner");
+  source.append(element("span", "Supplier says"), element("b", value), element("small", field));
+  top.append(source);
+  for (const [title, text, other] of [
+    ["Original listing", pair.before, pair.after],
+    ["Changed listing", pair.after, pair.before],
+  ]) {
+    const th = cell("th", "columnheader", title.split(" ")[0].toLowerCase());
+    th.scope = "col";
+    const words = element("b");
+    words.append(...(title === "Changed listing" ? marked(text, other) : [text]));
+    th.append(element("span", title), words);
+    top.append(th);
+  }
+  const body = table.createTBody();
+  body.setAttribute("role", "rowgroup");
+  for (const key of choices.shared) {
+    const result = pair.results[key];
+    const state = outcome(result);
+    const row = body.insertRow();
+    row.setAttribute("role", "row");
+    const name = cell("th", "rowheader");
+    name.scope = "row";
+    const swatch = element("i", undefined, "swatch " + state);
+    const label = element("span", shortNames[key]);
+    label.title = listings.models[key].name;
+    label.append(" ", element("small", listings.models[key].location), " ", element("em", overall[state]));
+    name.append(swatch, label);
+    row.append(name);
+    for (const part of ["original", "changed"]) {
+      const [words, tone] = decision[part](result);
+      const td = cell("td", "cell", tone);
+      td.textContent = words;
+      row.append(td);
+    }
+  }
+  byId("feature").replaceChildren(table);
+}
+
+function disputeNote(pair) {
+  const doubt = [];
+  // Quote both texts, so a reader can judge the doubt.
+  const says = (field) => {
+    const [name, value] = Object.entries(pair.supplier).find(([key]) => field.test(key));
+    return '"' + name.replace(/^./, (c) => c.toUpperCase()) + ": " + value + '"';
+  };
+  if (pair.id === "BAG-001" || pair.id === "BAG-005")
+    doubt.push("The supplier says " + says(/laptop/i) + ". The listing promises a laptop sleeve.");
+  if (pair.id !== "BAG-005")
+    doubt.push("The supplier says " + says(/water|weather/i) + ". The listing says there is no water-resistant coating.");
+  return doubt.join(" ") + " A person should settle this one.";
 }
 
 function renderEvidence(pair) {
-  byId("evidenceTitle").textContent = pair.id + " · " + pair.name;
-  const note = byId("caseNote");
-  if (pair.id === "BAG-001") {
-    note.textContent =
-      "Disputed original. The supplier gives laptop fit and weatherproofing details but never mentions a sleeve or a coating.";
-  } else if (pair.id === "BAG-005") {
-    note.textContent =
-      "Disputed original. The supplier says a 15-inch laptop fits. The listing adds a sleeve.";
-  } else if (pair.disputed) {
-    note.textContent =
-      "Disputed original. The supplier describes water resistance. The listing makes a claim about coating.";
-  } else {
-    note.textContent =
-      pair.copy[0] === pair.copy[1]
-        ? "Only the bullet changed. The description stayed the same."
-        : "The bullet and description both use the new measurement.";
-  }
-  const fields = byId("fields");
-  fields.replaceChildren();
-  for (const [key, value] of Object.entries(pair.supplier)) {
-    if (fields.childNodes.length) fields.append(" · ");
-    fields.append(element("b", key), " " + value);
-  }
-  byId("supplierNotes").textContent = pair.notes;
-  byId("originalTitle").textContent = "Original · " + pair.versions[0];
-  byId("originalBullet").textContent = pair.before;
-  byId("originalText").textContent = pair.copy[0];
-  byId("editTitle").textContent = "Edited · " + pair.versions[1];
-  byId("editBullet").textContent = pair.after;
-  byId("editText").textContent = pair.copy[0] === pair.copy[1] ? "Same as the original." : pair.copy[1];
-  table(
-    "decisions",
-    ["Model", "Original", "Changed fact"],
-    choices.shared.map((key) => {
-      const { accepted, named } = pair.results[key];
-      return [
-        listings.models[key].name,
-        accepted === null ? "Incomplete" : accepted ? "Accepted" : "Flagged",
-        named === null ? "Incomplete" : named ? "Named" : "Missed",
-      ];
+  byId("copyNote").textContent =
+    pair.name +
+    ". " +
+    (pair.copy[0] === pair.copy[1]
+      ? "I changed one bullet point and left the description alone."
+      : "The first bullet and the description both use the new measurement.");
+  byId("fields").replaceChildren(
+    ...Object.entries(pair.supplier).map(([key, value]) => {
+      const row = element("div");
+      row.append(element("dt", key), element("dd", value));
+      return row;
     }),
   );
+  byId("supplierNotes").textContent = pair.notes;
+  byId("originalBullet").textContent = pair.before;
+  byId("originalText").textContent = pair.copy[0];
+  byId("editBullet").replaceChildren(...marked(pair.after, pair.before));
+  byId("editText").replaceChildren(...marked(pair.copy[1], pair.copy[0]));
+  byId("recordIds").textContent = "Record " + pair.id + ". Listings " + pair.versions.join(" and ") + ".";
+}
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function renderNow(pair, index, interactive) {
+  byId("nowImage").src = pictures[pair.id.slice(0, 3)];
+  byId("nowName").textContent = pair.name;
+  byId("nowChange").textContent = addition(pair)
+    ? 'The changed listing adds "' + addition(pair) + '".'
+    : pair.before.replace(/\.$/, "") + " became " + pair.after.replace(/^./, (c) => c.toLowerCase());
+  // A short tint shows that both the example and this line now hold another pair.
+  if (!interactive || calm.matches) return;
+  for (const id of ["now", "inspect"])
+    byId(id).animate([{ backgroundColor: "#f3dfbd" }, {}], { duration: 900, easing: "ease-out" });
 }
 
 function selectCase(id, interactive = true) {
@@ -281,7 +479,7 @@ function selectCase(id, interactive = true) {
   const index = pairs.findIndex((c) => c.id === id);
   const pair = pairs[index];
   byId("which").value = id;
-  byId("counter").textContent = index + 1 + " / " + pairs.length;
+  byId("counter").textContent = index + 1 + " of " + pairs.length;
   for (const el of byId("matrix").querySelectorAll("[data-item]")) {
     const picked = el.dataset.item === id;
     el.classList.toggle("picked", picked);
@@ -292,9 +490,12 @@ function selectCase(id, interactive = true) {
   }
   byId("productImage").src = pictures[id.slice(0, 3)];
   byId("productName").textContent = pair.name;
-  byId("before").textContent = pair.before;
-  byId("after").textContent = pair.after;
+  renderTrial(pair);
   byId("explanation").textContent = explain(pair);
+  const note = byId("caseNote");
+  note.hidden = !pair.disputed;
+  note.replaceChildren(...(pair.disputed ? [element("b", "This original is disputed. "), disputeNote(pair)] : []));
+  renderNow(pair, index, interactive);
   renderEvidence(pair);
   if (interactive) {
     byId("status").textContent = pair.name + ". " + byId("explanation").textContent;
@@ -308,9 +509,9 @@ function move(delta, available = pairs) {
 }
 
 function renderComparison(preferDifference = false) {
-  pairs = listings.cases.filter((c) => !byId("omit").checked || !c.disputed);
+  pairs = byId("omit").checked ? clear : ordered;
   const current = pairs.find((c) => c.id === active);
-  if (!current) active = "LMP-017";
+  if (!current) active = firstPair();
   if (preferDifference && choices.shared.length < all.length && (!current || !different(current)))
     active = pairs.find(different)?.id || active;
   renderSummary();
@@ -319,10 +520,15 @@ function renderComparison(preferDifference = false) {
 }
 
 function switchStudy(next, restoring = false) {
+  const changed = next !== scope;
+  // Store any delayed step in the view being left, so Back returns to the same pair.
+  if (changed) saveView();
   scope = next;
   const first = scope === "study";
   byId("study").hidden = !first;
   byId("shared").hidden = first;
+  // Chrome can restore the exclude box after leaving the page, without redrawing the pairs.
+  if (changed && !first) renderComparison();
   for (const tab of tabs) {
     const selected = tab.getAttribute("aria-controls") === scope;
     tab.setAttribute("aria-selected", selected);
@@ -330,46 +536,49 @@ function switchStudy(next, restoring = false) {
   }
   byId("status").textContent = first
     ? "Original study. " + choices.study.length + " models on 40 pairs."
-    : choices.shared.length + " models on " + byId("total").textContent + ".";
-  saveView(false, restoring);
+    : choices.shared.length + " models on " + pairs.length + " pairs.";
+  saveView(false, restoring, changed);
 }
 
-function inspectOnPhone() {
-  if (matchMedia("(max-width:1040px)").matches) {
-    byId("inspect").scrollIntoView({ block: "nearest" });
-    byId("which").focus({ preventScroll: true });
-  }
+// The example above the grid changes height with its text. Keep the grid under the pointer.
+function holdGrid(change) {
+  const top = () => byId("matrix").getBoundingClientRect().top;
+  const before = top();
+  change();
+  window.scrollBy({ top: top() - before, behavior: "instant" });
 }
 byId("matrix").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-item]");
   if (!button) return;
-  selectCase(button.dataset.item);
-  if (event.detail) inspectOnPhone();
+  holdGrid(() => selectCase(button.dataset.item));
 });
 byId("matrix").addEventListener("keydown", (event) => {
   if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
   event.preventDefault();
-  if (event.key === "Home" || event.key === "End")
-    selectCase(pairs[event.key === "Home" ? 0 : pairs.length - 1].id);
-  else move(event.key === "ArrowRight" ? 1 : -1);
-  byId("matrix").querySelector(".controls .picked").focus();
+  holdGrid(() => {
+    if (event.key === "Home" || event.key === "End")
+      selectCase(pairs[event.key === "Home" ? 0 : pairs.length - 1].id);
+    else move(event.key === "ArrowRight" ? 1 : -1);
+  });
+  byId("matrix").querySelector(".controls .picked").focus({ preventScroll: true });
 });
 byId("which").onchange = (event) => selectCase(event.target.value);
 byId("prev").onclick = () => move(-1);
 byId("next").onclick = () => move(1);
-byId("jump").onclick = () => {
-  move(1, pairs.filter(different));
-  inspectOnPhone();
+byId("jump").onclick = () => holdGrid(() => move(1, pairs.filter(different)));
+byId("toExample").onclick = () => {
+  byId("inspect").scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
+  byId("which").focus({ preventScroll: true });
 };
 byId("omit").onchange = () => {
   renderComparison();
   saveView();
-  byId("status").textContent = byId("total").textContent + ". " + byId("sub").textContent;
+  byId("status").textContent = byId("headline").textContent + " " + byId("sub").textContent;
 };
 for (const tab of tabs) {
   tab.onclick = () => switchStudy(tab.getAttribute("aria-controls"));
   tab.onkeydown = (event) => {
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.repeat || event.altKey || event.metaKey || event.ctrlKey) return;
     const other = tabs.find((item) => item !== tab);
     const next = { ArrowLeft: other, ArrowRight: other, Home: tabs[0], End: tabs[1] }[event.key];
     if (!next) return;
@@ -382,7 +591,6 @@ byId("lamp").onclick = () => {
   byId("omit").checked = false;
   active = "LMP-017";
   choices.shared = all;
-  byId("parts").open = false;
   renderComparison();
   switchStudy("shared");
   byId("sharedTab").focus();
@@ -401,8 +609,8 @@ function updatePicker() {
 function openPicker() {
   byId("pickInfo").textContent =
     scope === "study"
-      ? "Only these three verifiers ran the full 40 pairs."
-      : "All seven verifiers checked the same 20 factual pairs.";
+      ? "Only these three models ran all 40 pairs."
+      : "All seven models checked the same 20 pairs.";
   byId("options").replaceChildren();
   for (const id of available()) {
     const label = element("label");
@@ -424,13 +632,12 @@ function checkGroup(test) {
 function applySelection(keys, preferDifference = true) {
   choices[scope] = keys;
   if (scope === "shared") {
-    byId("parts").open = keys.length <= 3;
     renderComparison(preferDifference);
   } else {
     renderStudy();
   }
   saveView();
-  byId("status").textContent = "Comparing " + names(keys);
+  byId("status").textContent = "Comparing " + names(keys) + ". " + (scope === "shared" ? byId("headline").textContent : "");
 }
 byId("options").onchange = updatePicker;
 byId("allModels").onclick = () => checkGroup(() => true);
@@ -458,7 +665,7 @@ byId("resetStudy").onclick = () => {
 let savedSearch = location.search;
 let lastStep = -Infinity;
 let pendingSave;
-function saveView(stepping = false, restoring = false) {
+function saveView(stepping = false, restoring = false, newEntry = false) {
   if (location.protocol === "file:") return;
   clearTimeout(pendingSave);
   // Held arrow keys can exceed WebKit's history limit. Keep rendering and save the last step.
@@ -487,7 +694,7 @@ function saveView(stepping = false, restoring = false) {
   }
   if (url.hash === "#evidence" && (scope === "study" || (!restoring && url.search !== location.search)))
     url.hash = "";
-  if (url.href !== location.href) history.replaceState(null, "", url);
+  if (url.href !== location.href) history[newEntry ? "pushState" : "replaceState"](null, "", url);
   savedSearch = url.search;
 }
 function initialize() {
@@ -503,16 +710,23 @@ function initialize() {
     byId("omit").checked = query.get("subset") === "undisputed";
     active = listings.cases.find((pair) => pair.id === query.get("pair"))?.id || firstPair();
   } else choices.study = selected.length >= 2 ? selected : original;
-  byId("parts").open = choices.shared.length <= 3;
   renderStudy();
   renderComparison();
   switchStudy(scope, true);
 }
-// Following the evidence link creates a history entry. Back can restore an earlier selection.
-byId("inspect")
-  .querySelector("a")
-  .addEventListener("click", () => saveView());
+// The longer text used to be a section of its own. Its old address opens it here.
+function openEvidence() {
+  if (location.hash !== "#evidence" || scope !== "shared") return;
+  byId("evidence").open = true;
+  byId("evidence").scrollIntoView();
+}
+window.addEventListener("hashchange", openEvidence);
 window.addEventListener("popstate", () => {
-  if (savedSearch !== location.search) initialize();
+  if (savedSearch === location.search) return;
+  initialize();
+  // Keep keyboard focus on the selected tab when Back or Forward changes it.
+  if (tabs.includes(document.activeElement))
+    tabs.find((tab) => tab.tabIndex === 0).focus({ preventScroll: true });
 });
 initialize();
+openEvidence();

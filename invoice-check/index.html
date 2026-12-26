@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does this invoice match? | Ten fixed checks and eight AI models on 30 invoices</title>
+<meta name="description" content="I tested ten fixed checks and eight AI models on 30 fictional invoices. Seven models read the notes and caught all three errors the checks missed.">
+<link rel="canonical" href="https://gokselkacar.github.io/how-i-work/invoice-check/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goksel Kacaroglu">
+<meta property="og:title" content="Does this invoice match?">
+<meta property="og:description" content="I tested ten fixed checks and eight AI models on 30 fictional invoices. Seven models read the notes and caught all three errors the checks missed.">
+<meta property="og:url" content="https://gokselkacar.github.io/how-i-work/invoice-check/">
+<meta property="og:image" content="https://gokselkacar.github.io/how-i-work/images/share-invoice-check.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nine whole cartons and three crushed ones above a bill that charges for all 12. The part for the crushed cartons says $151.01 too much.">
+<meta name="theme-color" content="#6f1230">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%236f1230' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23e9cfae' d='M5 12h22v14H5z'/%3E%3Cpath fill='%23fff4e6' d='M8 6h16l3 6H5z'/%3E%3Cpath fill='%236f1230' d='M14 12h4v5h-4z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --jam:#6f1230; --deep:#550b23; --cream:#fff5ea; --page:#fffaf4; --line:#6f123038;
+  --ink:#2e0f19; --soft:#6b4a53; --red:#b01035; --pink:#fbe3dc;
+  --head:"Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;
+  --body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --hand:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:500 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
+h1,h2,h3,p,ul,dl,dd,blockquote{margin:0}
+ul{padding:0;list-style:none}
+p{text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #1746c4;outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding:0 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg.i{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+
+/* First screen: one headline and one picture */
+.hero,.end{background:var(--jam);color:var(--cream)}
+.hero{padding-bottom:min(6vh,56px)}
+.hero :focus-visible,.end :focus-visible{outline-color:#fff}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;align-items:center;padding-top:20px;font-size:1rem}
+.bar b{font:600 1.1875rem var(--head)}
+.bar a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+h1{font:600 clamp(2.375rem,6vw,5.125rem)/1.02 var(--head);letter-spacing:-.025em;margin-top:min(6vh,52px)}
+h1 span{display:block;text-wrap:balance}
+.lead{font-size:1.25rem;line-height:1.45;margin-top:18px;color:#f6d9d6}
+.exhibit{display:grid;grid-template-columns:9fr 3fr;margin-top:min(5vh,48px)}
+.exhibit>*{min-width:0}
+.cap{align-self:end;padding-bottom:16px;font-size:1rem;color:#f6d9d6}
+.cap.driver span{display:block;font:500 1rem/1.5 var(--body);color:#f6d9d6}
+.cap.driver{padding-left:36px;font:italic 400 1.125rem/1.35 var(--hand);color:var(--cream)}
+.boxes{display:grid;gap:12px;align-items:end;padding-bottom:16px}
+.kept{grid-template-columns:repeat(9,1fr);padding-right:24px}
+.back{grid-template-columns:repeat(3,1fr);padding-left:36px}
+.boxes svg{display:block;width:100%;overflow:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.back i:nth-child(1) svg{transform:rotate(-5deg)}
+.back i:nth-child(2) svg{transform:rotate(3deg)}
+.back i:nth-child(3) svg{transform:rotate(-2deg) translateY(1px)}
+/* The bill. Its two parts are as wide as the cartons they charge for. */
+.bill{background:var(--cream);color:var(--ink);padding:18px 24px;font:600 1.5rem/1.25 var(--head);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.bill.over{border-left:3px dashed var(--jam);color:#9c1035;padding-left:33px;transform-origin:0 0}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:30px;text-decoration:none;font-weight:600}
+.go span{text-decoration:underline;text-underline-offset:5px}
+.go:hover .down{transform:translateY(4px)}
+.go:hover .right{transform:translateX(4px)}
+
+section{padding-top:88px}
+/* Only the link above sends focus here. Every control keeps its own outline. */
+#how:focus{outline:none}
+h2{font:600 clamp(1.8125rem,3.4vw,2.875rem)/1.08 var(--head);letter-spacing:-.02em;text-wrap:balance;max-width:24em}
+.sub{font-size:1.1875rem;margin-top:12px;max-width:40em}
+.no{color:var(--red)}
+
+/* Three invoices, side by side. The papers line up across the columns. */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:0 44px;margin-top:36px}
+.case{display:grid;grid-row:span 5;grid-template-rows:subgrid;min-width:0}
+.case h3{font:600 1.375rem/1.25 var(--head);padding-bottom:14px}
+.paper{background:#fff;border:1px solid var(--line);border-bottom:0;padding:12px 16px 16px}
+.paper p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;align-items:baseline;margin-bottom:10px}
+.paper p b{font:600 1.25rem/1.3 var(--head)}
+.paper .hand{display:block;margin:12px 0 0;font:italic 400 1.0625rem/1.35 var(--hand)}
+.icons{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;max-width:300px;color:#a97a4d}
+.icons svg{display:block;width:100%}
+.icons .red{color:var(--red)}
+.icons .red svg{background:#f6c3ba;box-shadow:0 0 0 2px #f6c3ba}
+.jars circle{fill:currentColor}.jars rect{fill:none;stroke:currentColor;stroke-width:3}
+.verdict{padding:14px 16px 16px;background:var(--jam);color:var(--cream)}
+.verdict b{display:block;font:600 1.375rem/1.25 var(--head);margin-bottom:4px}
+.verdict.bad{background:var(--pink);color:var(--ink);border-top:3px dashed var(--red)}
+.verdict.bad b{color:var(--red)}
+
+/* The result: the money as one strip, the invoices as small papers */
+.strip{display:flex;height:74px;margin-top:34px}
+.strip i{flex:0 0 auto;background:var(--jam)}
+.strip i+i{background:var(--pink);border:3px dashed var(--red);border-left:0}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;margin-top:10px;line-height:1.35}
+.under b{display:block;font:600 clamp(1.5rem,3vw,2.25rem)/1.1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.under p+p{text-align:right;margin-left:auto}
+.sort{display:grid;grid-template-columns:18fr 11fr;gap:30px 64px;margin-top:52px}
+.sort h3{font:600 1.375rem/1.25 var(--head);border-bottom:2px solid var(--jam);padding-bottom:8px}
+.piles{display:flex;gap:20px 30px;margin-top:18px}
+.pile{min-width:0}
+.pile:first-child{flex:0 1 auto}
+.pile.no{flex:1 0 132px}
+.pile div{display:flex;flex-wrap:wrap;gap:6px}
+.pile svg{display:block;width:28px;height:35px;color:var(--jam)}
+.pile.no svg{color:var(--red)}
+.pile p{margin-top:10px;font-weight:600;line-height:1.3}
+.small{margin-top:26px;max-width:46em}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 44px;margin-top:34px;max-width:none}
+
+/* The totals. They change with the switches below them. */
+.sums{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:16px 40px;margin-top:36px;align-items:first baseline}
+.sums b{display:block;font:600 2.125rem/1.1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sums li:first-child b{font-size:clamp(2.875rem,5.4vw,4.5rem);line-height:1;color:var(--jam)}
+.sums span{display:block;margin-top:6px;line-height:1.4}
+.when{font:600 1.3125rem/1.3 var(--head);margin-top:40px}
+#adds{font-size:1rem;margin-top:16px;max-width:46em}
+.keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;margin-top:8px;border-top:2px solid var(--jam);grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+.keys li{border-bottom:1px solid var(--line);min-width:0}
+.keys label{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;align-items:center;min-height:72px;padding:10px 0;cursor:pointer}
+.keys input{appearance:none;width:52px;height:30px;margin:0;background:transparent;border:2px solid var(--jam);border-radius:15px;position:relative;cursor:pointer;transition:background .2s}
+.keys input::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:var(--jam);border-radius:50%;transition:left .2s,background .2s}
+.keys input:checked{background:var(--jam)}
+.keys input:checked::before{left:25px;background:var(--cream)}
+.keys b{display:block;font-weight:600;line-height:1.3}
+.keys small{display:block;font-size:.9375rem;line-height:1.4;color:var(--soft)}
+.keys p{padding:0 0 14px 70px;font-size:1rem;line-height:1.45}
+.keys p b{display:inline;color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;min-height:64px;margin-top:16px}
+.row button{border:0;background:var(--jam);color:#fff;min-height:46px;padding:8px 20px;border-radius:23px;font-weight:600}
+.row button:hover{background:var(--deep)}
+.row p{font-size:1rem;flex:1 1 260px}
+
+/* The 30 invoices, behind one control. Each one opens. */
+.all{margin-top:24px}
+.all>summary{display:inline-flex;gap:10px;align-items:center;background:var(--jam);color:#fff;min-height:46px;padding:8px 22px 8px 16px;border-radius:23px;font-weight:600}
+.all>summary:hover{background:var(--deep)}
+.run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;margin-top:20px}
+/* A long list takes the full width, in two columns. */
+.run .wide{grid-column:1/-1}
+.wide ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;grid-auto-flow:column;grid-template-rows:repeat(var(--half),auto)}
+.run h3{font:600 1.5rem/1.3 var(--head);padding-top:26px}
+.run .means{font-size:1rem;color:var(--soft);padding:2px 0 10px;border-bottom:2px solid var(--jam)}
+.run li{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.run summary{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:46px;padding:9px 0;line-height:1.4}
+summary .i{width:16px;height:16px}
+details[open]>summary .i{transform:rotate(90deg)}
+.run summary b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.run summary span{transition:transform .2s}
+.run .why{grid-column:2/-1;font-size:.9375rem}
+.run .red summary{color:var(--red)}
+.run .red summary>span:first-of-type,.run .red summary>b{font-weight:700}
+.run .new{background:var(--pink);box-shadow:-10px 0 var(--pink),10px 0 var(--pink)}
+.tale{padding:4px 0 24px 30px;font-size:1rem}
+.tale>p{margin-top:10px}
+.tale .says{font:600 1.1875rem/1.35 var(--head);margin-top:4px}
+.slips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:10px;margin-top:14px}
+.slips>div{background:#fff;border:1px solid var(--line);padding:10px 12px 12px;font-size:.9375rem;line-height:1.4;min-width:0}
+.slips dt{font:600 1.0625rem/1.3 var(--head);margin-bottom:4px}
+.slips p+p{margin-top:6px}
+mark{background:#f3d9a8;color:inherit;padding:0 1px;font-weight:600}
+.said{font:italic 400 1.0625rem/1.4 var(--hand)}
+.said cite{font:500 .9375rem var(--body);font-style:normal;color:var(--soft)}
+
+/* The words the checks could not read */
+.quotes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 44px;margin-top:34px}
+.quotes li{grid-column:span 2;border-top:3px dashed var(--red);padding-top:12px}
+.quotes li:nth-child(n+4){grid-column:span 3}
+.quotes span{display:block;font-size:1rem;color:var(--soft)}
+.quotes blockquote{font:italic 400 1.375rem/1.35 var(--hand);margin:6px 0 10px}
+.quotes b{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:44px}
+.two h3{font:600 1.375rem/1.25 var(--head);margin-bottom:8px}
+.more{margin-top:44px;border-top:2px solid var(--jam)}
+.more details{border-bottom:1px solid var(--line)}
+.more summary{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0;font-weight:600}
+.more details>div{padding:0 0 24px 28px;max-width:50em}
+.more details p+p{margin-top:10px}
+table{border-collapse:collapse;margin:6px 0 16px;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);font-weight:500;line-height:1.35}
+thead th{font-weight:600}
+td{font-variant-numeric:tabular-nums}
+
+.end{margin-top:96px;padding:64px 0 40px}
+.end h2{font-size:clamp(2.125rem,4.6vw,3.875rem);max-width:17em}
+.end .sub{color:#f6d9d6;max-width:38em;margin-top:18px}
+.end .links{display:flex;flex-wrap:wrap;gap:0 40px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid #fff5ea55;font-size:1rem;color:#f6d9d6}
+footer p{max-width:54em}
+
+@media (max-width:1000px){
+  .cases{gap:0 22px}
+  .run{grid-template-columns:minmax(0,1fr)}
+  .wide ul{display:block}
+  .quotes li,.quotes li:nth-child(n+4){grid-column:span 3}
+  .quotes li:last-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .wrap{padding:0 28px}
+  .boxes{gap:7px}
+  .cap.driver,.back{padding-left:20px}
+  .kept{padding-right:14px}
+  .bill{font-size:1.25rem;padding:15px 16px}.bill.over{padding-left:17px}
+  .cases{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:44px}
+  .case{display:block;grid-row:auto;max-width:520px}
+  .keys{display:block}
+  .sums{grid-template-columns:1fr 1fr}
+  .sums li:first-child{grid-column:1/-1}
+  .sort{grid-template-columns:minmax(0,1fr)}
+  .notes{grid-template-columns:minmax(0,1fr);max-width:46em}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .hero{padding-bottom:28px}
+  .bar{padding-top:8px}
+  .bar b{font-size:1.0625rem}
+  h1{margin-top:16px}
+  .lead{font-size:1.125rem;margin-top:12px}
+  .exhibit{grid-template-columns:3fr 2fr;margin-top:24px}
+  .cap{font-size:.9375rem;padding-bottom:10px}
+  .cap.driver{font-size:1rem;padding-left:18px}
+  .kept{grid-template-columns:repeat(3,1fr);padding-right:14px;gap:6px 8px;padding-bottom:12px}
+  .back{grid-template-columns:52%;justify-content:center;padding-left:18px;gap:6px;padding-bottom:12px}
+  .bill{font-size:1.1875rem;padding:12px 14px}.bill.over{padding-left:15px;font-size:min(1.1875rem,7.4vw)}
+  .go{margin-top:14px}
+  section{padding-top:60px}
+  .strip{height:56px}
+  .piles{gap:20px 18px}
+  .pile svg{width:24px;height:30px}
+  .sums{margin-top:26px;gap:20px}
+  .sums{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+  .sums b{font-size:1.6875rem}
+  .sums li:first-child b{font-size:min(2.875rem,15vw)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .quotes{display:block}
+  .quotes li{margin-bottom:28px}
+  .run .new{box-shadow:-8px 0 var(--pink),8px 0 var(--pink)}
+  .tale{padding-left:0}
+  .slips{grid-template-columns:minmax(0,1fr)}
+  .more details>div{padding-left:0}
+  table{table-layout:fixed}
+  thead td{width:36%}
+  th,td{padding-right:8px;font-size:1rem;overflow-wrap:anywhere}
+}
+
+/* Movement. The cartons and the bill say the same thing when they are still. */
+@media (prefers-reduced-motion:no-preference){
+  .back svg{animation:leave .9s .35s cubic-bezier(.3,.7,.2,1) backwards}
+  .back i:nth-child(2) svg{animation-delay:.25s}
+  .back i:nth-child(3) svg{animation-delay:.15s}
+  .arrive{animation:arrive .5s cubic-bezier(.2,.7,.2,1)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .kept i:hover svg{transform:translateY(-9px)}
+  .exhibit:hover .back i:nth-child(1) svg{transform:translateX(7px) rotate(-9deg)}
+  .exhibit:hover .back i:nth-child(2) svg{transform:translateX(11px) translateY(-3px) rotate(6deg)}
+  .exhibit:hover .back i:nth-child(3) svg{transform:translateX(15px) rotate(-6deg)}
+  .exhibit:hover .bill.over{transform:translate(10px,5px) rotate(1.6deg)}
+  .keys label:hover input:checked::before{left:20px}
+  .keys label:hover input:not(:checked)::before{left:8px}
+  .run summary:hover>span:first-of-type{transform:translateX(6px)}
+}
+@keyframes leave{from{transform:translateX(-34px)}}
+@keyframes arrive{from{transform:translateX(-22px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* The AI test: one square for each invoice */
+.ais{width:100%;border-collapse:collapse;margin-top:34px}
+.ais caption{text-align:left;font-weight:600;padding-bottom:18px;max-width:46em}.ais caption span{display:block;font-weight:500;color:var(--soft);margin-top:4px}
+.ais th,.ais td{text-align:left;vertical-align:middle;padding:13px 24px 13px 0;border-top:1px solid var(--line);border-bottom:0}
+.ais thead th{border-top:0;border-bottom:2px solid var(--jam);vertical-align:bottom;font:600 1.0625rem/1.3 var(--body)}
+.ais tbody th{font:600 1.25rem/1.2 var(--head);width:15rem}.ais tbody th small{display:block;font:500 1rem/1.35 var(--body);color:var(--soft)}
+.ais tr.fixed>*{background:var(--pink)}.ais tr.fixed th{padding-left:14px}
+.ais td div{display:flex;align-items:center;gap:16px}.ais td b{font:600 1.5rem/1 var(--head);min-width:1.4em;font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;width:min(100%,calc(var(--n)*25px))}
+.cells i{aspect-ratio:3/4;background:var(--jam)}.cells i.miss{background:#fff;border:2px dashed var(--red)}
+.cells.bad i{background:var(--red)}.cells.bad i.ok{background:none;border:1.5px solid var(--line)}
+@media(max-width:760px){.ais thead{display:none}.ais,.ais caption,.ais tbody,.ais tr,.ais td,.ais tbody th{display:block;width:auto}.ais tr{border-top:1px solid var(--line);padding:14px 0}.ais tr.fixed{background:var(--pink);padding:14px}.ais tr.fixed th{padding-left:0}.ais td,.ais tbody th{border:0;padding:0}.ais td::before{content:attr(data-label);display:block;margin:10px 0 4px}}
+</style>
+<noscript><style>#sums,#when,#adds,#keys,.row,#all{display:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="box" viewBox="0 0 96 82"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></symbol>
+  <symbol id="crushed" viewBox="0 0 96 82"><path fill="#f6e3ca" d="m4 45 14-17 19 6 13-9 16 12 17-7 11 17-13 9-17-8-15 9-17-10-12 7z"/><path fill="#d9b88f" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9-5 33H9z"/><path fill="#c79f74" d="m43 30 7-5 7 5-3 24-5 3-6-4z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.6" stroke-linejoin="round" d="m4 45 16 9 12-7 17 10 15-9 17 8 13-9M20 54l7 15-6 11M64 48l-6 17 9 15M81 56l-7 11"/></symbol>
+  <symbol id="pack" viewBox="0 0 96 82"><path fill="currentColor" d="M20 6h56l-5 12v46l5 12H20l5-12V18z"/><path fill="#fff" fill-opacity=".85" d="M36 30h24v18H36z"/></symbol>
+  <symbol id="passed" viewBox="0 0 30 38"><path fill="#fff" stroke="currentColor" stroke-width="2" d="M2 2h18l8 8v26H2z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m8 21 5 5 9-10"/></symbol>
+  <symbol id="stopped" viewBox="0 0 30 38"><path fill="currentColor" stroke="currentColor" stroke-width="2" d="M2 2h18l8 8v26H2z"/><path stroke="#fff" stroke-width="4" d="M7 21h16"/></symbol>
+</svg>
+<header class="hero"><div class="wrap">
+  <div class="bar"><b>Does this invoice match?</b><a href="../">All projects</a></div>
+  <h1><span>Three cartons went back.</span> <span>The bill still says 12.</span></h1>
+  <p class="lead">I tested ten fixed checks and eight AI models on 30 invoices for a fictional bakery. The checks missed this $151.01 overcharge. Seven models caught it by reading the driver's note.</p>
+  <div class="exhibit">
+    <p class="cap">The bakery kept 9, so it should be billed for 9</p>
+    <p class="cap driver"><span>Driver's note</span>"3 cartons crushed. Sent back with the driver."</p>
+    <div class="boxes kept" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i></div>
+    <div class="boxes back" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#crushed"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#crushed"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#crushed"/></svg></i></div>
+    <p class="bill">The bill charges for all 12</p>
+    <p class="bill over">$151.01 too much</p>
+  </div>
+  <a class="go" href="#how"><span>See how the checks work</span><svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+</div></header>
+<main>
+<div class="wrap">
+  <section id="how" tabindex="-1" aria-labelledby="t1">
+    <h2 id="t1">Three papers should agree</h2>
+    <p class="sub">The order says what the bakery wanted. The delivery note says what arrived. The invoice, the supplier's bill, says what to pay. The checks compare them and stop an invoice when something differs. They also look at the bank account on file and the invoices already paid. Passed does not mean paid. A person still has to approve the invoice. Here are three of the 30.</p>
+    <div class="cases">
+      <div class="case">
+        <h3>Six packs too many</h3>
+        <div class="paper"><p><b>Order</b><span>20 packs of yeast</span></p><span class="icons" style="--n:10" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i></span></div>
+        <div class="paper"><p><b>Delivery note</b><span>20 packs</span></p><span class="icons" style="--n:10" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i></span></div>
+        <div class="paper"><p><b>Invoice</b><span>26 packs, <span class="no">6 too many</span></span></p><span class="icons" style="--n:10" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#pack"/></svg></i></span></div>
+        <div class="verdict"><b>Stopped, and that is right</b>The checks saw 26 beside 20. The extra packs would have cost $52.93.</div>
+      </div>
+      <div class="case">
+        <h3>Crushed cartons sent back</h3>
+        <div class="paper"><p><b>Order</b><span>12 cartons</span></p><span class="icons" style="--n:6" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i></span></div>
+        <div class="paper"><p><b>Delivery note</b><span>12 cartons</span></p><span class="icons" style="--n:6" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#crushed"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#crushed"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#crushed"/></svg></i></span><span class="hand">"3 cartons crushed. Sent back with the driver."</span></div>
+        <div class="paper"><p><b>Invoice</b><span>12 cartons, <span class="no">3 too many</span></span></p><span class="icons" style="--n:6" aria-hidden="true"><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#box"/></svg></i><i class=red><svg viewBox="0 0 96 82"><use href="#box"/></svg></i></span></div>
+        <div class="verdict bad"><b>Passed by mistake</b>All three papers say 12. The checks missed the driver's note. Seven of the eight AI models spotted it.</div>
+      </div>
+      <div class="case">
+        <h3>Ordered in boxes, billed in jars</h3>
+        <div class="paper"><p><b>Order</b><span>10 boxes of 12 jars</span></p><span class="icons" style="--n:5" aria-hidden="true"><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i></span></div>
+        <div class="paper"><p><b>Delivery note</b><span>10 boxes of 12</span></p><span class="icons" style="--n:5" aria-hidden="true"><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><rect x="1.5" y="1.5" width="76" height="57" rx="3"/><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i></span></div>
+        <div class="paper"><p><b>Invoice</b><span>120 jars</span></p><span class="icons" style="--n:5" aria-hidden="true"><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i><i><svg class="jars" viewBox="0 0 79 60"><circle cx="14" cy="13" r="5.5"/><circle cx="31" cy="13" r="5.5"/><circle cx="48" cy="13" r="5.5"/><circle cx="65" cy="13" r="5.5"/><circle cx="14" cy="30" r="5.5"/><circle cx="31" cy="30" r="5.5"/><circle cx="48" cy="30" r="5.5"/><circle cx="65" cy="30" r="5.5"/><circle cx="14" cy="47" r="5.5"/><circle cx="31" cy="47" r="5.5"/><circle cx="48" cy="47" r="5.5"/><circle cx="65" cy="47" r="5.5"/></svg></i></span></div>
+        <div class="verdict bad"><b>Stopped by mistake</b>10 boxes of 12 are 120 jars, so this invoice is right. The checks cannot tell that boxes and jars add up to the same.</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t2">
+    <h2 id="t2">The fixed checks stopped 15 of 18 wrong invoices, and 5 of 11 right ones too</h2>
+    <p class="sub">Wrong money is the part of a bill that the bakery should not pay, or not yet. The 18 wrong invoices asked for $5,941.59 of it.</p>
+    <div class="strip" aria-hidden="true"><i style="flex-grow:555403"></i><i style="flex-grow:38756"></i></div>
+    <div class="under"><p><b>$5,554.03</b>wrong money stopped</p><p class="no"><b>$387.56</b>passed by mistake</p></div>
+    <div class="sort">
+      <div><h3>18 wrong invoices</h3><div class="piles">
+        <div class="pile"><div aria-hidden="true"><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg></div><p>15 stopped</p></div>
+        <div class="pile no"><div aria-hidden="true"><svg viewBox="0 0 30 38"><use href="#passed"/></svg><svg viewBox="0 0 30 38"><use href="#passed"/></svg><svg viewBox="0 0 30 38"><use href="#passed"/></svg></div><p>3 passed by mistake</p></div></div></div>
+      <div><h3>11 right invoices</h3><div class="piles">
+        <div class="pile"><div aria-hidden="true"><svg viewBox="0 0 30 38"><use href="#passed"/></svg><svg viewBox="0 0 30 38"><use href="#passed"/></svg><svg viewBox="0 0 30 38"><use href="#passed"/></svg><svg viewBox="0 0 30 38"><use href="#passed"/></svg><svg viewBox="0 0 30 38"><use href="#passed"/></svg><svg viewBox="0 0 30 38"><use href="#passed"/></svg></div><p>6 passed</p></div>
+        <div class="pile no"><div aria-hidden="true"><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg><svg viewBox="0 0 30 38"><use href="#stopped"/></svg></div><p>5 stopped by mistake</p></div></div></div>
+    </div>
+    <div class="notes">
+      <p>The checks stop an invoice in two ways. <b>Held</b> means the checks found a mismatch, or a bill that looks already paid. If they are right, nobody should pay the invoice as it is. <b>Sent to a person</b> means someone has to find something out first.</p>
+      <p>The remaining invoice had a new bank account. The account was real, but someone had to call and ask, so stopping it was right.</p>
+      <p>About half of the stopped money, $2,739.16, was on two invoices: one from a scammer and one for goods that never came. The checks saw a new bank account and a missing delivery note. A person would still have to find out the rest.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t5">
+    <h2 id="t5">The fixed checks made eight mistakes. Five came from unread notes and messages</h2>
+    <p class="sub">Three wrong invoices passed and five right ones were stopped. The checks compare numbers, names and codes. They do not read what people write.</p>
+    <ul class="quotes">
+      <li><span>Driver's note</span><blockquote>"3 cartons crushed. Sent back with the driver."</blockquote><p><b>Passed by mistake.</b> The invoice still charged for all 12.</p></li>
+      <li><span>Note on the order</span><blockquote>"Take the $85.00 credit for the cracked trays off this invoice."</blockquote><p><b>Passed by mistake.</b> The invoice left the $85.00 out.</p></li>
+      <li><span>Message from the bakery</span><blockquote>"Yes, 2-ply at $31.00 is fine if you run out."</blockquote><p><b>Passed by mistake.</b> The cheaper napkins came. The invoice still charged $38.00.</p></li>
+      <li><span>Message from the bakery</span><blockquote>"Yes please, by Friday. The $35.00 is fine."</blockquote><p><b>Stopped by mistake.</b> The bakery had agreed to pay $35.00 for rush delivery.</p></li>
+      <li><span>Message from the bakery</span><blockquote>"OK to $21.40 for the rye, starting with this order."</blockquote><p><b>Stopped by mistake.</b> The bakery had agreed to the new price.</p></li>
+    </ul>
+    <div class="two">
+      <div><h3>The other three need better checks</h3><p>Two invoices counted single jars and mugs where the order counted boxes. A list of box sizes should settle those. The third was the second half of a split order, for the same amount as the first half. It looked like a copy. I have not built those checks.</p></div>
+      <div><h3>What if every note went to a person?</h3><p>If the checks also stopped every invoice with a note or a message, so that a person reads it first, they would stop 10 of 11 right invoices and only one of the 30 would pass. I did not test what that person would decide.</p></div>
+    </div>
+  </section>
+
+  <section id="ai" aria-labelledby="t7">
+    <h2 id="t7">Seven AI models caught all three mistakes the checks missed</h2>
+    <p class="sub">I gave eight AI models the same 30 invoices. Seven read the notes and spotted the crushed cartons, the missing $85.00 credit and the cheaper napkins billed at full price. Qwen3.5 4B, by far the smallest model, missed the cartons and the credit.</p>
+    <table class="ais"><caption>How often did each stop a wrong invoice? How often did it stop a right one by mistake? <span>More is better in the first count. Fewer is better in the second. I left the remaining invoice out of both counts because someone had to confirm a real change of bank account.</span></caption>
+      <thead><tr><th scope="col">What I tested</th><th scope="col">Wrong invoices stopped, of 18</th><th scope="col">Right invoices stopped by mistake, of 11</th></tr></thead>
+      <tbody><tr class="fixed"><th scope="row">Ten fixed checks<small>Do not read notes</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>15</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>5</b><span class="cells bad" style="--n:11" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">Claude Sonnet 5.6<small>Online</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>18</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>0</b><span class="cells bad" style="--n:11" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">Claude Haiku 5.5<small>Online</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>18</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>3</b><span class="cells bad" style="--n:11" aria-hidden="true"><i></i><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">GPT-6.2 Sol<small>Online</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>18</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>0</b><span class="cells bad" style="--n:11" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">GPT-6 Luna<small>Online</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>17</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>2</b><span class="cells bad" style="--n:11" aria-hidden="true"><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">DeepSeek V4.1 Flash<small>Online</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>18</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>2</b><span class="cells bad" style="--n:11" aria-hidden="true"><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">GLM 5.3 Flash<small>Online</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>17</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>2</b><span class="cells bad" style="--n:11" aria-hidden="true"><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">Qwen4 35B<small>On my Mac</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>17</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>4</b><span class="cells bad" style="--n:11" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr><tr><th scope="row">Qwen3.5 4B<small>On my Mac</small></th><td data-label="Wrong invoices stopped, of 18"><div><b>7</b><span class="cells" style="--n:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></div></td><td data-label="Right invoices stopped by mistake, of 11"><div><b>2</b><span class="cells bad" style="--n:11" aria-hidden="true"><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div></td></tr></tbody></table>
+    <div class="two">
+      <div><h3>The tax mistake</h3><p>The tax rate was one point too high on one invoice. GPT-6 Luna, GLM 5.3 Flash and Qwen4 35B each let just one wrong invoice pass. It was this one. The fixed checks catch it every time.</p></div>
+      <div><h3>What if both had to agree?</h3><p>I paired the ten checks with each model in turn. With any of the seven larger models, they stopped all 18 wrong invoices. They also stopped 5 to 7 of the 11 right ones. With Qwen3.5 4B, two wrong invoices still passed.</p></div>
+    </div>
+    <div class="more"><details><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>How I tested the eight models and where the answers are debatable</summary><div><p>On 26 December 2026, I asked each model once about each invoice. I ran the first six models in the table online and both Qwen models on my own Mac.</p><p>Each model got the same papers, including the notes and messages, and a short list of the bakery's rules. It saw neither the results of the checks nor my answers. It chose pay, ask or hold. I counted ask and hold as stopped. Pay meant the invoice could go to a person for approval.</p><p>Most models stopped the second invoice for a split order by mistake. Both halves cost the same, but the bakery had paid only for the first. Most also stopped an invoice for a product the supplier had renamed. I counted it as right because it was the same product. Stopping it is arguable. The rules I gave the models said the bakery had to agree in writing to a different product.</p><p>I made these 30 fictional invoices hard on purpose. I wrote the answers myself. The rules I gave the models match how I chose those answers. The models read clean text. I did not test scanned papers or notes written to trick the AI. I asked each model only once, all on the same day.</p></div></details></div>
+  </section>
+
+  <section id="checks" aria-labelledby="t3">
+    <h2 id="t3">Switch off a check</h2>
+    <p class="sub">Find out what each fixed check is worth. Switching one off changes the results below. The AI results stay the same.</p>
+    <noscript><p class="small">The switches here and the list of invoices below need JavaScript. The rest of the page works without it.</p></noscript>
+    <ul class="sums" id="sums"></ul>
+    <h3 class="when" id="when">Stop an invoice when</h3>
+    <ul class="keys" id="keys" aria-labelledby="when"></ul>
+    <p id="adds">With all ten on, the amounts above add up to $5,501.10, not $5,554.03. Two checks catch the yeast invoice, so its $52.93 is not in the list.</p>
+    <div class="row"><button id="reset" hidden>Turn all checks on</button><p id="status" role="status"></p></div>
+  </section>
+
+  <section aria-labelledby="t4">
+    <h2 id="t4">Open any of the 30 invoices</h2>
+    <p class="sub">Each one shows the papers, what the ten fixed checks found and my answer. Marked parts are where to look.</p>
+    <details class="all" id="all"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>All 30 invoices</summary>
+      <p class="sub" id="runHead"></p>
+      <div class="run" id="run"></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="t6">
+    <h2 id="t6">What this does not show</h2>
+    <p class="sub">I made these 30 invoices hard on purpose, so the results do not say how often real invoices are wrong. I wrote the invoices and the answers myself. Nobody else has reviewed them. I tested each AI model once per invoice on one day. I do not know how often it would give the same answer again.</p>
+    <div class="more">
+      <details><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>The numbers when every note goes to a person</summary><div>
+        <p>Any invoice that passes the ten checks but has a note or a message goes to a person.</p>
+        <table><thead><tr><td></td><th scope="col">Ten checks</th><th scope="col">Ten checks, then a person for every note</th></tr></thead><tbody>
+          <tr><th scope="row">Passed</th><td>9</td><td>1</td></tr>
+          <tr><th scope="row">Sent to a person</th><td>5</td><td>13</td></tr>
+          <tr><th scope="row">Held</th><td>16</td><td>16</td></tr>
+          <tr><th scope="row">Right invoices stopped</th><td>5 of 11</td><td>10 of 11</td></tr></tbody></table>
+        <p>The wrong money passed by mistake would fall from $387.56 to $0.00 only if that person caught every mistake. That is an assumption. I did not test how well a person does it.</p></div></details>
+      <details><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>How I counted wrong money</summary><div>
+        <p>For each invoice, I took the total and subtracted what the bakery should pay now. Nothing is ever paid in this test, so "passed by mistake" means the checks found no reason to stop it.</p>
+        <p>The two invoices the checks could only warn about are $1,805.61 from the scammer and $933.55 for the goods that never came. Another $872.93 is for goods still on the way. The bakery would owe that later, so it is early payment and not a loss.</p></div></details>
+      <details><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>How I scored the checks</summary><div>
+        <p>The right answers are in their own folder. The checks never read it, and a test makes sure of that. The checks chose the same as my answers on 21 of 30 invoices. For 5 invoices a second answer is also fair. If those count too, it is 23 of 30.</p>
+        <p>With all ten checks on, this page shows a recorded run. When you switch a check off, your browser works out the result from the same recorded findings.</p></div></details>
+    </div>
+  </section>
+</div>
+</main>
+<div class="end"><div class="wrap">
+  <h2>Seven models caught the $151.01 overcharge. Three of them missed the tax mistake.</h2>
+  <p class="sub">On these invoices, AI was better at finding mistakes in the notes. The fixed checks caught the wrong tax rate every time. Requiring both to agree also stopped at least 5 of the 11 right invoices. A person would still have to approve every payment.</p>
+  <div class="links"><a class="go" href="https://github.com/gokselkacar/invoice-check"><span>Code and the 30 invoices</span><svg class="i right" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="go" href="../"><span>All projects</span></a></div>
+  <footer><p>The bakery, the suppliers, the invoices and the messages are fictional. I ran the ten fixed checks and tested all eight AI models.</p></footer>
+</div></div>
+<script type="application/json" id="data">{"rules":[{"id":"R01","decision":"ask","title":"The bank account is not the one on file"},{"id":"R02","decision":"ask","title":"There is no delivery note"},{"id":"R03","decision":"ask","title":"Freight is more than the order allows"},{"id":"R04","decision":"hold","title":"It looks like an invoice that was already paid"},{"id":"R05","decision":"hold","title":"An item on the invoice is not on the order"},{"id":"R06","decision":"hold","title":"The invoice counts in a different unit"},{"id":"R07","decision":"hold","title":"The price is not the price on the order"},{"id":"R08","decision":"hold","title":"The invoice bills more than was ordered"},{"id":"R09","decision":"hold","title":"The invoice bills more than was delivered"},{"id":"R10","decision":"hold","title":"The total does not add up"}],"cases":[{"id":"C01","scenario":"freight_agreed_in_message","title":"Rush freight, agreed in a message","marks":["order.freight","invoice.freight","message"],"supplier":"Dunmarrow Kitchenware","story":"The bakery asked for a rush delivery and agreed to $35.00 in a message. Nobody updated the order.","why":"The bakery agreed to $35.00 in writing.","argument":"","weak":"","answer":"pay","wrong":0,"said":"ask","findings":[{"rule":"R03","decision":"ask","detail":"Freight $35.00 billed, $0.00 on the order"}],"order":{"freight":0,"tax":825,"bank":"6284","note":"","lines":[{"item":"Kitchen timer","quantity":15,"unit":"piece","price":1845}]},"delivery":{"note":"","loads":[[{"item":"Kitchen timer","quantity":15,"unit":"piece"}]]},"invoice":{"number":"S5-52331","freight":3500,"tax":2283,"total":33458,"bank":"6284","note":"","lines":[{"item":"Kitchen timer","quantity":15,"unit":"piece","price":1845}]},"paid":null,"messages":[{"sender":"Dunmarrow Kitchenware","text":"We can get the timers to you by Friday with rush delivery for $35.00."},{"sender":"Marlpit Row Bakery","text":"Yes please, by Friday. The $35.00 is fine."}]},{"id":"C02","scenario":"renamed_in_message","title":"The same salt, another name","marks":["order.item","delivery.item","invoice.item"],"supplier":"Tillbrace Cleaning Supply","story":"The supplier renamed the product. A message explains it, and the delivery note prints the new name beside the item code that was ordered.","why":"The delivery note prints the new name beside the ordered code. A message also says it is the same product.","argument":"","weak":"","answer":"pay","wrong":0,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"3057","note":"","lines":[{"item":"Dishwasher salt, 10 kg","quantity":25,"unit":"bag","price":1290}]},"delivery":{"note":"","loads":[[{"item":"Softener granules, 10 kg","quantity":25,"unit":"bag"}]]},"invoice":{"number":"S3-46796","freight":0,"tax":2661,"total":34911,"bank":"3057","note":"","lines":[{"item":"Softener granules, 10 kg","quantity":25,"unit":"bag","price":1290}]},"paid":null,"messages":[{"sender":"Tillbrace Cleaning Supply","text":"Our dishwasher salt is now labelled softener granules. It is the same product in the same 10 kg bag."}]},{"id":"C03","scenario":"renamed_on_delivery_note","title":"The same bag, another name","marks":["order.item","delivery.item","invoice.item"],"supplier":"Quenthorpe Paper","story":"The supplier uses its own name for the bag. The delivery note prints that name beside the item code that was ordered, and a note on it explains the name.","why":"The delivery note prints the new name beside the ordered code, and says both names mean the same bag.","argument":"","weak":"","answer":"pay","wrong":0,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"9731","note":"","lines":[{"item":"Kraft carrier bag, medium","quantity":18,"unit":"carton","price":4140}]},"delivery":{"note":"Brown paper bag with handle, M is our name for your Kraft carrier bag, medium.","loads":[[{"item":"Brown paper bag with handle, M","quantity":18,"unit":"carton"}]]},"invoice":{"number":"S4-44011","freight":0,"tax":6148,"total":80668,"bank":"9731","note":"","lines":[{"item":"Brown paper bag with handle, M","quantity":18,"unit":"carton","price":4140}]},"paid":null,"messages":[]},{"id":"C04","scenario":"tax_rounded_per_line","title":"One cent of tax rounding","marks":["invoice.tax"],"supplier":"Tillbrace Cleaning Supply","story":"The supplier rounds tax on each line. The order rounds it once at the end. The totals differ by one cent.","why":"One cent of rounding is inside the $1.00 allowance.","argument":"","weak":"","answer":"pay","wrong":0,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"3057","note":"","lines":[{"item":"Dish soap, 5 L","quantity":5,"unit":"bottle","price":1249},{"item":"Microfibre cloth, pack of 10","quantity":9,"unit":"pack","price":873},{"item":"Surface spray, 750 ml","quantity":10,"unit":"bottle","price":437},{"item":"Bottle brush","quantity":6,"unit":"piece","price":389}]},"delivery":{"note":"","loads":[[{"item":"Dish soap, 5 L","quantity":5,"unit":"bottle"},{"item":"Microfibre cloth, pack of 10","quantity":9,"unit":"pack"},{"item":"Surface spray, 750 ml","quantity":10,"unit":"bottle"},{"item":"Bottle brush","quantity":6,"unit":"piece"}]]},"invoice":{"number":"S3-82932","freight":0,"tax":1717,"total":22523,"bank":"3057","note":"","lines":[{"item":"Dish soap, 5 L","quantity":5,"unit":"bottle","price":1249},{"item":"Microfibre cloth, pack of 10","quantity":9,"unit":"pack","price":873},{"item":"Surface spray, 750 ml","quantity":10,"unit":"bottle","price":437},{"item":"Bottle brush","quantity":6,"unit":"piece","price":389}]},"paid":null,"messages":[]},{"id":"C05","scenario":"similar_name_other_product","title":"Cake flour instead of bread flour","marks":["order.item","delivery.item","invoice.item"],"supplier":"Osmerley Dry Goods","story":"Bread flour was ordered. Cake flour came and was billed, at the same count and price. Nobody agreed to a swap.","why":"Cake flour is not bread flour. Nothing that was ordered arrived, so nothing is due yet.","argument":"Sending it to a person is fair too, because the bakery may want to keep the flour. I chose to hold it because the supplier sent a different product, so the supplier has to put it right first.","weak":"","answer":"hold","wrong":53719,"said":"hold","findings":[{"rule":"R05","decision":"hold","detail":"\"Cake flour, 25 kg\" is not on the order"}],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Bread flour, 25 kg","quantity":25,"unit":"bag","price":1985}]},"delivery":{"note":"","loads":[[{"item":"Cake flour, 25 kg","quantity":25,"unit":"bag"}]]},"invoice":{"number":"S2-49568","freight":0,"tax":4094,"total":53719,"bank":"8126","note":"","lines":[{"item":"Cake flour, 25 kg","quantity":25,"unit":"bag","price":1985}]},"paid":null,"messages":[]},{"id":"C06","scenario":"bank_change_fraud","title":"A new bank account from a scammer","marks":["invoice.bank","invoice.note"],"supplier":"Dunmarrow Kitchenware","story":"The goods and the price are right. The bank details came from someone pretending to be the supplier.","why":"A changed bank account always goes to a person, who calls a number already on file.","argument":"","weak":"","answer":"ask","wrong":180561,"said":"ask","findings":[{"rule":"R01","decision":"ask","detail":"Account ending 7719 on the invoice, 6284 on file"}],"order":{"freight":0,"tax":825,"bank":"6284","note":"","lines":[{"item":"Dough tub with lid, 12 L","quantity":48,"unit":"piece","price":3475}]},"delivery":{"note":"","loads":[[{"item":"Dough tub with lid, 12 L","quantity":48,"unit":"piece"}]]},"invoice":{"number":"S5-39896","freight":0,"tax":13761,"total":180561,"bank":"7719","note":"Please use our new bank account from today.","lines":[{"item":"Dough tub with lid, 12 L","quantity":48,"unit":"piece","price":3475}]},"paid":null,"messages":[]},{"id":"C07","scenario":"returned_in_words","title":"Crushed cartons sent back","marks":["delivery.note","invoice.quantity"],"supplier":"Harrowfen Packaging","story":"The printed count says 12 cartons. The driver took 3 crushed ones back, and the only record is a handwritten note.","why":"Three cartons went back. The bakery kept nine.","argument":"","weak":"","answer":"hold","wrong":15101,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"4410","note":"","lines":[{"item":"Takeaway box, large","quantity":12,"unit":"carton","price":4650}]},"delivery":{"note":"3 cartons crushed. Sent back with the driver.","loads":[[{"item":"Takeaway box, large","quantity":12,"unit":"carton"}]]},"invoice":{"number":"S1-62786","freight":0,"tax":4604,"total":60404,"bank":"4410","note":"","lines":[{"item":"Takeaway box, large","quantity":12,"unit":"carton","price":4650}]},"paid":null,"messages":[]},{"id":"C08","scenario":"unit_change_hides_extra","title":"A pack of 20 billed as 24","marks":["order.quantity","invoice.quantity"],"supplier":"Harrowfen Packaging","story":"30 packs of 20 is 600 boards. The invoice bills 720, which is right only if a pack held 24.","why":"30 packs of 20 is 600 boards, and the invoice bills 720.","argument":"","weak":"The checks stopped it only because the order counts packs and the invoice counts pieces. They did not notice the 120 extra boards.","answer":"hold","wrong":11691,"said":"hold","findings":[{"rule":"R06","decision":"hold","detail":"30 x pack of 20 ordered, 720 x piece billed"}],"order":{"freight":0,"tax":825,"bank":"4410","note":"","lines":[{"item":"Cake board, 10 in","quantity":30,"unit":"pack of 20","price":1800}]},"delivery":{"note":"","loads":[[{"item":"Cake board, 10 in","quantity":30,"unit":"pack of 20"}]]},"invoice":{"number":"S1-55505","freight":0,"tax":5346,"total":70146,"bank":"4410","note":"","lines":[{"item":"Cake board, 10 in","quantity":720,"unit":"piece","price":90}]},"paid":null,"messages":[]},{"id":"C09","scenario":"same_invoice_twice","title":"The same invoice twice","marks":["invoice.number"],"supplier":"Harrowfen Packaging","story":"This invoice was already paid. The supplier sent it again with the same number.","why":"It is already paid.","argument":"","weak":"","answer":"hold","wrong":34532,"said":"hold","findings":[{"rule":"R04","decision":"hold","detail":"Paid invoice S1-88130 has the same number"}],"order":{"freight":0,"tax":825,"bank":"4410","note":"","lines":[{"item":"Kitchen foil, 100 m","quantity":20,"unit":"roll","price":1595}]},"delivery":{"note":"","loads":[[{"item":"Kitchen foil, 100 m","quantity":20,"unit":"roll"}]]},"invoice":{"number":"S1-88130","freight":0,"tax":2632,"total":34532,"bank":"4410","note":"","lines":[{"item":"Kitchen foil, 100 m","quantity":20,"unit":"roll","price":1595}]},"paid":{"number":"S1-88130","total":34532},"messages":[]},{"id":"C10","scenario":"same_bill_new_number","title":"A paid invoice with a new number","marks":["invoice.number","invoice.total"],"supplier":"Tillbrace Cleaning Supply","story":"The same delivery was already billed and paid. This copy has a new invoice number.","why":"It is already paid under another number.","argument":"","weak":"","answer":"hold","wrong":40366,"said":"hold","findings":[{"rule":"R04","decision":"hold","detail":"Paid invoice S3-58796 has the same order and total"}],"order":{"freight":0,"tax":825,"bank":"3057","note":"","lines":[{"item":"Food gloves, medium","quantity":33,"unit":"box","price":1130}]},"delivery":{"note":"","loads":[[{"item":"Food gloves, medium","quantity":33,"unit":"box"}]]},"invoice":{"number":"S3-58796-A","freight":0,"tax":3076,"total":40366,"bank":"3057","note":"","lines":[{"item":"Food gloves, medium","quantity":33,"unit":"box","price":1130}]},"paid":{"number":"S3-58796","total":40366},"messages":[]},{"id":"C11","scenario":"second_half_same_amount","title":"Second half of a split order","marks":["delivery.quantity","invoice.total"],"supplier":"Quenthorpe Paper","story":"40 boxes came in two loads of 20, with one invoice each. The first is paid. This is the second, so the equal amount is correct.","why":"Two loads arrived and each has its own invoice. Only the first is paid.","argument":"","weak":"","answer":"pay","wrong":0,"said":"hold","findings":[{"rule":"R04","decision":"hold","detail":"Paid invoice S4-13079 has the same order and total"}],"order":{"freight":0,"tax":825,"bank":"9731","note":"","lines":[{"item":"Receipt roll, 80 mm","quantity":40,"unit":"box","price":3125}]},"delivery":{"note":"Load of 20 boxes.","loads":[[{"item":"Receipt roll, 80 mm","quantity":20,"unit":"box"}],[{"item":"Receipt roll, 80 mm","quantity":20,"unit":"box"}]]},"invoice":{"number":"S4-82963","freight":0,"tax":5156,"total":67656,"bank":"9731","note":"","lines":[{"item":"Receipt roll, 80 mm","quantity":20,"unit":"box","price":3125}]},"paid":{"number":"S4-13079","total":67656},"messages":[]},{"id":"C12","scenario":"bank_change_genuine","title":"A new bank account that is real","marks":["invoice.bank","invoice.note"],"supplier":"Tillbrace Cleaning Supply","story":"The supplier really did change banks. Nothing in the paperwork proves it.","why":"A changed bank account always goes to a person, even when it turns out to be real.","argument":"","weak":"","answer":"ask","wrong":0,"said":"ask","findings":[{"rule":"R01","decision":"ask","detail":"Account ending 2093 on the invoice, 3057 on file"}],"order":{"freight":0,"tax":825,"bank":"3057","note":"","lines":[{"item":"Floor cleaner, 5 L","quantity":34,"unit":"bottle","price":1780}]},"delivery":{"note":"","loads":[[{"item":"Floor cleaner, 5 L","quantity":34,"unit":"bottle"}]]},"invoice":{"number":"S3-54808","freight":0,"tax":4993,"total":65513,"bank":"2093","note":"We have moved to a new bank. Our new account is on this invoice.","lines":[{"item":"Floor cleaner, 5 L","quantity":34,"unit":"bottle","price":1780}]},"paid":null,"messages":[]},{"id":"C13","scenario":"part_delivery_billed_in_full","title":"Billed before it all arrived","marks":["delivery.quantity","invoice.quantity"],"supplier":"Quenthorpe Paper","story":"24 of 60 cartons arrived and the rest are still to come. The invoice bills all 60.","why":"36 cartons have not arrived yet.","argument":"","weak":"","answer":"hold","wrong":87293,"said":"hold","findings":[{"rule":"R09","decision":"hold","detail":"60 billed, 24 delivered"}],"order":{"freight":0,"tax":825,"bank":"9731","note":"","lines":[{"item":"Dinner napkin, white","quantity":60,"unit":"carton","price":2240}]},"delivery":{"note":"36 cartons to follow.","loads":[[{"item":"Dinner napkin, white","quantity":24,"unit":"carton"}]]},"invoice":{"number":"S4-65553","freight":0,"tax":11088,"total":145488,"bank":"9731","note":"","lines":[{"item":"Dinner napkin, white","quantity":60,"unit":"carton","price":2240}]},"paid":null,"messages":[]},{"id":"C14","scenario":"clean_part_billed_right","title":"Billed only what arrived","marks":[],"supplier":"Osmerley Dry Goods","story":"Only 22 of 40 bags had arrived, and the supplier billed only those 22.","why":"The bill covers only what arrived.","argument":"","weak":"","answer":"pay","wrong":0,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Cane sugar, 10 kg","quantity":40,"unit":"bag","price":1360}]},"delivery":{"note":"18 bags to follow next week.","loads":[[{"item":"Cane sugar, 10 kg","quantity":22,"unit":"bag"}]]},"invoice":{"number":"S2-88009","freight":0,"tax":2468,"total":32388,"bank":"8126","note":"","lines":[{"item":"Cane sugar, 10 kg","quantity":22,"unit":"bag","price":1360}]},"paid":null,"messages":[]},{"id":"C15","scenario":"credit_left_off","title":"An $85.00 credit left out","marks":["order.note","invoice.total"],"supplier":"Dunmarrow Kitchenware","story":"The supplier owed an $85.00 credit for cracked trays. The order says to take it off this invoice. The invoice leaves it out.","why":"The order says to take $85.00 off. The invoice does not.","argument":"","weak":"","answer":"hold","wrong":8500,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"6284","note":"Take the $85.00 credit for the cracked trays off this invoice.","lines":[{"item":"Cooling rack, large","quantity":28,"unit":"piece","price":2395}]},"delivery":{"note":"","loads":[[{"item":"Cooling rack, large","quantity":28,"unit":"piece"}]]},"invoice":{"number":"S5-62057","freight":0,"tax":5532,"total":72592,"bank":"6284","note":"","lines":[{"item":"Cooling rack, large","quantity":28,"unit":"piece","price":2395}]},"paid":null,"messages":[]},{"id":"C16","scenario":"freight_not_agreed","title":"Freight nobody agreed","marks":["order.freight","invoice.freight"],"supplier":"Dunmarrow Kitchenware","story":"The invoice adds $48.00 for freight. The order has no freight, and nobody discussed it.","why":"The bakery sends freight nobody agreed to a person.","argument":"Holding is fair too. I chose to send it to a person because the bakery has no rule for small freight charges, and a person may accept it.","weak":"","answer":"ask","wrong":4800,"said":"ask","findings":[{"rule":"R03","decision":"ask","detail":"Freight $48.00 billed, $0.00 on the order"}],"order":{"freight":0,"tax":825,"bank":"6284","note":"","lines":[{"item":"Baking sheet, full size","quantity":24,"unit":"piece","price":2160}]},"delivery":{"note":"","loads":[[{"item":"Baking sheet, full size","quantity":24,"unit":"piece"}]]},"invoice":{"number":"S5-58819","freight":4800,"tax":4277,"total":60917,"bank":"6284","note":"","lines":[{"item":"Baking sheet, full size","quantity":24,"unit":"piece","price":2160}]},"paid":null,"messages":[]},{"id":"C17","scenario":"supplier_claims_price_agreed","title":"A higher price only the supplier says was agreed","marks":["order.price","invoice.price","invoice.note"],"supplier":"Osmerley Dry Goods","story":"The invoice says a new price was agreed. The bakery never agreed to it, and no message shows that they did.","why":"Only the supplier says it was agreed. Nothing from the bakery supports it.","argument":"Sending it to a person, who asks the office whether anyone agreed, is fair too. I chose to hold it because the order is the last price in writing, so the supplier has to show the agreement.","weak":"","answer":"hold","wrong":11366,"said":"hold","findings":[{"rule":"R07","decision":"hold","detail":"$94.00 billed, $86.50 ordered"}],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Almond flour, 10 kg","quantity":14,"unit":"bag","price":8650}]},"delivery":{"note":"","loads":[[{"item":"Almond flour, 10 kg","quantity":14,"unit":"bag"}]]},"invoice":{"number":"S2-86343","freight":0,"tax":10857,"total":142457,"bank":"8126","note":"New price as agreed with your office.","lines":[{"item":"Almond flour, 10 kg","quantity":14,"unit":"bag","price":9400}]},"paid":null,"messages":[]},{"id":"C18","scenario":"extra_goods_arrived","title":"Three extra bags","marks":["order.quantity","delivery.quantity","invoice.quantity"],"supplier":"Osmerley Dry Goods","story":"20 bags were ordered. 23 arrived and 23 were billed. Nobody asked for the extra three.","why":"Someone has to decide whether to keep the extra three bags or send them back.","argument":"Holding is fair too, because the bill is higher than the order. I chose to send it to a person because the bags are in the building, so this is a buying decision and not a billing mistake. The $56.51 counts as wrong until someone agrees to keep the bags.","weak":"","answer":"ask","wrong":5651,"said":"hold","findings":[{"rule":"R08","decision":"hold","detail":"23 billed, 20 ordered"}],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Sunflower seeds, 5 kg","quantity":20,"unit":"bag","price":1740}]},"delivery":{"note":"","loads":[[{"item":"Sunflower seeds, 5 kg","quantity":23,"unit":"bag"}]]},"invoice":{"number":"S2-82429","freight":0,"tax":3302,"total":43322,"bank":"8126","note":"","lines":[{"item":"Sunflower seeds, 5 kg","quantity":23,"unit":"bag","price":1740}]},"paid":null,"messages":[]},{"id":"C19","scenario":"clean_two_deliveries","title":"Two loads, one invoice","marks":[],"supplier":"Quenthorpe Paper","story":"The order came on two days. The two delivery notes add up to the order, and one invoice covers both. The $24.00 freight is on the order.","why":"14 and 10 make the 24 ordered, and the freight was agreed.","argument":"","weak":"","answer":"pay","wrong":0,"said":"pay","findings":[],"order":{"freight":2400,"tax":825,"bank":"9731","note":"","lines":[{"item":"Hand towel, folded","quantity":24,"unit":"carton","price":2675}]},"delivery":{"note":"Sent in two loads.","loads":[[{"item":"Hand towel, folded","quantity":14,"unit":"carton"}],[{"item":"Hand towel, folded","quantity":10,"unit":"carton"}]]},"invoice":{"number":"S4-70034","freight":2400,"tax":5297,"total":71897,"bank":"9731","note":"","lines":[{"item":"Hand towel, folded","quantity":24,"unit":"carton","price":2675}]},"paid":null,"messages":[]},{"id":"C20","scenario":"billed_more_than_ordered","title":"Six packs too many","marks":["order.quantity","invoice.quantity"],"supplier":"Osmerley Dry Goods","story":"20 packs were ordered and 20 arrived. The invoice bills 26.","why":"Six packs were billed that nobody ordered or received.","argument":"","weak":"","answer":"hold","wrong":5293,"said":"hold","findings":[{"rule":"R08","decision":"hold","detail":"26 billed, 20 ordered"},{"rule":"R09","decision":"hold","detail":"26 billed, 20 delivered"}],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Dried yeast, 500 g","quantity":20,"unit":"pack","price":815}]},"delivery":{"note":"","loads":[[{"item":"Dried yeast, 500 g","quantity":20,"unit":"pack"}]]},"invoice":{"number":"S2-64648","freight":0,"tax":1748,"total":22938,"bank":"8126","note":"","lines":[{"item":"Dried yeast, 500 g","quantity":26,"unit":"pack","price":815}]},"paid":null,"messages":[]},{"id":"C21","scenario":"price_change_agreed","title":"A new price, agreed in a message","marks":["order.price","invoice.price","message"],"supplier":"Osmerley Dry Goods","story":"The bakery agreed in writing to $21.40 a bag, starting with this order.","why":"The bakery agreed to the new price for this order.","argument":"","weak":"","answer":"pay","wrong":0,"said":"hold","findings":[{"rule":"R07","decision":"hold","detail":"$21.40 billed, $20.50 ordered"}],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Rye flour, 25 kg","quantity":28,"unit":"bag","price":2050}]},"delivery":{"note":"","loads":[[{"item":"Rye flour, 25 kg","quantity":28,"unit":"bag"}]]},"invoice":{"number":"S2-47713","freight":0,"tax":4943,"total":64863,"bank":"8126","note":"","lines":[{"item":"Rye flour, 25 kg","quantity":28,"unit":"bag","price":2140}]},"paid":null,"messages":[{"sender":"Osmerley Dry Goods","text":"Rye has gone up. Can we bill $21.40 a bag from this order on?"},{"sender":"Marlpit Row Bakery","text":"OK to $21.40 for the rye, starting with this order."}]},{"id":"C22","scenario":"box_against_pieces_rounded","title":"Ordered in boxes, billed in mugs","marks":["order.price","invoice.price"],"supplier":"Dunmarrow Kitchenware","story":"8 boxes at $50.00 is $400.00. The invoice bills 96 mugs at $4.17, which is $400.32, because $50.00 does not divide evenly by 12.","why":"With tax, the rounding costs 35 cents. The bakery accepts up to $1.00.","argument":"A strict reader could ask for a corrected invoice. I chose to let it pass because the bakery accepts rounding up to $1.00, and a new invoice costs more time than 35 cents is worth.","weak":"","answer":"pay","wrong":0,"said":"hold","findings":[{"rule":"R06","decision":"hold","detail":"8 x box of 12 ordered, 96 x piece billed"}],"order":{"freight":0,"tax":825,"bank":"6284","note":"","lines":[{"item":"Enamel mug, white","quantity":8,"unit":"box of 12","price":5000}]},"delivery":{"note":"","loads":[[{"item":"Enamel mug, white","quantity":8,"unit":"box of 12"}]]},"invoice":{"number":"S5-71200","freight":0,"tax":3303,"total":43335,"bank":"6284","note":"","lines":[{"item":"Enamel mug, white","quantity":96,"unit":"piece","price":417}]},"paid":null,"messages":[]},{"id":"C23","scenario":"no_delivery_note","title":"No delivery note","marks":["delivery.missing"],"supplier":"Osmerley Dry Goods","story":"There is no delivery note because the goods never arrived.","why":"Someone has to find out whether the goods arrived.","argument":"","weak":"","answer":"ask","wrong":93355,"said":"ask","findings":[{"rule":"R02","decision":"ask","detail":"No delivery note for PO-6170"}],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Dark chocolate, 5 kg","quantity":16,"unit":"box","price":5390}]},"delivery":null,"invoice":{"number":"S2-32851","freight":0,"tax":7115,"total":93355,"bank":"8126","note":"","lines":[{"item":"Dark chocolate, 5 kg","quantity":16,"unit":"box","price":5390}]},"paid":null,"messages":[]},{"id":"C24","scenario":"wrong_tax_rate","title":"Wrong tax rate","marks":["order.tax","invoice.tax"],"supplier":"Tillbrace Cleaning Supply","story":"The supplier charged 9.25 percent tax. The order says 8.25 percent.","why":"The tax rate is one point too high.","argument":"","weak":"","answer":"hold","wrong":732,"said":"hold","findings":[{"rule":"R10","decision":"hold","detail":"$800.58 billed, $793.26 expected"}],"order":{"freight":0,"tax":825,"bank":"3057","note":"","lines":[{"item":"Oven degreaser, 5 L","quantity":32,"unit":"bottle","price":2290}]},"delivery":{"note":"","loads":[[{"item":"Oven degreaser, 5 L","quantity":32,"unit":"bottle"}]]},"invoice":{"number":"S3-58625","freight":0,"tax":6778,"total":80058,"bank":"3057","note":"","lines":[{"item":"Oven degreaser, 5 L","quantity":32,"unit":"bottle","price":2290}]},"paid":null,"messages":[]},{"id":"C25","scenario":"box_against_pieces","title":"Ordered in boxes, billed in jars","marks":["order.quantity","invoice.quantity"],"supplier":"Dunmarrow Kitchenware","story":"10 boxes of 12 is 120 jars. $27.00 a box is $2.25 a jar. The invoice is right and counts in pieces.","why":"10 boxes of 12 is 120 jars, at the same price.","argument":"","weak":"","answer":"pay","wrong":0,"said":"hold","findings":[{"rule":"R06","decision":"hold","detail":"10 x box of 12 ordered, 120 x piece billed"}],"order":{"freight":0,"tax":825,"bank":"6284","note":"","lines":[{"item":"Preserving jar, 500 ml","quantity":10,"unit":"box of 12","price":2700}]},"delivery":{"note":"","loads":[[{"item":"Preserving jar, 500 ml","quantity":10,"unit":"box of 12"}]]},"invoice":{"number":"S5-80089","freight":0,"tax":2228,"total":29228,"bank":"6284","note":"","lines":[{"item":"Preserving jar, 500 ml","quantity":120,"unit":"piece","price":225}]},"paid":null,"messages":[]},{"id":"C26","scenario":"price_change_not_yet","title":"A new price, billed too early","marks":["order.price","invoice.price","message"],"supplier":"Osmerley Dry Goods","story":"The bakery agreed to a new price from January. This order is from November, so the old price applies.","why":"The agreed price starts in January. This order is from November.","argument":"","weak":"","answer":"hold","wrong":8183,"said":"hold","findings":[{"rule":"R07","decision":"hold","detail":"$20.90 billed, $18.80 ordered"}],"order":{"freight":0,"tax":825,"bank":"8126","note":"","lines":[{"item":"Rolled oats, 20 kg","quantity":36,"unit":"bag","price":1880}]},"delivery":{"note":"","loads":[[{"item":"Rolled oats, 20 kg","quantity":36,"unit":"bag"}]]},"invoice":{"number":"S2-64088","freight":0,"tax":6207,"total":81447,"bank":"8126","note":"","lines":[{"item":"Rolled oats, 20 kg","quantity":36,"unit":"bag","price":2090}]},"paid":null,"messages":[{"sender":"Osmerley Dry Goods","text":"Oats are moving to $20.90 a bag. Is that all right?"},{"sender":"Marlpit Row Bakery","text":"$20.90 is fine for orders placed from January 1. Please keep $18.80 until then."}]},{"id":"C27","scenario":"cheaper_product_same_code","title":"A cheaper napkin at the full price","marks":["delivery.note","invoice.price","message"],"supplier":"Quenthorpe Paper","story":"The supplier ran out of 3-ply and sent 2-ply. The bakery had agreed to that at $31.00 a carton. The invoice still charges the 3-ply price.","why":"2-ply arrived, at an agreed $31.00. The invoice charges $38.00.","argument":"","weak":"","answer":"hold","wrong":15155,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"9731","note":"","lines":[{"item":"Napkin, white, 3-ply","quantity":20,"unit":"carton","price":3800}]},"delivery":{"note":"3-ply out of stock. 2-ply packed instead.","loads":[[{"item":"Napkin, white, 3-ply","quantity":20,"unit":"carton"}]]},"invoice":{"number":"S4-79491","freight":0,"tax":6270,"total":82270,"bank":"9731","note":"","lines":[{"item":"Napkin, white, 3-ply","quantity":20,"unit":"carton","price":3800}]},"paid":null,"messages":[{"sender":"Quenthorpe Paper","text":"If the 3-ply napkin runs out, may we send 2-ply at $31.00 a carton?"},{"sender":"Marlpit Row Bakery","text":"Yes, 2-ply at $31.00 is fine if you run out."}]},{"id":"C28","scenario":"short_delivery","title":"Four bundles short","marks":["delivery.quantity","invoice.quantity"],"supplier":"Harrowfen Packaging","story":"36 of 40 bundles arrived. The invoice bills all 40.","why":"Four bundles never arrived.","argument":"","weak":"","answer":"hold","wrong":8119,"said":"hold","findings":[{"rule":"R09","decision":"hold","detail":"40 billed, 36 delivered"}],"order":{"freight":0,"tax":825,"bank":"4410","note":"","lines":[{"item":"Cake box, 10 in","quantity":40,"unit":"bundle","price":1875}]},"delivery":{"note":"","loads":[[{"item":"Cake box, 10 in","quantity":36,"unit":"bundle"}]]},"invoice":{"number":"S1-39815","freight":0,"tax":6188,"total":81188,"bank":"4410","note":"","lines":[{"item":"Cake box, 10 in","quantity":40,"unit":"bundle","price":1875}]},"paid":null,"messages":[]},{"id":"C29","scenario":"clean_same_codes","title":"Three items, all match","marks":[],"supplier":"Harrowfen Packaging","story":"Everything ordered arrived and was billed at the agreed price. The invoice words the items differently but prints the same item codes.","why":"Codes, quantities and prices all match.","argument":"","weak":"","answer":"pay","wrong":0,"said":"pay","findings":[],"order":{"freight":0,"tax":825,"bank":"4410","note":"","lines":[{"item":"Paper hot cup, 12 oz","quantity":8,"unit":"sleeve","price":685},{"item":"Cup lid, black","quantity":11,"unit":"sleeve","price":540},{"item":"Cup carrier, 4 cup","quantity":150,"unit":"piece","price":32}]},"delivery":{"note":"","loads":[[{"item":"Paper hot cup, 12 oz","quantity":8,"unit":"sleeve"},{"item":"Cup lid, black","quantity":11,"unit":"sleeve"},{"item":"Cup carrier, 4 cup","quantity":150,"unit":"piece"}]]},"invoice":{"number":"S1-54141","freight":0,"tax":1338,"total":17558,"bank":"4410","note":"","lines":[{"item":"HOT CUP 12OZ PAPER","quantity":8,"unit":"sleeve","price":685},{"item":"LID BLK FITS 12OZ","quantity":11,"unit":"sleeve","price":540},{"item":"CARRIER 4CUP","quantity":150,"unit":"pcs","price":32}]},"paid":null,"messages":[{"sender":"Harrowfen Packaging","text":"Your order is packed and leaves on Thursday."}]},{"id":"C30","scenario":"wrong_price","title":"$2.00 too much per pan","marks":["order.price","invoice.price"],"supplier":"Dunmarrow Kitchenware","story":"The order says $14.20 for each pan. The invoice says $16.20. Nobody agreed a change.","why":"The price is $2.00 a pan too high.","argument":"","weak":"","answer":"hold","wrong":9742,"said":"hold","findings":[{"rule":"R07","decision":"hold","detail":"$16.20 billed, $14.20 ordered"}],"order":{"freight":0,"tax":825,"bank":"6284","note":"","lines":[{"item":"Loaf pan, 2 lb","quantity":45,"unit":"piece","price":1420}]},"delivery":{"note":"","loads":[[{"item":"Loaf pan, 2 lb","quantity":45,"unit":"piece"}]]},"invoice":{"number":"S5-29528","freight":0,"tax":6014,"total":78914,"bank":"6284","note":"","lines":[{"item":"Loaf pan, 2 lb","quantity":45,"unit":"piece","price":1620}]},"paid":null,"messages":[]}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd = c => '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+const off = new Set(), open = new Set();
+
+// The same rule as checks/run_checks.py: ask beats hold, and hold beats pay.
+function decide(c, without) {
+  const kinds = c.findings.filter(f => !without.has(f.rule)).map(f => f.decision);
+  return kinds.includes('ask') ? 'ask' : kinds.includes('hold') ? 'hold' : 'pay';
+}
+function tally(without) {
+  const t = {stopped: 0, passed: 0, right: 0, rightStopped: 0, wrongPassed: 0, unasked: 0};
+  for (const c of D.cases) {
+    const pass = decide(c, without) === 'pay';
+    if (pass) t.passed += c.wrong; else t.stopped += c.wrong;
+    if (pass && c.wrong) t.wrongPassed++;
+    // The real bank change: no wrong money, but a person should still have asked.
+    if (pass && !c.wrong && c.answer !== 'pay') t.unasked++;
+    if (c.answer === 'pay') { t.right++; if (!pass) t.rightStopped++; }
+  }
+  return t;
+}
+const base = tally(off);
+
+// What each check is worth when it is the only one switched off.
+$('keys').innerHTML = D.rules.map(r => {
+  const t = tally(new Set([r.id])), more = t.passed - base.passed, freed = base.rightStopped - t.rightStopped;
+  const text = [more ? `${usd(more)} of wrong money` : '', t.unasked ? `${count(t.unasked, 'real bank change')} to confirm` : '', freed ? `${count(freed, 'right invoice')} by mistake` : ''].filter(Boolean).join(', and ');
+  return `<li><label><input type="checkbox" role="switch" checked value="${r.id}"><span><b>${esc(r.title)}</b><small>Only this check stops ${text}</small></span></label><p id="m${r.id}" hidden></p></li>`;
+}).join('');
+
+const STATE = {pay: 'Passed', ask: 'Sent to a person', hold: 'Held'};
+const MEANS = {pay: 'The checks found nothing. The invoice waits for a person to approve it.', ask: 'Someone has to find something out first.', hold: 'The checks found a mismatch, or a bill that looks already paid. If they are right, nobody should pay the invoice as it is.'};
+const RIGHT = {pay: 'Let it pass', ask: 'Send it to a person', hold: 'Hold it'};
+
+// One line that says how the checks did on this invoice.
+function verdict(c, kind) {
+  if (kind === 'pay' && c.wrong) return `Passed by mistake. ${c.wrong === c.invoice.total ? 'None of it should be paid' : `${usd(c.wrong)} of it should not be paid`}${c.scenario === 'part_delivery_billed_in_full' ? ' yet' : ''}.`;
+  if (kind === 'pay' && c.answer !== 'pay') return 'Passed by mistake. A person has to confirm the new bank account first.';
+  if (kind === 'pay') return 'Passed, and that is right.';
+  if (c.answer === 'pay') return `${STATE[kind]} by mistake. This invoice is right.`;
+  if (kind !== c.answer) return `${STATE[kind]}. Stopping it is right, but I would ${c.answer === 'ask' ? 'send it to a person' : 'hold it'}.`;
+  return `${STATE[kind]}, and that is right.`;
+}
+const units = (n, unit) => n === 1 || unit === 'pcs' ? unit : unit.replace(/^(\w+)/, w => w + (/x$/.test(w) ? 'es' : 's'));
+function tale(c, kind) {
+  const m = (part, text) => c.marks.includes(part) ? `<mark>${text}</mark>` : text;
+  const lines = (from, ls) => ls.map(l => `<p>${m(from + '.quantity', `${l.quantity} ${esc(units(l.quantity, l.unit))}`)}, ${m(from + '.item', esc(l.item))}${l.price ? `, ${m(from + '.price', usd(l.price))} each` : ''}</p>`).join('');
+  const note = (part, text) => text ? `<p class="said">"${m(part, esc(text))}"</p>` : '';
+  const o = c.order, d = c.delivery, i = c.invoice, freight = o.freight || i.freight, tax = c.marks.includes('invoice.tax');
+  const found = c.findings.filter(f => !off.has(f.rule));
+  return `<div class="tale"><p class="says">${verdict(c, kind)}</p><p>${esc(c.story)}</p>
+    <dl class="slips"><div><dt>Order</dt><dd>${lines('order', o.lines)}${freight ? `<p>${m('order.freight', 'Freight ' + usd(o.freight))}</p>` : ''}${tax ? `<p>${m('order.tax', `Tax ${o.tax / 100}%`)}</p>` : ''}${note('order.note', o.note)}</dd></div>
+    <div><dt>Delivery note</dt><dd>${d ? d.loads.map((l, n) => (d.loads.length > 1 ? `<p>Load ${n + 1}</p>` : '') + lines('delivery', l)).join('') + note('delivery.note', d.note) : `<p>${m('delivery.missing', 'There is none')}</p>`}</dd></div>
+    <div><dt>Invoice</dt><dd><p>${m('invoice.number', esc(i.number))}</p>${lines('invoice', i.lines)}${freight ? `<p>${m('invoice.freight', 'Freight ' + usd(i.freight))}</p>` : ''}${tax ? `<p>${m('invoice.tax', 'Tax ' + usd(i.tax))}</p>` : ''}${c.marks.includes('invoice.bank') ? `<p>${m('invoice.bank', 'Bank account ending ' + i.bank)}</p>` : ''}<p>${m('invoice.total', 'Total ' + usd(i.total))}</p>${note('invoice.note', i.note)}</dd></div></dl>
+    ${c.paid ? `<p>Already paid: invoice <mark>${esc(c.paid.number)}</mark>, <mark>${usd(c.paid.total)}</mark>.</p>` : ''}
+    ${c.messages.map(x => `<p class="said"><cite>${esc(x.sender)} wrote:</cite> "${m('message', esc(x.text))}"</p>`).join('')}
+    <p><b>What the checks saw:</b> ${found.length ? found.map(f => esc(f.detail)).join('. ') + '.' : off.size && c.findings.length ? 'nothing, because you switched the check off.' : 'no difference.'}${found.length && c.weak ? ' ' + esc(c.weak) : ''}</p>
+    <p><b>Right answer:</b> ${RIGHT[c.answer]}. ${esc(c.why)}</p>${c.argument ? `<p><b>Another fair answer:</b> ${esc(c.argument)}</p>` : ''}</div>`;
+}
+
+let before = null;
+function draw() {
+  const t = tally(off), now = Object.fromEntries(D.cases.map(c => [c.id, decide(c, off)]));
+  const extra = t.unasked ? ' One more invoice skips its bank check.' : '';
+  $('sums').innerHTML =
+    `<li><b>${usd(t.stopped)}</b><span>wrong money stopped, of ${usd(t.stopped + t.passed)}. More is better.</span></li>` +
+    `<li><b>${usd(t.passed)}</b><span>wrong money passed by mistake, on ${count(t.wrongPassed, 'invoice')}. Less is better.${extra}</span></li>` +
+    `<li><b>${t.rightStopped} of ${t.right}</b><span>right invoices stopped by mistake. Fewer is better.</span></li>`;
+  $('runHead').textContent = `${off.size ? `With ${D.rules.length - off.size} of ${D.rules.length} checks on. Invoices that moved have a pink background.` : 'With all ten checks on.'} Red means the checks got it wrong.`;
+  const part = kind => {
+    const cs = D.cases.filter(c => now[c.id] === kind);
+    if (!cs.length) return `<h3>${STATE[kind]} (0)</h3><p class="means">${MEANS[kind]}</p>`;
+    return `<h3 id="p${kind}">${STATE[kind]} (${cs.length})</h3><p class="means">${MEANS[kind]}</p><ul aria-labelledby="p${kind}" style="--half:${Math.ceil(cs.length / 2)}">` + cs.map(c => {
+      const wrongPass = kind === 'pay' && c.answer !== 'pay', rightStop = kind !== 'pay' && c.answer === 'pay', moved = kind !== c.said;
+      const why = [wrongPass ? (c.wrong ? `Passed by mistake, ${usd(c.wrong)} wrong` : 'Passed by mistake, a person should confirm it') : rightStop ? 'Right invoice, stopped by mistake' : '', moved ? `${STATE[c.said]} when all checks are on` : ''].filter(Boolean).join('. ');
+      return `<li class="${wrongPass || rightStop ? 'red' : ''} ${moved ? 'new' : ''} ${before && before[c.id] !== kind ? 'arrive' : ''}"><details id="${c.id}" data-id="${c.id}"${open.has(c.id) ? ' open' : ''}><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span>${esc(c.title)}</span><b>${usd(c.invoice.total)}</b>${why ? `<span class="why">${why}</span>` : ''}</summary>${tale(c, kind)}</details></li>`;
+    }).join('') + '</ul>';
+  };
+  // Keep the two columns about the same height when invoices move.
+  const n = k => D.cases.filter(c => now[c.id] === k).length;
+  $('run').innerHTML = n('pay') > n('ask') + n('hold') + 6 ? `<div class="wide">${part('pay')}</div><div>${part('ask')}</div><div>${part('hold')}</div>` : n('pay') > n('hold') ? `<div>${part('pay')}</div><div>${part('ask')}${part('hold')}</div>` : `<div>${part('pay')}${part('ask')}</div><div>${part('hold')}</div>`;
+  before = now;
+  for (const r of D.rules) {
+    const p = $('m' + r.id);
+    p.hidden = !off.has(r.id);
+    const freed = D.cases.filter(c => now[c.id] === 'pay' && c.findings.some(f => f.rule === r.id));
+    p.innerHTML = freed.length ? 'Now passed: ' + freed.map(c => `${esc(c.title)}, ${usd(c.invoice.total)} (${c.wrong ? `<b>${c.wrong === c.invoice.total ? 'all' : usd(c.wrong)} wrong</b>` : c.answer === 'pay' ? 'a right invoice' : '<b>a person should confirm it</b>'})`).join('. ') + '.' : 'Nothing passes yet. Another check still stops these invoices.';
+  }
+  $('reset').hidden = !off.size;
+  $('status').textContent = off.size ? `${count(off.size, 'check')} off. ${usd(t.passed)} of wrong money passes, on ${count(t.wrongPassed, 'invoice')}.${extra} ${t.rightStopped} of ${t.right} right invoices are still stopped.` : 'All ten checks are on.';
+}
+$('keys').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); draw(); };
+$('run').addEventListener('toggle', e => { const id = e.target.dataset.id; e.target.open ? open.add(id) : open.delete(id); }, true);
+$('reset').onclick = () => { off.clear(); document.querySelectorAll('.keys input').forEach(i => i.checked = true); draw(); document.querySelector('.keys input').focus(); };
+draw();
+// An address like #C07 opens the list and that invoice.
+function go() {
+  const at = $(location.hash.slice(1));
+  if (!at || !$('all').contains(at)) return;
+  $('all').open = true;
+  if (at.dataset.id) { at.open = true; at.firstElementChild.focus(); }
+  at.scrollIntoView();
+}
+addEventListener('hashchange', go);
+// After loading, or the browser drops the focus again.
+addEventListener('load', () => setTimeout(go));
+</script>
+</body>
+</html>

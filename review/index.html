@@ -3,322 +3,773 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Can this change merge? | How I work</title>
-<meta name="description" content="Change the risk, add a commit and see which checks count toward a merge in my AI agent workflow.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Rechecking a change after review | Does the new version still work?</title>
+<meta name="description" content="An invented shop page passed its checks. Then an AI changed it. Run the test and see which mistakes the old result would have missed.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="canonical" href="https://gokselkacar.github.io/how-i-work/review/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rechecking a change after review | Does the new version still work?">
+<meta property="og:description" content="An invented shop page passed its checks. Then an AI changed it. Run the test and see which mistakes the old result would have missed.">
+<meta property="og:url" content="https://gokselkacar.github.io/how-i-work/review/">
+<meta property="og:image" content="https://gokselkacar.github.io/how-i-work/context-separation/share-workflow.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inside my workflow. One drawing shows an AI that may open a work folder but not a personal one. The other shows version 2 of a page, with one check passed and two not done yet.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
-  color-scheme:dark;
-  --bg:#0a111d; --paper:#111e30; --ink:#f2f7fc; --muted:#b5c5d8;
-  --teal:#64e2c7; --gold:#ffd083; --red:#ff9c89; --line:#2d4057; --dim:#405672;
-  --mono:"SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  font:16px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",sans-serif;
-  background:var(--bg); color:var(--ink);
+  color-scheme: light;
+  --paper: #faf8ef; --plate: #f1efdd; --sheet: #fffefa;
+  --ink: #102f2a; --soft: #405f57; --line: #bdcabe;
+  --green: #145941; --tan: #f3dfbd; --rust: #a33c16; --gold: #6f4c04;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 }
-* {box-sizing:border-box}
-body {margin:0; min-height:100vh; background:radial-gradient(ellipse at 76% 20%,#16333658,transparent 55%)}
-main {width:min(90%,1040px); margin:auto; padding:26px 0 40px}
-header,footer {display:flex; align-items:center; justify-content:space-between; gap:16px}
-header {padding-bottom:20px; border-bottom:1px solid var(--line); font-weight:600}
-footer {margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; flex-wrap:wrap}
-.brand {display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); font-size:17px}
-.brand svg {color:var(--teal)}
-a {text-decoration:none; color:var(--teal); text-underline-offset:4px}
-a:hover {text-decoration:underline}
-:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
-h1,h2,h3,p {margin:0}
-h1 {font-size:clamp(33px,4.7vw,53px); line-height:1.1; letter-spacing:-.05em; margin:34px 0 12px; text-wrap:balance}
-h2 {font-size:clamp(23px,2.4vw,28px); line-height:1.2; letter-spacing:-.035em; font-weight:600}
-.intro {font-size:18px; color:var(--muted); max-width:800px}
-@media(max-width:620px) {
-  main {width:calc(100% - 32px); padding:20px 0 30px}
-  header {padding-bottom:16px; font-size:14px}
-  .brand {font-size:15px; gap:7px}
-  h1 {margin:28px 0 12px}
-  .intro {font-size:16px}
-  footer {gap:10px}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, pre, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+svg { display: block; flex: none; }
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #156f9e; outline-offset: 4px; border-radius: 1px; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+button, label { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The same paper, margins and heading as the homepage */
+.page { max-width: 1354px; margin: auto; padding: 0 clamp(20px, 4.5vw, 42px) 56px; container: page / inline-size; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; padding: 14px 0 0; }
+.top a, .top [aria-current] { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+.home { gap: 12px; font-weight: 600; text-decoration: none; }
+.home span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.home:hover span { text-decoration-thickness: 2px; }
+.top nav { margin-left: auto; display: flex; gap: 26px; }
+.top [aria-current] { color: var(--soft); }
+.hello { padding: 34px 0 20px; }
+h1 { font-size: clamp(2.25rem, 5.05cqi, 4rem); line-height: 1.05; letter-spacing: -.036em; }
+.hello p { margin-top: 14px; font-size: 1.25rem; line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+
+/* The demo. Pick one of three, then look at the plate. */
+.tabs { display: flex; gap: 34px; border-bottom: 1px solid var(--line); }
+.tabs button, .tabs span { display: flex; align-items: center; min-height: 48px; padding: 4px 0; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 500; color: var(--soft); line-height: 1.25; }
+.tabs button:hover, .tabs label:hover span { color: var(--green); border-color: var(--line); }
+.tabs [aria-pressed="true"], .tabs [aria-pressed="true"]:hover, .tabs input:checked + span, .tabs label:hover input:checked + span { color: var(--green); border-color: currentColor; font-weight: 600; }
+.tabs label, .choices label { position: relative; }
+.tabs input, .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 50%; top: 50%; margin: 0; }
+input:focus-visible + span { outline: 3px solid #156f9e; outline-offset: 4px; }
+.room { display: grid; gap: 28px 56px; margin-top: 26px; }
+.plate { display: flex; flex-direction: column; min-width: 0; min-height: clamp(22rem, 100vh - 21.5rem, 31rem); padding: 28px; border-radius: 4px; background: var(--plate); }
+.strip { --signal: var(--rust); --wash: var(--tan); border-radius: 3px; background: var(--wash); box-shadow: 0 8px 18px -12px #102f2a55; padding: 18px 24px; }
+.word { font: 500 2.375rem/1.1 var(--serif); letter-spacing: -.03em; color: var(--signal); }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #7d998b; border-radius: 3px; background: var(--sheet); font-size: 1rem; font-weight: 600; line-height: 1.25; color: var(--green); }
+.pill:hover { border-color: var(--green); background: #fff; }
+.solid { background: #164c39; border-color: #164c39; color: #fff; }
+.solid:hover { background: #0d392b; border-color: #0d392b; }
+
+/* The explanation, lower on the page */
+.part { border-top: 1px solid var(--line); padding: 26px 0 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px 40px; }
+.part h2, .part h3 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.part p { max-width: 46em; text-wrap: pretty; }
+.part p + p { margin-top: 12px; }
+.part a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* The way to the other demo, drawn like its card on the homepage */
+.next { margin-top: 44px; }
+.next h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.card { --teal: #14694c; --red: #b0431c; --gold: #a86f10; --bg: var(--paper); display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; gap: 18px 48px; margin-top: 18px; padding: 24px; border: 1px solid var(--line); border-radius: 4px; background: #fdfcf6; color: var(--ink); text-decoration: none; }
+.card .art { width: 100%; height: auto; overflow: visible; }
+.card .art text { font: 500 15px var(--mono); stroke: none; }
+.card .slate { fill: var(--paper); stroke: #9db0a2; }
+.card .ink { fill: var(--ink); } .card .muted { fill: var(--soft); } .card .teal { fill: var(--teal); } .card .red { fill: var(--red); } .card .gold { fill: #875708; }
+.card strong { display: block; font: 500 1.25rem/1.25 var(--serif); letter-spacing: -.012em; color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.card strong + span { display: block; margin-top: 7px; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+footer { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 26px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+
+@container page (max-width: 60em) {
+  .room { column-gap: 32px; }
+  .part { column-gap: 32px; }
+}
+@container page (max-width: 51em) {
+  .plate { min-height: 21rem; }
+}
+@container page (max-width: 38em) {
+  .hello { padding: 10px 0 12px; }
+  h1 { font-size: clamp(1.875rem, 10cqi, 2.375rem); }
+  .hello p { margin-top: 10px; font-size: 1.0625rem; }
+  .top { padding-top: 6px; column-gap: 16px; }
+  .tabs { gap: 14px; justify-content: space-between; }
+  .tabs button, .tabs span { font-size: 1rem; }
+  .room { margin-top: 20px; gap: 20px; }
+  .plate { min-height: 0; padding: 20px 14px 14px; }
+  .strip { padding: 14px 16px 16px; }
+  .word { font-size: 1.875rem; }
+  .part { grid-template-columns: minmax(0, 1fr); padding: 22px 0 26px; }
+  .part h2, .part h3, .next h2 { font-size: 1.5rem; }
+  .card { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 16px; }
+  .card .art text { font-size: 17.8px; }
+  .card .art g text { transform: translateX(-6px); }
+  .card .art rect ~ text { transform: translateX(3px); }
+}
+/* 320 px, or large text on a narrow screen */
+@container page (max-width: 19.9em) {
+  .top { column-gap: 10px; }
+  .home { gap: 8px; }
+  .top a, .top [aria-current] { font-size: .9375rem; }
+  .tabs { gap: 10px; }
+  .tabs button, .tabs span { font-size: .9375rem; }
+  .card .art text { font: 500 22.4px var(--sans); }
 }
 
-[hidden] {display:none !important}
-button,input {font:inherit}
-button {cursor:pointer; color:var(--ink); border:1px solid #4a617b; border-radius:9px; background:#142134; padding:10px 16px; font-weight:600; line-height:1.35; min-height:44px}
-button:hover {border-color:var(--teal)}
-button:active {background:#203342}
-button.solid {color:#092019; background:var(--teal); border-color:var(--teal)}
-button.solid:hover {background:#9efbe3}
-input[type=checkbox],input[type=range] {accent-color:var(--teal); cursor:pointer; margin:0}
-input[type=checkbox] {width:19px; height:19px; flex-shrink:0}
-.choices {display:flex; border:1px solid var(--line); border-radius:12px; padding:4px; background:#09131f; gap:4px}
-.choices label {flex:1; cursor:pointer; position:relative; display:flex}
-.choices span {display:flex; align-items:center; justify-content:center; min-height:43px; font-weight:600; border-radius:8px; padding:8px 14px; width:100%; text-align:center; line-height:1.25}
-.choices input {position:absolute; opacity:0; width:1px; height:1px}
-.choices input:checked+span {background:#25413f; color:#86f2d9; box-shadow:inset 0 0 0 1px #3e8b80}
-.choices input:focus-visible+span {outline:3px solid var(--gold); outline-offset:2px}
-.choices label:hover span {background-color:#1b3443}
-.panel {margin:28px 0; border:1px solid #344a62; border-radius:18px; background:linear-gradient(120deg,#121f31,#10232c); padding:26px 28px}
-.panel h2 {font-size:24px}
-.bodycopy {color:var(--muted); margin-top:8px; max-width:810px}
-.bodycopy strong {color:var(--ink)}
-aside h2 {font-size:21px}
-aside a,.bodycopy a {text-decoration:underline}
-.pos {color:var(--teal)}
-.wait {color:var(--gold)}
-.fail {color:var(--red)}
-code,.mono {font-family:var(--mono); font-size:.9em}
-@media(max-width:760px) {
-  .panel {padding:20px; margin:24px 0}
-  .choices {font-size:15px; width:100%}
-  .choices span {padding:8px 10px}
+/* Movement. The plate answers the pointer, as on the homepage. It does not lift, because it is not a link. */
+@media (hover: hover) {
+  .plate:hover { background: #ebe9d2; }
+  .card:hover { border-color: var(--green); background: #fff; }
 }
-@media(max-width:490px) {
-  .panel {padding:17px 15px; border-radius:15px}
-  .choices {font-size:14px}
-  .choices span {padding:8px 6px}
-  button {padding:9px 12px; font-size:15px}
-  .panel h2 {font-size:22px}
+@media (prefers-reduced-motion: no-preference) {
+  .plate { transition: background-color .25s ease; }
+  .tabs button, .tabs span, .pill, .choices span { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+  .icon, .strip, .box { transition: transform .45s cubic-bezier(.2,.8,.3,1.2), background-color .25s ease; }
+  .card { transition: transform .24s ease, border-color .2s ease, background-color .2s ease; }
 }
-.controls,.controls>div,.challenge,.model-actions,.commits,.bar {display:flex; align-items:center; gap:12px}
-.controls {justify-content:space-between}
-.bar {border:1px solid #344a61; border-radius:14px; background:#0b1624; margin:22px 0 8px; padding:22px 24px; gap:34px}
-.commits {flex-shrink:0; color:var(--gold); justify-content:center; gap:5px; min-width:32%}
-.commits div {display:flex; flex-direction:column; align-items:center; gap:6px; font:13px/1.3 var(--mono)}
-.commits div:first-child {color:var(--muted)}
-.commits svg {width:clamp(74px,9vw,132px); margin-bottom:21px}
-.node {display:grid; place-items:center; width:48px; height:48px; border-radius:50%; font:600 19px/1 var(--mono); color:inherit; border:2px solid currentColor; background:#182839}
-.now {background:#33291f}
-.ready .now {background:#143633}
-.ready .commits,.ready h2 {color:var(--teal)}
-.stopped .commits,.stopped h2 {color:var(--red)}
-.verdict {border-left:1px solid #374a60; padding-left:32px; flex:1}
-.sr-only {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; white-space:nowrap; clip-path:inset(50%)}
-.verdict h2 {font-size:clamp(22px,2.5vw,28px)}
-.bar:not(.ready):not(.stopped) .verdict h2 {color:var(--gold)}
-#why {margin-top:5px; color:var(--muted); font-size:15px}
-.checks {list-style:none; margin:0; padding:0}
-.checks li {display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:15px; padding:16px 0; border-bottom:1px solid #324659}
-h3 {font-size:18px; font-weight:600; line-height:1.25; letter-spacing:-.02em}
-li p {color:var(--muted); font-size:15px; margin-top:4px}
-.checks button {font-size:15px}
-button[aria-disabled="true"] {background:#152f33; color:#8beeda; border-color:#366e6a; cursor:default}
-.indicator {border:1.5px solid currentColor; font:bold 15px/1 var(--mono); border-radius:50%; height:26px; width:26px; display:grid; place-items:center; color:var(--gold)}
-.ok .indicator {color:var(--teal); background:#143235}
-.no .indicator {color:var(--red); background:#3d2423}
-.skip .indicator {color:var(--muted)}
-.challenge {margin:13px 0; gap:12px 30px; flex-wrap:wrap}
-.challenge label {display:flex; gap:10px; align-items:center; cursor:pointer; min-height:44px}
-.controls {gap:14px; padding-top:15px; border-top:1px solid #324659}
-.controls .mono {font-size:12px; color:var(--muted)}
-@media(prefers-reduced-motion:no-preference) {
-  .ok .indicator {animation:pop .38s ease-out}
-  .now {transition:background .2s, color .2s}
-  .commit .commits circle {animation:slide .65s ease-out}
-  .commit .now {animation:pop .43s .26s ease-out both}
-  @keyframes slide {from{transform:translateX(-54px)}to{transform:translateX(55px)}}
-  @keyframes pop {0%{transform:scale(.86)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plate:hover .strip { transform: translateX(6px) scale(1.012); }
+  .home:hover .icon { transform: translateX(-4px); }
+  .card:hover { transform: translateY(-3px); }
+  .card:hover .trace { animation: draw .8s ease-out both; }
 }
-@media(max-width:880px) {
-  .bar {padding:18px; gap:20px}
-  .verdict {padding-left:20px}
-  .checks li {gap:12px}
-  .model-actions {gap:6px}
-}
-@media(max-width:720px) {
-  .bar {flex-direction:column; align-items:stretch; gap:12px; margin:16px 0 5px}
-  .verdict {padding:12px 0 0; border-left:0; border-top:1px solid #33465c}
-  .commits svg {width:34%; max-width:124px}
-  .node {width:37px; height:37px; font-size:16px}
-  .controls {flex-direction:column-reverse; align-items:stretch}
-  .controls>div button {flex:auto}
-  .choices {width:100%}
-  .challenge {margin:12px 0; gap:0}
-  .checks button {padding:8px 12px}
-}
-@media(max-width:550px) {
-  .checks li {grid-template-columns:24px 1fr; align-items:start; gap:9px 12px; padding:15px 0}
-  .indicator {height:23px; width:23px}
-  .checks li>button,.model-actions {grid-column:2; justify-self:stretch}
-  .model-actions button {flex:1}
-  .checks button {font-size:14px}
-  .choices label {flex:1.3}
-  .choices label:first-child {flex:.8}
-  .challenge label {font-size:15px}
-  .bar {padding:15px}
-  .controls>div {gap:9px}
-  h3 {font-size:17px}
-}
+@keyframes draw { from { stroke-dasharray: 0 600; } to { stroke-dasharray: 600 0; } }
+@media (forced-colors: active) { .plate, .strip, .box, .node { outline: 1px solid CanvasText; } .choices input:checked + span { outline: 3px solid Highlight; } }
 
-#progress {display:none}
-@media(max-width:720px) {#progress {display:block; font-weight:600; margin:6px 0 12px; color:var(--ink)}}
-.link-icon{width:1em;height:1em;vertical-align:-.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;margin-inline-start:.36em}
+/* Rechecking a change */
+.room { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.commits { display: flex; align-items: flex-start; width: 100%; max-width: 580px; margin: auto; padding: 8px 0 28px; }
+.commit { display: grid; justify-items: center; gap: 8px; flex: none; font-size: 1rem; line-height: 1.3; color: var(--soft); }
+.node { display: grid; place-items: center; width: 76px; height: 76px; border: 2px solid #7d998b; border-radius: 50%; background: var(--sheet); font: 500 1.625rem/1 var(--serif); color: var(--soft); }
+.now { border-color: var(--signal); background: var(--wash); color: var(--signal); }
+.commit:has(.now) { font-weight: 600; color: var(--ink); }
+.arrow { flex: 1; min-width: 28px; height: 76px; padding: 0 10px; display: flex; align-items: center; color: #5d7d70; }
+.arrow svg { width: 100%; height: 14px; overflow: visible; }
+.arrow path { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.arrow.later path { stroke-dasharray: 5 6; }
+#next { margin-top: 13px; min-height: 50px; padding-inline: 20px; }
+.bar { --signal: var(--gold); --wash: #f5eab9; }
+.bar { --word: 2.375rem; overflow-anchor: none; }
+.bar .word { font-size: var(--word); }
+.bar.stopped { --signal: var(--rust); --wash: var(--tan); }
+.bar.ready { --signal: var(--green); --wash: #d9e8d6; }
+.bar .strip { --signal: inherit; --wash: inherit; background: var(--wash); min-height: 112px; }
+.strip p { margin-top: 5px; text-wrap: pretty; }
+.checks { display: grid; grid-auto-rows: 1fr; min-width: 0; }
+.checks li { position: relative; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 10px 14px; padding: 16px 0 16px 46px; border-top: 1px solid var(--line); }
+.checks li:first-child { border-top: 0; }
+.checks li > div:nth-child(2) { flex: 1 1 11rem; }
+.checks h2 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -.012em; text-wrap: wrap; }
+.checks p { margin-top: 3px; font-size: 1rem; line-height: 1.4; color: var(--soft); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill[aria-disabled="true"] { border-color: transparent; background: #d9e8d6; cursor: default; }
+.indicator { position: absolute; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid currentColor; border-radius: 50%; color: #7a8f84; }
+.indicator .icon { width: 20px; height: 20px; stroke-width: 2; }
+.ok .indicator { background: var(--green); border-color: var(--green); color: #fff; }
+.no .indicator { background: var(--rust); border-color: var(--rust); color: #fff; }
+.harder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 6px 56px; margin-top: 58px; padding: 26px 0; border: solid var(--line); border-width: 1px 0; }
+.harder h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.what { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 8px; }
+.what label { display: flex; align-items: center; gap: 11px; min-height: 44px; }
+.what label:hover { color: var(--green); }
+.what input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--green); cursor: pointer; }
+.now-at { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#progress { font-weight: 600; }
+.harder > p { grid-column: 1 / -1; margin-top: 6px; font-size: 1rem; color: var(--soft); }
+.part { border-top: 0; margin-top: 18px; }
+
+@container page (max-width: 60em) {
+  .harder { column-gap: 32px; }
+}
+@container page (max-width: 51em) {
+  .room { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .checks { grid-auto-rows: auto; }
+  .harder { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+  /* Room for the longest text, so the checkboxes below stay under the finger */
+  .hold { display: grid; }
+  .hold > :not(.sr), .hold::before, .hold::after { grid-area: 1 / 1; }
+  .strip.hold > div { align-self: center; }
+  .strip.hold::before, .strip.hold::after { padding-top: calc(1.1 * var(--word) + 10px); }
+  .hold::before, .hold::after { visibility: hidden; }
+  .hold::before { content: attr(data-a); }
+  .hold::after { content: attr(data-b); }
+  #verify { min-width: 9rem; }
+}
+@container page (max-width: 38em) {
+  .commits { padding: 2px 0 20px; }
+  .node { width: 56px; height: 56px; font-size: 1.5rem; }
+  .arrow { height: 56px; padding: 0 6px; }
+  #next { margin-top: 3px; padding-inline: 12px; }
+  .bar .strip { min-height: 0; }
+  .bar { --word: clamp(1.25rem, 8.2cqi, 1.875rem); }
+  .checks h2 { font-size: 1.25rem; }
+  .checks li { padding: 15px 0 15px 42px; }
+  .checks li > div:nth-child(2) { flex-basis: 9.4rem; }
+  .harder h2 { font-size: 1.5rem; }
+  .harder { padding: 22px 0; }
+  .part { margin-top: 4px; }
+}
+@container page (max-width: 20.5em) {
+  .commits { flex-wrap: wrap; row-gap: 14px; }
+  .later { display: none; }
+  #next { width: 100%; margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ok .indicator { animation: pop .38s ease-out; }
+  .node { transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .45s cubic-bezier(.2,.8,.3,1.2); }
+  .added .now { animation: pop .43s .2s ease-out both; }
+  .added .arrow:not(.later) path { animation: draw .7s ease-out both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plate:hover .now { transform: scale(1.06); }
+}
+@keyframes pop { 0% { transform: scale(.86); } 60% { transform: scale(1.1); } 100% { transform: none; } }
+
+/* The invented shop page, drawn once per version */
+.commits { max-width: 660px; padding: 0 0 24px; align-items: center; }
+.commit { gap: 6px; width: 168px; text-align: center; }
+.commit b { display: block; font-weight: 600; color: var(--ink); }
+.commit span { display: block; }
+.site { width: 100%; height: auto; overflow: visible; }
+.site text { font: 500 20px/1 var(--sans); fill: var(--ink); }
+.site .sheet { fill: var(--sheet); stroke: #7d998b; stroke-width: 2; }
+.site .bar-line { stroke: var(--line); stroke-width: 2; }
+.site .tea { fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.site .btn { fill: #164c39; }
+.site .btn + text { fill: #fff; font-weight: 600; }
+.site .wrong { fill: none; stroke: var(--rust); stroke-width: 3; stroke-dasharray: 6 5; }
+.site .cross { fill: var(--rust); }
+.site .cross + path { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.commit:has(.now) .sheet { stroke: var(--signal); stroke-width: 3; }
+.commits .arrow { height: 0; min-width: 24px; padding: 0 8px; margin-top: -48px; }
+.commits #next { flex: none; margin: -48px 0 0; min-width: 9.6rem; }
+.bar .strip { min-height: 140px; }
+.checks h2 { font-size: 1.3125rem; }
+.checks p:has(span:empty) { margin: 0; }
+.due p span { display: none; }
+.pill { min-width: 7.5rem; }
+.what input:focus-visible + span { outline: 0; }
+#first:not([hidden]) ~ #second:not([hidden]), #first:has(~ #second:not([hidden])) { min-width: 4.4rem; padding-inline: 12px; }
+.pill[aria-disabled="true"].bad-find { background: var(--tan); color: var(--rust); }
+
+/* What the old result would have missed */
+.miss { margin-top: 56px; }
+.miss > h2, .kinds > h2 { font-size: 2.125rem; line-height: 1.12; letter-spacing: -.024em; }
+.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.lane { padding: 24px 28px 26px; border-radius: 4px; background: var(--plate); }
+.lane h3 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -.012em; }
+.lane ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin: 20px 0 18px; }
+.lane li { position: relative; font-size: 1rem; line-height: 1.3; text-align: center; }
+.lane li + li::before { content: ""; position: absolute; left: -28px; top: 56px; width: 20px; height: 11px; background: var(--soft); clip-path: polygon(0 38%, 62% 38%, 62% 0, 100% 50%, 62% 100%, 62% 62%, 0 62%); }
+.lane .site { max-width: 132px; margin: 0 auto 10px; }
+.lane li b { display: block; font-weight: 600; }
+.lane .bad { color: var(--rust); } .lane .good { color: var(--green); }
+.lane > p { text-wrap: pretty; }
+.kinds { margin-top: 56px; }
+.kinds > p { margin-top: 10px; max-width: 46em; }
+.kinds dl { margin: 20px 0 0; border-top: 1px solid var(--line); }
+.kinds dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.kinds dt { font-weight: 600; } .kinds dt span { display: block; font-weight: 400; font-size: 1rem; color: var(--soft); }
+.kinds dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.kinds dd span { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 5px 14px 5px 10px; border-radius: 3px; background: #d9e8d6; font-size: 1rem; line-height: 1.25; }
+.kinds dd .icon { width: 17px; height: 17px; color: var(--green); }
+.part li + li { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 11px; }
+.part li { max-width: 46em; text-wrap: pretty; } .part li strong { font-weight: 600; }
+details { border-top: 1px solid var(--line); padding: 10px 0; }
+summary { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; list-style: none; color: var(--green); font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+summary:hover span { text-decoration-thickness: 2px; }
+[open] > summary .icon { transform: rotate(180deg); }
+details > div { padding: 6px 0 14px; }
+details p, details li { max-width: 46em; text-wrap: pretty; } details p + p, details ul { margin-top: 12px; }
+details li + li { margin-top: 8px; }
+details a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; margin-right: 26px; }
+.take { margin-top: 14px; padding: 26px 28px; border-radius: 4px; background: #d9e8d6; }
+.take p { font: 500 1.625rem/1.3 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.next { margin-top: 48px; }
+@container page (max-width: 60em) { .lanes { grid-template-columns: minmax(0, 1fr); } .commit { width: 132px; } .commits .arrow { min-width: 18px; padding: 0 5px; } .commits #next { min-width: 0; padding-inline: 12px; } }
+@container page (max-width: 51em) { .commit { width: 168px; } }
+@container page (max-width: 51em) { .due p span { display: inline; } .checks li #verify { min-width: 7.5rem; } }
+@container page (max-width: 38em) {
+  .bar .strip { min-height: 0; }
+  .commits { flex-wrap: wrap; justify-content: center; row-gap: 14px; padding: 0 0 18px; }
+  .commit { flex: 1 1 0; width: auto; max-width: 150px; }
+  .commits .arrow { flex: 0 0 24px; height: 0; margin-top: -48px; padding: 0 4px; }
+  .commits .later { display: none; }
+  .commits #next { width: 100%; margin: 0; }
+  .miss, .kinds { margin-top: 38px; }
+  .miss > h2, .kinds > h2 { font-size: 1.75rem; }
+  .lane { padding: 20px 14px 18px; }
+  .lane ol { gap: 24px; }
+  .lane li + li::before { left: -20px; top: 36px; }
+  .kinds dl > div { grid-template-columns: minmax(0, 1fr); }
+  .take { padding: 20px 16px; } .take p { font-size: 1.375rem; }
+  .harder .what { gap: 0; flex-direction: column; }
+}
+@container page (max-width: 21em) {
+  .lane ol { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .lane li { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 0 14px; text-align: left; }
+  .lane .site { grid-row: 1 / 3; margin: 0; }
+  .lane li b { align-self: end; } .lane li b + span { align-self: start; }
+  .lane li + li::before { display: none; }
+}
+/* Large text on a phone. Everything goes in one column. */
+@container page (max-width: 12em) {
+  .pill, #first:not([hidden]) ~ #second:not([hidden]), #first:has(~ #second:not([hidden])), .checks li #verify { min-width: 0; padding-inline: 10px; }
+  .checks li { padding-left: 38px; } .checks li > div:nth-child(2) { flex-basis: 100%; }
+  .now-at { flex-wrap: wrap; }
+  .commits { flex-direction: column; }
+  .commit { flex: none; width: 100%; max-width: 168px; }
+  .commits .arrow { display: none; }
+  .bar { --word: 1.25rem; } .miss > h2, .kinds > h2 { font-size: 1.375rem; } h1 { font-size: 1.625rem; }
+  .lane li { display: block; text-align: center; } .lane .site { margin: 0 auto 8px; }
+  .tabs { flex-wrap: wrap; }
+  .kinds dd span { padding-inline: 8px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plate:hover .now { transform: translateY(-3px); }
+  .lane .site { transition: transform .45s cubic-bezier(.2,.8,.3,1.2); }
+  .lane:hover .site { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: no-preference) { .site { transition: transform .45s cubic-bezier(.2,.8,.3,1.2); } .site .fault { animation: pop .38s ease-out; transform-origin: 80px 80px; } }
+
+/* The way to the other three demos */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+.cards .card { grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; }
+.cards .art text { font-size: 16.6px; }
+@container page (max-width: 60em) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards .card { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; }
+  .cards .art text { font-size: 15px; }
+}
+@container page (max-width: 38em) {
+  .top nav { width: 100%; margin: 0; }
+  .top nav a { display: none; }
+  .top nav [aria-current] { min-height: 0; }
+  .cards .card { grid-template-columns: minmax(0, 1fr); }
+  .cards .art text { font-size: 17.8px; }
+}
+@container page (max-width: 19.9em) { .cards .art text { font-size: 22.4px; } }
+
+/* One line on what was measured, close to the demo */
+.note b, .under b { font-weight: 600; color: var(--ink); }
+.hello p + p { margin-top: 2px; color: var(--ink); }
+#sibling { scroll-margin-top: 24px; }
+
+.harder > .note { grid-column: 1 / -1; margin-top: 6px; }
+/* Numbers show the order. A tick appears only after a check has passed. */
+.indicator { font-size: 1rem; font-weight: 600; line-height: 1; color: var(--soft); }
+.indicator { letter-spacing: -.02em; }
+#models .indicator:not(:has(svg)) { font-size: .8125rem; }
+.odds .indicator { background: #f5eab9; border-color: var(--gold); color: var(--gold); }
+.pill[aria-disabled="true"].wait { background: none; border: 1px dashed #7d998b; color: var(--soft); }
+.pill[aria-disabled="true"].odd-find { background: #f5eab9; color: var(--gold); }
+.kinds dd span { background: var(--sheet); border: 1px solid var(--line); padding-left: 7px; }
+.kinds dd i { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--soft); border-radius: 50%; font: 600 .875rem/1 var(--sans); color: var(--soft); }
+@container page (min-width: 12em) { .commit { min-width: 5.4rem; } }
+.site .mend { fill: none; stroke: var(--green); stroke-width: 3; }
+.site .tool { fill: var(--green); }
+.site .tool + path { fill: #fff; }
+.part + .part { border-top: 1px solid var(--line); }
 </style>
+<noscript><style>.js { display: none; }</style></noscript>
 </head>
 <body>
+<div class="page" id="top">
+<header class="top">
+  <a class="home" href="../"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 10H2m6-6-6 6 6 6"/></svg><span>All projects</span></a>
+  <nav aria-label="Inside my workflow"><span aria-current="page">Rechecking a change after review</span><a href="#sibling">Other demos</a></nav>
+</header>
 <main>
-<header><a class="brand" href="../"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h6a4 4 0 0 0 4-4v-1a4 4 0 0 1 4-4h4M13 15a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h4"/><circle cx="5" cy="15" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></svg>All examples</a><a href="https://github.com/gokselkacar/how-i-work">GitHub<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></header>
-<h1>Can this change merge?</h1>
-<p class="intro">An agent changed one file after commit A passed. Run the checks for commit B.</p>
-<section class="panel" aria-label="Merge simulation" id="demo" hidden>
-  <div class="choices" role="radiogroup" aria-label="Choose a change">
-    <label><input type="radio" name="tier" value="0"><span>Docs</span></label>
-    <label><input type="radio" name="tier" value="1" checked><span>Ordinary fix</span></label>
-    <label><input type="radio" name="tier" value="2"><span>Migration</span></label>
-  </div>
-  <div class="bar">
-    <div class="commits" aria-hidden="true">
-      <div><span class="node old">A</span><span id="older">Passed</span></div>
-      <svg width="124" height="26" viewBox="0 0 124 26" fill="none"><path d="M0 13h120m-9-8 9 8-9 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="13" r="5" fill="currentColor"/></svg>
-      <div><span class="node now">B</span><span>Current</span></div>
+<div class="hello">
+  <h1>Does the new version still work?</h1>
+  <p>The shop page passed its checks. Then an AI changed it. The new version needs its own checks.</p>
+  <p><span class="js">Press "Run test" to check the new version.</span> The shop and results are invented. No AI runs here.</p>
+</div>
+<section aria-label="Check the new version" id="demo" hidden>
+<div class="tabs" role="radiogroup" aria-label="What did the AI change?">
+  <label><input type="radio" name="tier" value="0" autocomplete="off"><span>Spelling</span></label>
+  <label><input type="radio" name="tier" value="1" autocomplete="off" checked><span>Order button</span></label>
+  <label><input type="radio" name="tier" value="2" autocomplete="off"><span>Customer addresses</span></label>
+</div>
+<div class="room">
+  <div class="plate bar">
+    <div class="commits">
+      <div class="commit" aria-hidden="true"><div class="old"></div><div><b id="old-name"></b><span id="older"></span></div></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 7H100"/></svg></div>
+      <div class="commit" aria-hidden="true"><div class="now"></div><div><b id="new-name"></b><span id="newer"></span></div></div>
+      <div class="arrow later" aria-hidden="true"><svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 7H100"/></svg></div>
+      <button type="button" id="next" class="pill">Make another change</button>
     </div>
-    <div class="verdict" role="status" aria-atomic="true">
-      <p id="tier-label" class="sr-only"></p>
-      <h2 id="outcome"></h2>
-      <p id="why"></p>
+    <div class="strip verdict hold" role="status" aria-atomic="true" data-a="The tester opened an address. The apartment number is gone. Version 1's result could not show this." data-b="The second AI read the change and found nothing wrong. It disagrees, but a failed test still counts.">
+      <p id="tier-label" class="sr"></p>
+      <div>
+        <p id="outcome" class="word"></p>
+        <p id="why"></p>
+      </div>
     </div>
   </div>
   <ol class="checks">
     <li id="ci">
       <span class="indicator" aria-hidden="true"></span>
-      <div><h3>Automated checks</h3><p></p></div>
-      <button type="button" id="run">Run checks</button>
+      <div><h2>A program tests it</h2><p class="hold" data-a="The program pressed Order. Nothing happened." data-b="All the customers are still on the list."><span></span></p></div>
+      <div class="actions"><button type="button" class="pill" id="run">Run test</button></div>
     </li>
     <li id="models">
       <span class="indicator" aria-hidden="true"></span>
-      <div><h3>Model review</h3><p></p></div>
-      <div class="model-actions">
-        <button type="button" id="first">Model 1</button>
-        <button type="button" id="second">Model 2</button>
+      <div><h2 id="models-name">A second AI checks for errors</h2><p class="hold" data-a="It found nothing wrong. It disagrees with the test." data-b="AI 3 says apartment numbers are gone."><span></span></p></div>
+      <div class="actions">
+        <button type="button" class="pill" id="first">AI 2</button>
+        <button type="button" class="pill" id="second">AI 3</button>
       </div>
     </li>
     <li id="verifier">
       <span class="indicator" aria-hidden="true"></span>
-      <div><h3>Independent verdict</h3><p></p></div>
-      <button type="button" id="verify">Verify change</button>
+      <div><h2>Another AI tries it as a customer</h2><p class="hold" data-a="The page says 9 pm. The shop closes at 6 pm." data-b="An AI that did not make or fix the change."><span></span></p></div>
+      <div class="actions"><button type="button" class="pill" id="verify">Try it</button></div>
     </li>
   </ol>
-  <div class="challenge">
-    <label><input id="author" type="checkbox"><span>The verifier wrote the fix</span></label>
-    <label><input id="issue" type="checkbox"><span>A privacy issue is open</span></label>
+</div>
+<section class="harder" aria-labelledby="harder">
+  <div>
+    <h2 id="harder">Try a harder case</h2>
+    <div class="what">
+      <label><input id="mistake" type="checkbox" autocomplete="off" checked><span>This version has a mistake</span></label>
+      <label><input id="author" type="checkbox" autocomplete="off"><span>The AI that made the change also tries the page</span></label>
+      <label><input id="issue" type="checkbox" autocomplete="off"><span>Someone reports a privacy problem</span></label>
+    </div>
   </div>
-  <p id="progress" aria-hidden="true"></p>
-  <div class="controls">
-    <span class="mono">This simulation never runs CI or merges code.</span>
-    <div><button type="button" id="reset">Reset</button><button type="button" id="next" class="solid">Add a commit</button></div>
+  <div class="now-at">
+    <p id="progress" aria-hidden="true"></p>
+    <button type="button" class="pill" id="reset">Start again</button>
+  </div>
+  <p class="note">The shop, its mistakes and the results are invented. I have not measured how many real mistakes these checks catch.</p>
+</section>
+</section>
+<noscript><p>Turn on JavaScript to try the checks. The two pictures below tell the same story.</p></noscript>
+<section class="miss" aria-labelledby="miss">
+  <h2 id="miss">Who finds the broken Order button?</h2>
+  <div class="lanes">
+    <div class="lane">
+      <h3>If we trust the old result</h3>
+      <ol>
+        <li><svg class="site" viewBox="0 0 160 150" aria-hidden="true"><rect class="sheet" x="2" y="2" width="156" height="146" rx="6"/><path class="bar-line" d="M2 24H158"/><path class="tea" d="M62 50h32v12q0 12-16 12t-16-12zM94 54h5q6 0 6 6t-10 6M71 44q-3-4 0-8M83 44q-3-4 0-8"/><rect class="btn" x="38" y="98" width="84" height="32" rx="3"/><text x="80" y="121" text-anchor="middle">Order</text></svg><b>Version 1</b><span class="good">Takes orders</span></li>
+        <li><svg class="site" viewBox="0 0 160 150" aria-hidden="true"><rect class="sheet" x="2" y="2" width="156" height="146" rx="6"/><path class="bar-line" d="M2 24H158"/><rect class="btn" x="38" y="42" width="84" height="32" rx="3"/><text x="80" y="65" text-anchor="middle">Order</text><path class="tea" d="M62 112h32v12q0 12-16 12t-16-12zM94 116h5q6 0 6 6t-10 6M71 106q-3-4 0-8M83 106q-3-4 0-8"/></svg><b>Version 2</b><span>Reaches customers unchecked</span></li>
+        <li><svg class="site" viewBox="0 0 160 150" aria-hidden="true"><rect class="sheet" x="2" y="2" width="156" height="146" rx="6"/><path class="bar-line" d="M2 24H158"/><rect class="btn" x="38" y="42" width="84" height="32" rx="3"/><text x="80" y="65" text-anchor="middle">Order</text><path class="tea" d="M62 112h32v12q0 12-16 12t-16-12zM94 116h5q6 0 6 6t-10 6M71 106q-3-4 0-8M83 106q-3-4 0-8"/><g class="fault"><rect class="wrong" x="28" y="34" width="104" height="48" rx="5"/><circle class="cross" cx="134" cy="36" r="13"/><path d="M129 31l10 10m0-10l-10 10"/></g></svg><b>A customer</b><span class="bad">Order does nothing</span></li>
+      </ol>
+      <p>The AI moved the Order button and broke it. The "Passed" result belongs to version 1. If I publish version 2 without checking it, customers find the mistake.</p>
+    </div>
+    <div class="lane">
+      <h3>If we check the new page</h3>
+      <ol>
+        <li><svg class="site" viewBox="0 0 160 150" aria-hidden="true"><rect class="sheet" x="2" y="2" width="156" height="146" rx="6"/><path class="bar-line" d="M2 24H158"/><rect class="btn" x="38" y="42" width="84" height="32" rx="3"/><text x="80" y="65" text-anchor="middle">Order</text><path class="tea" d="M62 112h32v12q0 12-16 12t-16-12zM94 116h5q6 0 6 6t-10 6M71 106q-3-4 0-8M83 106q-3-4 0-8"/></svg><b>Version 2</b><span>Gets its own checks</span></li>
+        <li><svg class="site" viewBox="0 0 160 150" aria-hidden="true"><rect class="sheet" x="2" y="2" width="156" height="146" rx="6"/><path class="bar-line" d="M2 24H158"/><rect class="btn" x="38" y="42" width="84" height="32" rx="3"/><text x="80" y="65" text-anchor="middle">Order</text><path class="tea" d="M62 112h32v12q0 12-16 12t-16-12zM94 116h5q6 0 6 6t-10 6M71 106q-3-4 0-8M83 106q-3-4 0-8"/><g class="fault"><rect class="wrong" x="28" y="34" width="104" height="48" rx="5"/><circle class="cross" cx="134" cy="36" r="13"/><path d="M129 31l10 10m0-10l-10 10"/></g></svg><b>The check</b><span class="bad">Order does nothing</span></li>
+        <li><svg class="site" viewBox="0 0 160 150" aria-hidden="true"><rect class="sheet" x="2" y="2" width="156" height="146" rx="6"/><path class="bar-line" d="M2 24H158"/><rect class="btn" x="38" y="42" width="84" height="32" rx="3"/><text x="80" y="65" text-anchor="middle">Order</text><path class="tea" d="M62 112h32v12q0 12-16 12t-16-12zM94 116h5q6 0 6 6t-10 6M71 106q-3-4 0-8M83 106q-3-4 0-8"/><g class="mended"><rect class="mend" x="28" y="34" width="104" height="48" rx="5"/><circle class="tool" cx="134" cy="36" r="13"/><path d="M128 42l1.500-5 7-7 3.500 3.500-7 7z"/></g></svg><b>Version 3</b><span class="good">Button fixed, page checked again</span></li>
+      </ol>
+      <p>A program presses Order on version 2 and nothing happens. I send the page back for a fix before customers see it. An AI fixes the button. That creates version 3, so I run the checks again.</p>
+    </div>
   </div>
 </section>
-<noscript><p class="bodycopy">Enable JavaScript to run the simulation. Commit B needs its own passing checks, the reviews for its risk level and a passing verdict from a worker who neither wrote nor fixed it.</p></noscript>
-<aside>
-  <h2>What I check before a merge</h2>
-  <p class="bodycopy">The files decide the risk. Documentation (T0) needs no model review. An ordinary fix (T1) needs one. A migration (T2) needs two different models. The coordinator checks each finding against the code. A worker who neither wrote nor fixed the change tests the exact commit.</p>
-  <p class="bodycopy">An open finding about security, privacy, tenant isolation, payments or data loss comes to me. I also sign off on changes that take effect as soon as they merge. A passing review alone never authorizes a deployment.</p>
-</aside>
-<footer><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/02-review-and-merge.md">Read the review rules<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="../context-separation/#try">Try the guard<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a></footer>
+<section class="kinds" aria-labelledby="kinds">
+  <h2 id="kinds">Riskier changes get more checks</h2>
+  <p>I base the number of required checks on what changes. The AI's confidence makes no difference. The totals here include the program's test. On the page about splitting a job, I count only the checks done by AI.</p>
+  <dl>
+    <div><dt>Spelling, 2 checks<span>Only words change</span></dt><dd><span><i>1</i>A program tests it</span><span><i>2</i>Another AI tries it</span></dd></div>
+    <div><dt>Order button, 3 checks<span>Customers rely on it to place orders</span></dt><dd><span><i>1</i>A program tests it</span><span><i>2</i>A second AI reads it</span><span><i>3</i>Another AI tries it</span></dd></div>
+    <div><dt>Customer addresses, 4 checks<span>Private data can get lost</span></dt><dd><span><i>1</i>A program tests it</span><span><i>2</i>A second AI reads it</span><span><i>3</i>A third AI reads it</span><span><i>4</i>Another AI tries it</span></dd></div>
+  </dl>
+</section>
+<section class="part">
+  <h2>Who checks, and what if they disagree?</h2>
+  <div>
+  <p>An AI tends to say its own change works. That's why I ask an AI that didn't make or fix the change to try the page. This AI can be wrong too, so I still run the program's test.</p>
+  <p>If the program's test fails, the page did the wrong thing. I send it back for a fix. If an AI reports a problem, the AI running the job checks the claim against the page before accepting it. The AIs do not vote.</p>
+  <p>No AI may dismiss a problem with privacy, security, payments or lost data. Those come to me.</p>
+  </div>
+</section>
+<section class="part">
+  <h2>What this does not show</h2>
+  <div>
+  <p>I use this rule in my own work. The shop is invented, and I have not measured how many mistakes the rule catches. A new version can pass every check and still have a problem nobody looked for. Publishing the page is a separate decision.</p>
+  </div>
+</section>
+<details>
+  <summary><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5l6 6 6-6"/></svg><span>Details for engineers</span></summary>
+  <div>
+  <p>In my work, each version is a saved snapshot of the code, called a commit. A system called continuous integration (CI) runs the tests automatically. "All checks passed" means the change may be merged into the main code.</p>
+  <ul>
+    <li>Changes to documentation, wording or formatting (T0) must pass the checks and get an independent verdict. An ordinary feature or fix (T1) also needs a review by one AI model. Changes involving accounts, security, payments, data or moving data between systems (T2) need reviews by two different AI models.</li>
+    <li>The AI running the job checks each problem the reviewers report against the code. The reviewers do not vote.</li>
+    <li>An AI that neither wrote nor fixed the change tests that exact commit and reports PASS or FAIL.</li>
+    <li>I handle any unresolved report about security, privacy, keeping customers' data separate (tenant isolation), payments or data loss. I also approve changes that take effect as soon as they merge.</li>
+    <li>Passing a review alone never gives permission to release the change to users.</li>
+  </ul>
+  <p><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/02-review-and-merge.md">Read the review rules</a><a href="https://github.com/gokselkacar/how-i-work/blob/main/docs/08-worked-example.md">Follow a worked example</a></p>
+  </div>
+</details>
+<div class="take"><p>A check only covers the version it tested. If the page changes, check it again before customers see it.</p></div>
+<section class="next" aria-labelledby="sibling">
+  <h2 id="sibling">More about how I work with AI</h2>
+  <div class="cards">
+  <a class="card" href="../context-separation/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke-width="2"><path d="M105 52H150Q170 52 170 36V34Q170 23 185 23H223" stroke="var(--teal)" class="trace"/><path d="M105 52H150Q170 52 170 68V70Q170 81 185 81H223" stroke="var(--red)" class="trace"/><circle cx="161" cy="52" r="4" fill="var(--ink)"/></g>
+<rect x="6" y="31" width="99" height="42" rx="8" class="slate"/><path d="M19 46l6 6-6 6M29 58h7" stroke="var(--teal)" stroke-width="2"/><text x="68" y="57" class="ink" text-anchor="middle">AI</text><g transform="translate(228 5)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--teal)" fill-opacity=".12" stroke="var(--teal)" stroke-width="1.6"/><text x="64" y="23" class="teal" text-anchor="start">Work</text><circle cx="171" cy="18" r="11" stroke="var(--teal)" fill="var(--teal)" fill-opacity=".12" stroke-width="1.5"/><path d="M166 18l4 4 7-8" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(228 63)"><path d="M1 4Q1 1 5 1H19L24 7H46Q50 7 50 11V31Q50 35 46 35H5Q1 35 1 31Z" fill="var(--red)" fill-opacity=".12" stroke="var(--red)" stroke-width="1.6"/><text x="64" y="23" class="red" text-anchor="start">Personal</text><circle cx="171" cy="18" r="11" stroke="var(--red)" fill="var(--red)" fill-opacity=".12" stroke-width="1.5"/><path d="M167 14l8 8M175 14l-8 8" stroke="var(--red)" stroke-width="2" stroke-linecap="round"/></g>
+</svg><span><strong>Folder limits for AI</strong><span>See what happens when a work search tries to open a personal folder.</span></span></a>
+  <a href="../approvals/" class="card"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke-width="2"><path d="M86 52H118Q138 52 138 36V34Q138 18 156 18H214" class="trace" stroke="var(--teal)"/><path d="M86 52H214" class="trace" stroke="var(--gold)"/><path d="M86 52H118Q138 52 138 68V70Q138 86 156 86H214" class="trace" stroke="var(--red)"/><circle cx="129" cy="52" r="4" fill="var(--ink)"/></g>
+<rect x="6" y="31" width="80" height="42" rx="8" class="slate"/><text x="46" y="57" class="ink" text-anchor="middle">Job</text>
+<path d="M233 19L249 1" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/><path d="M234 53H262" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path d="M234 87H262" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+<g stroke-width="2"><rect x="224" y="11" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--teal)"/><rect x="224" y="45" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--gold)"/><rect x="224" y="79" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--red)"/></g>
+<text x="284" y="24" class="teal" text-anchor="start">Go ahead</text><text x="284" y="58" class="gold" text-anchor="start">Ask me</text><text x="284" y="92" class="red" text-anchor="start">Blocked</text>
+</svg><span><strong>What AI may do alone</strong><span>Guess which jobs can go ahead, which need my approval and which get blocked.</span></span></a>
+  <a href="../job-split/" class="card"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M22 14H398" stroke="var(--teal)" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/><path d="M22 14H40C74 14 70 42 100 42S126 14 160 14C194 14 190 42 220 42S246 14 280 14C314 14 310 42 340 42S366 14 398 14" pathLength="340" class="trace" stroke="var(--teal)" stroke-width="2"/>
+<circle cx="22" cy="14" r="8" fill="var(--teal)"/><circle cx="398" cy="14" r="8" fill="var(--bg)" stroke="var(--teal)" stroke-width="3"/>
+<circle cx="100" cy="58" r="16" fill="var(--bg)" stroke="var(--teal)" stroke-width="2"/><path d="M93 65l1.300-5 9.200-9.200 3.700 3.700-9.200 9.200z" stroke="var(--teal)" stroke-width="1.600" stroke-linejoin="round"/>
+<circle cx="220" cy="58" r="16" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><path d="M210 58S213.500 52 220 52 230 58 230 58 226.500 64 220 64 210 58 210 58z" stroke="var(--gold)" stroke-width="1.600"/><circle cx="220" cy="58" r="2.400" fill="var(--gold)"/>
+<circle cx="340" cy="58" r="16" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><path d="M331 56H349L346.500 65H333.500zM335 56L338.500 50M345 56L341.500 50" stroke="var(--gold)" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="96" class="teal" text-anchor="middle">Writes</text><text x="220" y="96" class="gold" text-anchor="middle">Reads</text><text x="340" y="96" class="gold" text-anchor="middle">Tries</text>
+</svg><span><strong>Splitting a job between AI helpers</strong><span>Pick a job and watch riskier work get more checks.</span></span></a>
+  </div>
+</section>
 </main>
+<footer><a href="../">All projects</a><a href="https://github.com/gokselkacar/how-i-work">GitHub</a></footer>
+</div>
 <script>
-// The simulation uses commit-specific evidence. It never calls a Git or CI service.
+'use strict';
+// A small simulation of an invented shop. Every result belongs to one version. It never calls a real service.
 const $ = selector => document.querySelector(selector);
 const el = id => document.getElementById(id);
 const bar = $('.bar');
-const names = ['Documentation', 'Ordinary fix', 'Data migration'];
-let tier, revision, prior, tests, verified, reviews;
-function tag(i) {
-  return i < 26 ? String.fromCharCode(65 + i) : String(i + 1);
+const icons = {
+  ok: '<svg class="icon" viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>',
+  no: '<svg class="icon" viewBox="0 0 20 20"><path d="M10 4.5v7M10 15.2h.01"/></svg>',
+  skip: '<svg class="icon" viewBox="0 0 20 20"><path d="M5.5 10h9"/></svg>',
+  odds: '<svg class="icon" viewBox="0 0 20 20"><path d="M5 8h10M5 12.500h10M13 4.500l-6 11.500"/></svg>'
+};
+
+// The three changes. "finds" says which checks can see the mistake. "fix" says what the next version repairs.
+const changes = [
+  {
+    name: 'Spelling',
+    did: 'The AI fixed a spelling mistake.',
+    fix: 'The AI put the right closing time back.',
+    first: { run: 'The page opens and its links work.', verify: 'The page says 6 pm. That is right.' },
+    finds: { verify: 'The page says 9 pm. The shop closes at 6 pm.' }
+  },
+  {
+    name: 'Order button',
+    did: 'The AI moved the Order button.',
+    fix: 'The AI repaired the Order button.',
+    first: { run: 'The program placed an order.', first: 'The second AI found nothing wrong.', verify: 'The tester placed an order.' },
+    finds: { run: 'The program pressed Order. Nothing happened.', verify: 'The tester pressed Order. Nothing happened.' }
+  },
+  {
+    name: 'Customer addresses',
+    did: 'The AI moved the addresses to a new list.',
+    fix: 'The AI put the apartment numbers back.',
+    first: { run: 'All the customers are still on the list.', first: 'AI 2 found nothing wrong.', second: 'AI 3 found nothing wrong.', verify: 'The tester opened an address. It is complete.' },
+    finds: { second: 'AI 3 says apartment numbers are gone.', verify: 'The tester opened an address. The apartment number is gone.' }
+  }
+];
+
+// The shop page as a drawing. look is "first", "good" or "bad". seen draws the mistake once a check has found it.
+// mended marks the part that the last fix repaired.
+function page(tier, look, seen, mended) {
+  const cup = y => `<path class="tea" d="M62 ${y}h32v12q0 12-16 12t-16-12zM94 ${y + 4}h5q6 0 6 6t-10 6M71 ${y - 6}q-3-4 0-8M83 ${y - 6}q-3-4 0-8"/>`;
+  const button = y => `<rect class="btn" x="38" y="${y}" width="84" height="32" rx="3"/><text x="80" y="${y + 23}" text-anchor="middle">Order</text>`;
+  const line = (text, y) => `<text x="80" y="${y}" text-anchor="middle">${text}</text>`;
+  const fault = (y, height) => seen ? `<g class="fault"><rect class="wrong" x="24" y="${y}" width="112" height="${height}" rx="5"/><circle class="cross" cx="136" cy="${y + 2}" r="13"/><path d="M131 ${y - 3}l10 10m0-10l-10 10"/></g>` : '';
+  const mend = (y, height) => mended ? `<g class="mended"><rect class="mend" x="24" y="${y}" width="112" height="${height}" rx="5"/><circle class="tool" cx="136" cy="${y + 2}" r="13"/><path d="M130 ${y + 8}l1.500-5 7-7 3.500 3.500-7 7z"/></g>` : '';
+  let inside;
+  if (tier === 0) {
+    inside = cup(44) + line(look === 'first' ? 'Open untill' : 'Open until', 96) + line(look === 'bad' ? '9 pm' : '6 pm', 127) + (look === 'bad' ? fault(106, 32) : mend(106, 32));
+  } else if (tier === 1) {
+    inside = look === 'first' ? cup(50) + button(98) : button(42) + cup(112) + (look === 'bad' ? fault(34, 48) : mend(34, 48));
+  } else {
+    inside = line('Mina', 56) + line('12 Elm St', 88) + (look === 'bad' ? fault(100, 32) : line('Apt 3', 120) + mend(99, 32));
+  }
+  return `<svg class="site" viewBox="0 0 160 150" aria-hidden="true"><rect class="sheet" x="2" y="2" width="156" height="146" rx="6"/><path class="bar-line" d="M2 24H158"/>${inside}</svg>`;
 }
-function openCommit() {
-  tests = false;
-  reviews = new Set();
-  verified = false;
+
+let tier, version, prior, priorLook, passed, found, said, mended;
+function openVersion() {
+  passed = new Set();
+  found = new Set();
 }
-function start() {
+function start(told) {
   tier = Number($('input[name=tier]:checked').value);
-  revision = 1;
+  version = 2;
+  mended = false;
   prior = 'Passed';
+  priorLook = 'first';
+  el('mistake').checked = true;
   el('author').checked = el('issue').checked = false;
-  openCommit();
+  openVersion();
+  said = told ? changes[tier].did + ' Start with the test.' : 'Start with the program\'s test.';
   render();
 }
-function status(id, state, text) {
+// A failed test shows the mistake. An AI that reads only claims it, so somebody looks before the claim counts.
+function claim(id) {
+  if (id === 'second') return 'AI 3 says apartment numbers are gone, but the test passed. A look at the page shows AI 3 is right.';
+  return changes[tier].finds[id] + (prior === 'Not finished' ? '' : ' Version ' + (version - 1) + "'s result could not show this.");
+}
+// One check looks at the current version. It either passes it or finds the mistake.
+function check(id) {
+  const change = changes[tier];
+  if (el('mistake').checked && change.finds[id]) {
+    found.add(id);
+    said = claim(id);
+  } else {
+    passed.add(id);
+    said = clash(id) ? 'The second AI read the change and found nothing wrong. It disagrees, but a failed test still counts.' : change.first[id];
+  }
+}
+// The test comes first. The other checks wait for its result.
+const tested = () => passed.has('run') || found.has('run');
+const clash = id => id === 'first' && found.has('run') && passed.has('first');
+function status(id, state, text, number) {
   const row = el(id);
   row.className = state;
-  row.querySelector('p').textContent = text;
-  row.querySelector('.indicator').textContent = {ok:'✓',no:'!',skip:'–',due:'·'}[state];
+  row.querySelector('p span').textContent = text;
+  row.querySelector('.indicator').innerHTML = icons[state] ?? number;
 }
-function action(id, done, waiting, label) {
-  const btn = el(id);
-  btn.setAttribute('aria-disabled', String(done));
-  btn.textContent = done ? label : waiting;
+function action(id, waiting, done, failed) {
+  const button = el(id);
+  const bad = found.has(id);
+  const locked = id !== 'run' && !tested();
+  button.setAttribute('aria-disabled', String(bad || passed.has(id) || locked));
+  button.classList.toggle('bad-find', bad);
+  button.classList.toggle('odd-find', clash(id));
+  button.classList.toggle('wait', locked);
+  button.textContent = bad ? failed : clash(id) ? 'Disagrees' : passed.has(id) ? done : waiting;
+}
+function draw(where, look, seen, mended) {
+  const html = page(tier, look, seen, mended);
+  if (where.dataset.art !== html) { where.dataset.art = html; where.innerHTML = html; }
 }
 function render() {
-  const head = tag(revision);
-  const before = tag(revision - 1);
+  const change = changes[tier];
   const own = el('author').checked;
   const issue = el('issue').checked;
-  const remaining = Number(!tests) + (tier - reviews.size) + Number(!verified || own);
-  const ready = !issue && remaining === 0;
-  $('.old').textContent = before;
-  $('.now').textContent = head;
-  el('older').textContent = prior;
-  el('tier-label').textContent = 'T' + tier + ' · ' + names[tier] + ' · Commit ' + head;
-  bar.classList.toggle('ready', ready);
-  bar.classList.toggle('stopped', issue || own);
-  let result, why;
+  const needed = ['run', 'first', 'second', 'verify'].filter(id => (id !== 'first' || tier > 0) && (id !== 'second' || tier === 2));
+  const left = needed.filter(id => !passed.has(id) || (id === 'verify' && own)).length;
+  const ready = !issue && !found.size && left === 0;
+  const result = id => found.has(id) ? change.finds[id] : passed.has(id) ? change.first[id] : '';
+  let outcome, why = said;
   if (issue) {
-    result = 'Waiting for me';
-    why = 'An agent cannot dismiss a privacy finding. I have to review it before the change can merge.';
+    outcome = 'Waiting for me';
+    why = 'No AI may dismiss a privacy problem. I have to look first.';
+  } else if (found.size) {
+    outcome = found.has('run') ? 'The test failed' : found.has('verify') ? 'Mistake found' : 'AI 3 disagrees';
   } else if (own) {
-    result = 'Needs a different verifier';
-    why = 'The person or agent who wrote or fixed the change cannot give the independent verdict.';
+    outcome = 'Needs another tester';
+    why = 'The AI that made the change cannot be the one that tests it.';
   } else if (ready) {
-    result = 'Ready to merge';
-    why = 'All the evidence applies to ' + head + '. Add a commit to see what changes.';
+    outcome = 'All checks passed';
+    why = 'Every result is about version ' + version + '. Publishing is still a separate decision.';
   } else {
-    result = remaining === 1 ? 'One step left' : remaining + ' steps left';
-    why = 'Checks on ' + before + ' do not carry over to ' + head + '.';
+    outcome = left === 1 ? 'One check left' : left + ' checks left';
   }
-  el('outcome').textContent = result;
+  draw($('.old'), priorLook, prior === 'Had a mistake');
+  draw($('.now'), el('mistake').checked ? 'bad' : 'good', found.size > 0, mended && !el('mistake').checked);
+  el('old-name').textContent = 'Version ' + (version - 1);
+  el('new-name').textContent = 'Version ' + version;
+  el('older').textContent = prior;
+  el('newer').textContent = found.size ? 'Has a mistake' : ready ? 'Passed' : issue && left === 0 ? 'Waiting for me' : passed.size ? 'Being checked' : 'Unchecked';
+  el('tier-label').textContent = change.name + ', version ' + version + '.';
+  el('outcome').textContent = outcome;
   el('why').textContent = why;
-  el('progress').textContent = 'Commit ' + head + ' · ' + result;
-  status('ci', tests ? 'ok' : 'due', tests ? 'CI passed on ' + head + '.' : 'CI needs to pass on ' + head + '.');
-  action('run', tests, 'Run checks', 'Passed on ' + head);
-  const count = reviews.size;
-  const models = tier === 0 ? 'No model review required for this change.' :
-    tier === 1 ? (count ? 'One model reviewed ' + head + '.' : 'One model needs to review ' + head + '.') :
-    count + ' of 2 different models reviewed ' + head + '.';
-  status('models', !tier ? 'skip' : count === tier ? 'ok' : 'due', models);
+  el('progress').textContent = 'Version ' + version + ': ' + outcome[0].toLowerCase() + outcome.slice(1);
+  bar.classList.toggle('ready', ready);
+  bar.classList.toggle('stopped', Boolean(issue || own || found.size));
+
+  status('ci', found.has('run') ? 'no' : passed.has('run') ? 'ok' : 'due', result('run') || 'It presses the buttons and opens the links.', 1);
+  const looked = Number(passed.has('first')) + Number(passed.has('second'));
+  el('models-name').textContent = tier === 2 ? 'Two other AIs check for errors' : 'A second AI checks for errors';
+  status('models', !tier ? 'skip' : found.has('second') ? 'no' : clash('first') ? 'odds' : looked === tier ? 'ok' : 'due',
+    !tier ? 'Not needed for a small text change.' :
+    found.has('second') ? change.finds.second :
+    clash('first') ? 'It found nothing wrong. It disagrees with the test.' :
+    looked === 2 ? 'Neither AI found anything wrong.' :
+    looked === 1 ? result(passed.has('first') ? 'first' : 'second') : (tier === 2 ? 'They read' : 'It reads') + ' the change, not the whole page.', tier === 2 ? '2, 3' : 2);
   el('first').hidden = tier === 0;
   el('second').hidden = tier !== 2;
-  action('first', reviews.has(1), tier === 1 ? 'Run review' : 'Model 1', tier === 1 ? 'Reviewed ' + head : 'Model 1 ✓');
-  action('second', reviews.has(2), 'Model 2', 'Model 2 ✓');
-  status('verifier', own ? 'no' : verified ? 'ok' : 'due',
-    own ? 'The author cannot verify their own fix.' : verified ? 'A separate worker tested ' + head + ' and reported PASS.' : 'A different worker must test ' + head + '.');
-  action('verify', verified && !own, own ? 'Use a different worker' : 'Verify change', 'Passed on ' + head);
+  status('verifier', own || found.has('verify') ? 'no' : passed.has('verify') ? 'ok' : 'due',
+    own ? 'This AI made the change.' : result('verify') || 'An AI that did not make or fix the change.', tier + 2);
+  action('run', 'Run test', 'Passed', 'Failed');
+  action('first', tier === 1 ? 'Ask for review' : 'AI 2', tier === 1 ? 'No mistake' : 'AI 2 ✓');
+  action('second', 'AI 3', 'AI 3 ✓', 'Disagrees');
+  action('verify', 'Try it', 'Passed', 'Mistake');
+  if (own) {
+    el('verify').textContent = 'Swap tester';
+    el('verify').setAttribute('aria-disabled', 'false');
+    el('verify').classList.remove('bad-find', 'wait');
+  }
+  el('next').textContent = found.size ? 'Fix the mistake' : 'Make another change';
+  // One solid button at a time. It is the next useful step, or none while a problem waits for me.
+  const step = issue ? '' : found.size || ready ? 'next' : own ? 'verify' : needed.find(id => !passed.has(id));
+  for (const id of ['run', 'first', 'second', 'verify', 'next']) el(id).classList.toggle('solid', id === step);
   return ready;
 }
-for (const button of document.querySelectorAll('button')) {
+for (const button of document.querySelectorAll('#demo button')) {
   button.addEventListener('click', () => {
+    if (button.classList.contains('wait')) { said = 'Run the test first. The other checks come after it.'; render(); return; }
     if (button.getAttribute('aria-disabled') === 'true') return;
     switch (button.id) {
-      case 'run': tests = true; break;
-      case 'first': if (tier >= 1) reviews.add(1); break;
-      case 'second': if (tier === 2) reviews.add(2); break;
       case 'verify':
-        // Replacing the author only assigns the worker. A distinct action runs the test.
-        if (el('author').checked) el('author').checked = false;
-        else verified = true;
+        // Swapping the tester only names another one. A second press runs the check.
+        if (el('author').checked) {
+          el('author').checked = false;
+          if (!found.size) said = 'Another AI will try it now.';
+        } else check('verify');
         break;
-      case 'next':
-        prior = render() ? 'Passed' : 'Incomplete';
-        revision++;
-        openCommit();
-        bar.classList.remove('commit');
-        requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('commit')));
+      case 'next': {
+        const fixed = found.size > 0;
+        prior = fixed ? 'Had a mistake' : render() ? 'Passed' : 'Not finished';
+        priorLook = el('mistake').checked ? 'bad' : 'good';
+        version++;
+        mended = fixed;
+        // A mistake that no check has found is still there in the next version.
+        if (fixed) el('mistake').checked = false;
+        openVersion();
+        said = (fixed ? changes[tier].fix + ' That makes' : 'This is') + ' version ' + version + ', so every check starts again.';
+        bar.classList.remove('added');
+        requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('added')));
         break;
+      }
       case 'reset': start(); return;
+      default: check(button.id);
     }
     render();
   });
 }
-for (const choice of document.querySelectorAll('input[name=tier]')) choice.addEventListener('change', start);
-el('author').addEventListener('change', () => { verified = false; render(); });
+for (const choice of document.querySelectorAll('input[name=tier]')) choice.addEventListener('change', () => start(true));
+el('mistake').addEventListener('change', () => {
+  openVersion();
+  said = el('mistake').checked ? 'A mistake is hiding in version ' + version + '. See which check finds it.' : 'Version ' + version + ' has no mistake now. Check it to be sure.';
+  render();
+});
+el('author').addEventListener('change', () => {
+  found.delete('verify');
+  passed.delete('verify');
+  said = found.size ? claim([...found].at(-1)) : el('author').checked ? said : 'Another AI will try it now.';
+  render();
+});
 el('issue').addEventListener('change', render);
 start();
 el('demo').hidden = false;

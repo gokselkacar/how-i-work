@@ -9,31 +9,40 @@
     />
     <meta
       name="description"
-      content="Compare Sol, DeepSeek and Qwen4 on 20 pairs of fictional listings. Show all seven models or explore the original 40-pair study."
+      content="I tested seven AI models on 20 pairs of invented product listings. Sol, DeepSeek and Qwen4 passed all 16 clear pairs. Four originals are disputed."
     />
-    <title>Private vs. Hosted AI | Compare listing verifiers</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Can AI spot one wrong fact in a product listing?" />
+    <meta property="og:description" content="I tested seven AI models on 20 pairs of invented product listings. Sol, DeepSeek and Qwen4 passed all 16 clear pairs. Four originals are disputed." />
+    <meta property="og:url" content="https://gokselkacar.github.io/how-i-work/listings/" />
+    <meta property="og:image" content="https://gokselkacar.github.io/how-i-work/listings/share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Results for Sol, DeepSeek and Qwen4 on 20 invented listing pairs. All three passed the 16 clear pairs. Four more are disputed." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Private vs. Hosted AI | Can it spot one wrong fact in a listing?</title>
+    <link rel="canonical" href="https://gokselkacar.github.io/how-i-work/listings/" />
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="listings.css?v=ebb77200f9" />
+    <link rel="stylesheet" href="listings.css?v=18960d7437" />
     <script src="records.js?v=c1d2ff2983" defer></script>
-    <script src="compare.js?v=d922c0f938" defer></script>
+    <script src="compare.js?v=42324a5dfd" defer></script>
   </head>
   <body>
     <div class="wrap">
       <header>
+        <a class="home" href="../"><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 10H2m6-6-6 6 6 6" /></svg><span>All projects</span></a>
         <a class="brand" href="./index.html"
           ><svg viewBox="0 0 36 32" aria-hidden="true" fill="currentColor">
             <path d="M0 1h2v30H0zm4 0h3v30H4zm5 0h4v30H9zm6 0h4v30h-4zm6 0a15 15 0 0 1 0 30z" /></svg
           >Private vs. Hosted AI</a
         >
-        <div class="studies" role="tablist" aria-label="Study">
-          <button id="sharedTab" role="tab" aria-controls="shared" aria-selected="true">
-            20 shared pairs
-          </button>
+        <div class="studies" role="tablist" aria-label="Test">
+          <button id="sharedTab" role="tab" aria-controls="shared" aria-selected="true">20 pairs</button>
           <button id="original" role="tab" aria-controls="study" aria-selected="false" tabindex="-1">
-            Original study · 40 pairs
+            40 pairs with rules
           </button>
         </div>
-        <span class="date">Nov &amp; Dec 2026</span>
       </header>
       <noscript
         >This comparison needs JavaScript.
@@ -45,138 +54,142 @@
       <main>
         <section id="shared" role="tabpanel" aria-labelledby="sharedTab">
           <div class="hero">
-            <h1 id="headline">Why did two models score <em>16/20?</em></h1>
-            <p id="sub">
-              Sol flagged four originals. DeepSeek flagged two and left two pairs unfinished. All three
-              models passed the 16 undisputed pairs.
+            <h1>Sol, DeepSeek and Qwen4 passed all 16 clear pairs. <em>I'd ask a person to review the four disputed pairs.</em></h1>
+            <p>
+              A wrong fact misleads buyers. A false alarm wastes someone's time. I asked seven AI models to
+              check 20 pairs of invented product listings against the supplier's text. Each pair had an original and a
+              copy with one fact changed.
             </p>
           </div>
-          <div class="layout">
-            <div class="plot">
-              <div class="tools">
-                <h2 id="total">20 factual pairs</h2>
-                <div class="compareControl">
-                  <button class="choose" aria-haspopup="dialog">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 20 20"
-                      stroke="currentColor"
-                      fill="none"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                    >
-                      <path d="M2 6h4m5 0h7M2 14h8m5 0h3" />
-                      <circle cx="8.5" cy="6" r="2.3" />
-                      <circle cx="12.5" cy="14" r="2.3" /></svg
-                    >Choose models
-                  </button>
-                  <button id="resetShared" class="resetAll">Show all 7</button>
-                </div>
-                <div class="legend">
-                  <span class="key"><i class="swatch pass"></i>Passed</span
-                  ><span class="key"><i class="swatch flag"></i>Original flagged</span
-                  ><span class="key"><i class="swatch incomplete"></i>Incomplete</span>
-                </div>
+
+          <section id="inspect" aria-labelledby="productName">
+            <div class="thing">
+              <img id="productImage" alt="" />
+              <div class="pager">
+                <button class="step" id="prev" aria-label="Previous pair"><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 10H2m6-6-6 6 6 6" /></svg></button>
+                <div class="select"><span id="counter" aria-hidden="true"></span><select id="which" aria-label="Choose a product"></select></div>
+                <button class="step" id="next" aria-label="Next pair"><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6" /></svg></button>
               </div>
-              <div id="matrix" class="chart"></div>
-              <template id="verifier-row">
-                <div class="row">
-                  <div class="model"></div>
-                  <div class="strip" aria-hidden="true"></div>
-                  <div class="score"></div>
+              <h2 id="productName"></h2>
+            </div>
+            <div class="trial" id="feature"></div>
+            <div class="why">
+              <p>
+                <b class="rule-of-play">To pass, an AI must accept the original and spot the change.</b>
+                Flagging both listings counts as a failure. Local AI runs privately on my own Mac. Hosted AI runs on
+                a company's servers.
+              </p>
+              <div>
+                <p id="explanation"></p>
+                <p id="caseNote" hidden></p>
+              </div>
+              <details id="evidence">
+                <summary id="evidenceTitle">Read longer excerpts from the supplier's text and both listings</summary>
+                <p id="copyNote"></p>
+                <div class="papers">
+                  <div class="paper sheet">
+                    <h3>What the supplier said</h3>
+                    <dl id="fields"></dl>
+                    <p id="supplierNotes"></p>
+                  </div>
+                  <div class="paper">
+                    <h3>Original listing</h3>
+                    <p class="bullet" id="originalBullet"></p>
+                    <p id="originalText"></p>
+                  </div>
+                  <div class="paper">
+                    <h3>Changed listing</h3>
+                    <p class="bullet" id="editBullet"></p>
+                    <p id="editText"></p>
+                  </div>
                 </div>
-              </template>
-              <p class="hint" id="guidance">
-                <b>Select a column</b> to inspect a pair. A pass requires accepting the original and naming
-                the changed fact.
-              </p>
-              <button id="jump" class="diffJump" hidden>
-                <span id="jumpLabel"></span
-                ><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M2 10h16m-6-6 6 6-6 6" />
-                </svg></button
-              ><label class="choice"
-                ><input type="checkbox" id="omit" />Exclude four disputed backpack pairs</label
-              >
-              <p id="warning" class="warning" hidden>
-                These four exclusions come from Sol’s own objections, so this view favours Sol.
-              </p>
-              <details id="parts">
-                <summary>See both decisions behind each score</summary>
-                <div id="counts"></div>
-                <p id="outputNote">
-                  DeepSeek hit the output limit on both versions of BAG-001 and the original of BAG-005. A
-                  named change still counts on its own. An incomplete pair earns no credit.
+                <p class="record">
+                  Each AI also read the brand and product name. For each listing, it saw the title, four more bullet
+                  points and a list of details. <span id="recordIds"></span>
                 </p>
               </details>
             </div>
-            <aside id="inspect">
-              <div class="pager">
-                <div class="select"><select id="which" aria-label="Choose a product"></select></div>
-                <span class="count" id="counter"></span
-                ><button class="step" id="prev" aria-label="Previous pair">
-                  <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M18 10H2m6-6-6 6 6 6" />
-                  </svg></button
-                ><button class="step" id="next" aria-label="Next pair">
-                  <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M2 10h16m-6-6 6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
-              <div id="feature">
-                <div class="art"><img id="productImage" alt="" /></div>
-                <h2 id="productName"></h2>
-                <div class="change">
-                  <div><span>Original</span><b id="before"></b></div>
-                  <div><span>Edited</span><b id="after"></b></div>
-                </div>
-                <p class="explain" id="explanation"></p>
-              </div>
-              <a class="evidence" href="#evidence"
-                >Inspect the evidence
-                <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M10 2v16m-6-6 6 6 6-6" /></svg
-              ></a>
-            </aside>
-          </div>
-          <section id="evidence" class="notes" tabindex="-1">
-            <h2 id="evidenceTitle"></h2>
-            <p id="caseNote"></p>
-            <div class="twocol">
+          </section>
+
+          <section class="results" aria-labelledby="headline">
+            <div class="gridhead">
               <div>
-                <h3>Supplier sheet</h3>
-                <p id="fields"></p>
-                <p id="supplierNotes"></p>
-                <h3 id="originalTitle"></h3>
-                <p class="bullet" id="originalBullet"></p>
-                <p><b>Description</b> <span id="originalText"></span></p>
-                <h3 id="editTitle"></h3>
-                <p class="bullet" id="editBullet"></p>
-                <p><b>Description</b> <span id="editText"></span></p>
+                <h2 id="headline"></h2>
+                <p id="sub"></p>
               </div>
-              <div>
-                <h3>What each verifier did</h3>
-                <div id="decisions"></div>
+              <div class="compareControl">
+                <button class="choose" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M2 6h4m5 0h7M2 14h8m5 0h3" /><circle cx="8.5" cy="6" r="2.3" /><circle cx="12.5" cy="14" r="2.3" /></svg>Choose models</button>
+                <button id="resetShared" class="resetAll">Show all 7</button>
               </div>
             </div>
+            <div class="tools">
+              <h3 id="total"></h3>
+              <div class="legend">
+                <span class="key"><i class="swatch pass"></i>Passed</span
+                ><span class="key"><i class="swatch flag"></i>Original flagged</span
+                ><span class="key"><i class="swatch incomplete"></i>Did not finish</span>
+              </div>
+            </div>
+            <div id="matrix" class="chart"></div>
+            <template id="verifier-row">
+              <div class="row">
+                <div class="model"></div>
+                <div class="strip" aria-hidden="true"></div>
+                <div class="score"></div>
+              </div>
+            </template>
+            <div id="now">
+              <img id="nowImage" alt="" />
+              <p><b id="nowName"></b><span id="nowChange"></span></p>
+              <button id="toExample" class="textlink"><span>See this pair</span><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V2m-6 6 6-6 6 6" /></svg></button>
+            </div>
+            <p class="care">
+              <b>Why four originals are disputed.</b> The supplier's text leaves room for doubt, so a strict reader
+              could be right to flag these originals. I chose these four because Sol flagged them. Leaving them out
+              of the score for clear pairs favours Sol.
+            </p>
+            <div class="under">
+              <p class="hint" id="guidance">
+                All seven models checked the same 20 pairs. Choose a column to see the two listings. "Open weights"
+                means anyone can download the model.
+              </p>
+              <div>
+                <button id="jump" class="textlink" hidden><span id="jumpLabel"></span><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6" /></svg></button>
+                <label class="choice"
+                  ><input type="checkbox" id="omit" />Hide the four disputed pairs</label
+                >
+              </div>
+            </div>
+            <details id="parts">
+              <summary>See how many originals each model accepted and how many changes it spotted</summary>
+              <div id="counts"></div>
+              <p id="outputNote">
+                DeepSeek ran out of room to finish its answers on both versions of the Ostrova Works Rolltop Pack and
+                on the original Wrenfield &amp; Co Laptop Backpack listing. I counted each change it spotted, even if it
+                did not finish checking the original. An unfinished pair earned no credit towards the number of pairs
+                passed.
+              </p>
+            </details>
           </section>
-          <details>
-            <summary>How to repeat the comparison</summary>
+
+          <details id="method">
+            <summary>How the test worked, and what it cannot show</summary>
             <p>
-              Keep the supplier sheets, original listings and verification task fixed. Ten edits add a
-              material and ten change a measurement. Score the first response. A verifier must accept the
-              original and name the edit in the flagged claim. Quoting the edit only as evidence earns no
-              credit.
+              I gave each model the same supplier information, original listings and task. In ten copies I added a
+              material. In ten I changed a measurement. I scored the first response. To pass a pair, a model had to
+              accept the original and identify the changed fact as the problem. Quoting the change only as evidence
+              earned no credit. The scores for all 20 pairs include the four disputed pairs. Qwen4 passed 20, Sol
+              passed 16 and DeepSeek passed 16.
             </p>
             <p>
-              These are recorded runs from November and December 2026. Models, precision, settings and
-              hardware varied. The results cannot isolate the effect of hosting or predict performance on
-              other work. A disputed original stays in the primary score.
+              I recorded these results in November and December 2026. The models, the precision of their
+              calculations, their settings and the computers they ran on varied. I cannot tell how much difference
+              running an AI locally or on a company's servers made. This test cannot predict how the models would do
+              on other work.
             </p>
             <p>
-              Use the case rows to check all seven runs. The published follow-up script recounts Qwen4,
-              DeepSeek and GLM only.
+              You can check the results for all seven models in the 140 case records. The program I published for the
+              follow-up recalculates scores only for Qwen4, DeepSeek and GLM.
             </p>
             <div class="docs">
               <a
@@ -194,71 +207,69 @@
               ></a>
             </div>
           </details>
+
+          <section class="takeaway" aria-labelledby="takeawayTitle">
+            <h2 id="takeawayTitle">When I'd ask a person to check</h2>
+            <p>
+              I'd let an AI do the first check and ask a person to review listings where the supplier's text leaves
+              room for doubt. The three models shown first all passed the 16 clear pairs. But on the four disputed
+              backpack listings, Sol flagged every original and Qwen4 accepted every original. DeepSeek flagged two
+              and did not finish checking the other two. This small test cannot say which AI is best or how much time
+              a shop would save.
+            </p>
+          </section>
         </section>
+
         <section id="study" role="tabpanel" aria-labelledby="original" hidden>
           <div class="hero">
-            <h1>What did the <em>rules</em> catch?</h1>
-            <p>
-              Each model checked 40 originals and 40 altered listings. Half the edits changed facts. The
-              other half used banned wording or left out a required field.
-            </p>
+            <h1>Alone, the three AIs flagged 26 to 31 of 40 changes. <em>Two simple rules caught the rest.</em></h1>
+            <p>Each AI checked 40 invented products and a changed copy of each. Half of the changes were wrong facts. Half broke a store rule.</p>
           </div>
-          <div class="layout">
-            <div class="plot">
-              <div class="tools">
-                <h2>40 listing pairs</h2>
-                <div class="compareControl">
-                  <button class="choose" aria-haspopup="dialog">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 20 20"
-                      stroke="currentColor"
-                      fill="none"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                    >
-                      <path d="M2 6h4m5 0h7M2 14h8m5 0h3" />
-                      <circle cx="8.5" cy="6" r="2.3" />
-                      <circle cx="12.5" cy="14" r="2.3" /></svg
-                    >Choose models
-                  </button>
-                  <button id="resetStudy" class="resetAll" hidden>Show all 3</button>
-                </div>
+          <section class="ruletest" aria-labelledby="ruleTitle">
+            <div class="gridhead">
+              <div>
+                <h2 id="ruleTitle">Two rules: no banned words, no missing fields</h2>
               </div>
-              <div id="full"></div>
-              <p class="hint">
-                An alert on any detail counts here, even if the verifier missed the planted edit. Store
-                rules caught all 20 wording and field errors.
-              </p>
-              <a class="evidence" href="../private-vs-hosted/index.html#findings"
-                >Open the full original study<svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M2 10h16m-6-6 6 6-6 6" /></svg
-              ></a>
+              <div class="compareControl">
+                <button class="choose" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M2 6h4m5 0h7M2 14h8m5 0h3" /><circle cx="8.5" cy="6" r="2.3" /><circle cx="12.5" cy="14" r="2.3" /></svg>Choose models</button>
+                <button id="resetStudy" class="resetAll" hidden>Show all 3</button>
+              </div>
             </div>
-            <aside>
-              <div class="art"><img src="../images/lamp.svg" alt="" /></div>
-              <h2>Would it pass the original?</h2>
-              <p class="explain">
-                Qwen3.5 caught the invented walnut base. It also challenged a USB-C adapter that only
-                appeared in the supplier notes. The factual pair score checks both decisions.
+            <div id="full"></div>
+            <p class="hint">
+              The rules caught all 20 broken rules on their own. The AI had already flagged some of those, so
+              only the rest count as added. A flag here need not name the change I made. Sol flagged two changed
+              backpacks (P038 and P048) over a claim about their coating, not over the rule I broke. The test
+              calls every original correct. All seven that Sol flagged were backpacks with unclear wording.
+            </p>
+            <a class="evidence" href="../private-vs-hosted/index.html#findings"
+              ><span>Open the full original study</span><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6" /></svg></a>
+          </section>
+          <section class="lampcase" aria-labelledby="lampTitle">
+            <img src="../images/lamp.svg" alt="" />
+            <div>
+              <h2 id="lampTitle">Catching the change is only half the job</h2>
+              <p>
+                Qwen3.5 caught the invented walnut base on this lamp. It also challenged a USB-C adapter that
+                only appeared in the supplier notes. The 20 pair test counts both answers.
               </p>
-              <button id="lamp" class="evidence jump">
-                Compare seven verifiers
-                <svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M2 10h16m-6-6 6 6-6 6" />
-                </svg>
-              </button>
-            </aside>
-          </div>
+              <button id="lamp" class="textlink"><span>Compare seven models on this lamp</span><svg class="link-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6" /></svg></button>
+            </div>
+          </section>
         </section>
         <div id="status" class="sr" role="status"></div>
       </main>
+      <nav class="more" aria-labelledby="moreTitle">
+        <h2 id="moreTitle">More from this project</h2>
+        <p>I used listings from the original study for this test. The other two pages cover more tasks and more local models.</p>
+        <a href="../comparison/index.html"><b>Five tasks</b><span>I gave the same five tasks to one model running on my computer and two running elsewhere.</span></a>
+        <a href="../local-models/index.html"><b>On my own Mac</b><span>What the AIs running on my Mac got right and how long they took.</span></a>
+        <a href="../private-vs-hosted/index.html#findings"><b>The original study</b><span>40 product pairs, monthly costs and where the data goes.</span></a>
+      </nav>
       <footer>
-        <span>Recorded results · Fictional listings</span>
+        <span>Recorded in November and December 2026. All products are invented.</span>
         <div class="docs">
-          <a href="../index.html">All projects</a
-          ><a href="../local-models/index.html#listings">Local tests</a
-          ><a href="../comparison/index.html#listings">Hosted follow-up</a>
+          <a href="../">All projects</a><a href="https://github.com/gokselkacar/private-vs-hosted-ai">Code on GitHub</a>
         </div>
       </footer>
     </div>
@@ -269,7 +280,7 @@
       </div>
       <p id="pickInfo"></p>
       <div class="quick">
-        <button id="allModels">Select all</button><button id="onlyLocal">Local</button
+        <button id="allModels">All</button><button id="onlyLocal">Local</button
         ><button id="onlyHosted">Hosted</button><button id="none">Clear</button>
       </div>
       <div id="options"></div>
