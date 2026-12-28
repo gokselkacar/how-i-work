@@ -18,7 +18,7 @@ A change that touches a T2 area moves up to T2 automatically, whatever it was pl
 
 Automated reviewers and other AI models often see little beyond the proposed changes. The coordinator checks each finding against the code by asking four questions.
 
-1. Is it true, when I read the code myself?
+1. Is it true when the coordinator reads the code itself?
 2. Did this change introduce it, or was it already on the main branch?
 3. Can a real user reach it?
 4. What is the smallest fix?

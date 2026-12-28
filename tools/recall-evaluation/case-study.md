@@ -2,7 +2,7 @@
 
 I use Recall to find past decisions across my coding tools. I wanted to know whether a plausible search result was the right evidence for a particular date and project.
 
-I chose a fictional print shop. In April, every poster order takes five business days. From May 1, new pickup orders take two business days. Delivery still takes five. For a May order, I need to know whether the customer wants pickup or delivery before I can give a time.
+The example is a fictional print shop. In April, every poster order takes five business days. From May 1, new pickup orders take two business days. Delivery still takes five. For a May order, I need to know whether the customer wants pickup or delivery before I can give a time.
 
 For an April 10 pickup, Recall ranked the two-day rule first. The April rule came third. For an April 30 delivery, the top result said five days. The number was right. The rule took effect the next day.
 
@@ -34,6 +34,6 @@ The right record first is not always an answer. For "Can I borrow a torch after 
 
 In a follow-up, I tried supplying the wrong condition. The correct record lost first place in six of eight trials. When I left the condition field blank, the correct record stayed first in all eight. The questions themselves still gave the condition, so this does not show what happens when that information is missing altogether. I would ask the person ordering the posters whether they want pickup or delivery.
 
-The projects are small and some questions repeat around date boundaries. This experiment used extra hand-written information. It cannot establish an accuracy rate for everyday searches.
+The projects are small and some questions repeat around date boundaries. This experiment used extra information that everyday searches do not have. It cannot establish an accuracy rate for everyday searches.
 
 [Inspect all 640 result rows](cases.csv) · [Recount the results](README.md#recount-the-results)

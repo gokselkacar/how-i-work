@@ -6,6 +6,8 @@ Recall put a May rule first for an April poster order at a fictional print shop.
 
 This test measures which record comes first. It does not test answers. In the [separate model comparison](https://gokselkacar.github.io/how-i-work/comparison/#recall), different models read the same saved results and chose an action and sources. Neither test used personal notes.
 
+**My part.** I asked for this test, set its limits and chose the timeline design. I had a coding agent create the test data, run the comparisons and build the page.
+
 ## Run it offline
 
 Download this repository and open `tools/recall-evaluation/index.html` in your browser. It is the same page as the [Recall page](https://gokselkacar.github.io/how-i-work/recall/) on the website. The timeline simulates two fictional print shops. The other sections show recorded searches. You need no server, Recall installation, network or model. The links to the website and GitHub need a connection.
@@ -27,7 +29,7 @@ Open "How the test worked, and its limits" on the page and press "Download the r
 
 In the output, `combined` is the original search. `window` adds the dates when each rule applied. `linked` is the prototype. It adds dates, known conditions and links from exceptions to their general rules. The other five names refer to different ways of ordering the same records.
 
-`cases.csv` has 640 rows, one for each combination of question and search method. The files in `fixtures` and `labels` use a vertical bar as the separator. Dates give the month and day in 2026. A blank condition means the detail was unknown. A rule applies through the last date listed for it. The extra date and condition files were made by hand. Recall never searched the answer key.
+`cases.csv` has 640 rows, one for each combination of question and search method. The files in `fixtures` and `labels` use a vertical bar as the separator. Dates give the month and day in 2026. A blank condition means the detail was unknown. A rule applies through the last date listed for it. I had a coding agent write the extra date and condition files. Recall never searched the answer key.
 
 Four fictional projects were for practice. Four others were kept aside for the test. Of the 40 test questions, 30 had one right record, four needed another detail, one had conflicting records and five had no answer on record. Some questions repeat to test what happens when a rule changes. The eight trials with changed conditions came after scoring. These results can't tell us how often Recall would succeed in everyday use.
 

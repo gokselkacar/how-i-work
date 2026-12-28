@@ -189,7 +189,7 @@ The index and the search receipts live in `~/.cache/agent-recall`, readable by y
 
 ## What it does not do
 
-- Recall leaves the source decisions unchanged. I write and label them myself or have an agent do it.
+- Recall leaves the source decisions unchanged. I make the decisions, and my agents record and label them.
 - It does not judge whether a decision applies. It returns the line, and the agent still has to read it and cite it.
 - Recall does not check when a rule takes effect. In a [test on fictional records](../recall-evaluation/case-study.md), the original search ranked the right record first for 20 of 30 questions with one correct source. A prototype given extra information about dates, conditions and links between rules did so for 29 of 30. This folder does not include the prototype.
 - It reads Markdown only.

@@ -23,7 +23,7 @@ A worker gets one bounded task and reports back. Three rules keep workers predic
 
 ## How I assigned the work
 
-In November 2026, I used 12 worker profiles. I set the model, reasoning effort and available tools for each one. For recurring jobs, I wrote or adapted sets of instructions called skills. The coordinator followed the same delivery process across profiles and assigned one of [three review tiers](02-review-and-merge.md#review-by-risk) based on the files that changed.
+In November 2026, I used 12 worker profiles. I set the model, reasoning effort and available tools for each one. For recurring jobs, I set up reusable instructions called skills. The coordinator followed the same delivery process across profiles and assigned one of [three review tiers](02-review-and-merge.md#review-by-risk) based on the files that changed.
 
 I grouped the profiles by what the worker could do.
 
